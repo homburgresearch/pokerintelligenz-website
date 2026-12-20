@@ -130,7 +130,10 @@
   <div class="bento-grid">
     <div class="card lift rv b-dark">
       <div><p class="eyebrow" style="color:var(--indigo)">{{ h.bento.dark.eyebrow }}</p><h3 class="h3" style="margin-top:12px">{{ h.bento.dark.title }}</h3><p class="body">{{ h.bento.dark.text }}</p></div>
-      {% screenshot "rechner-dunkel", h.bento.dark.alt, lang %}
+      <div class="swap">
+        {% screenshot "rechner-dunkel", h.bento.dark.alt, lang %}
+        {% screenshot "rechner-hell", "", lang %}
+      </div>
     </div>
     <div class="card lift rv b-suits">
       <div class="suits">{{ icons.suit("s", "#FFFFFF") }}{{ icons.suit("h", "#FF8580") }}{{ icons.suit("d", "#4DA3FF") }}{{ icons.suit("c", "#32D74B") }}</div>

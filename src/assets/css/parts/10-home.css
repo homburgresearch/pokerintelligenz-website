@@ -700,10 +700,23 @@ thead .row {
   flex: 1 1 0;
   min-width: 0;
 }
-.b-dark img {
+.b-dark .swap {
   flex: none;
   width: clamp(200px, 16vw, 280px);
+  display: grid;
+}
+/* Dunkel und hell liegen übereinander, das helle Bild blendet regelmäßig ein und aus */
+.swap > * {
+  grid-area: 1 / 1;
+}
+.swap img {
+  display: block;
+  width: 100%;
   height: auto;
+}
+.swap > :last-child {
+  opacity: 0;
+  animation: swap 9s ease-in-out infinite;
 }
 .b-suits {
   height: 480px;
@@ -750,7 +763,7 @@ thead .row {
     align-items: stretch;
     gap: 28px;
   }
-  .b-dark img {
+  .b-dark .swap {
     width: 62%;
     margin-inline: auto;
   }

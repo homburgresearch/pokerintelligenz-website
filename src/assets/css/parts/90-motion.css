@@ -18,6 +18,19 @@
     color: var(--surface);
   }
 }
+@keyframes swap {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  50%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
 @keyframes grow {
   from {
     transform: scaleX(0);
@@ -71,7 +84,8 @@
   .sh,
   .rv,
   .lt,
-  .gr {
+  .gr,
+  .swap > * {
     animation: none !important;
   }
   .cell,

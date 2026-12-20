@@ -157,7 +157,7 @@
         "eyebrow": "Dark mode",
         "title": "Light or dark. Always readable.",
         "text": "Every colour with measured contrast, even with “Increase Contrast”.",
-        "alt": "Calculator in dark mode"
+        "alt": "Calculator in dark mode and light mode"
       },
       "suits": {
         "title": "Four-colour deck.",
@@ -187,7 +187,7 @@
       "h2b": "Pro takes you to the flop.",
       "free": {
         "name": "Free",
-        "price": "€0",
+        "price": "€0.00",
         "per": "",
         "sub": "Free forever, no account.",
         "items": [

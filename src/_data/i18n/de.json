@@ -157,7 +157,7 @@
         "eyebrow": "Dunkelmodus",
         "title": "Hell oder dunkel. Immer lesbar.",
         "text": "Jede Farbe mit gemessenem Kontrast, auch mit „Kontrast erhöhen“.",
-        "alt": "Rechner im Dunkelmodus"
+        "alt": "Rechner im Dunkelmodus und im hellen Modus"
       },
       "suits": {
         "title": "Vier Kartenfarben.",
@@ -187,7 +187,7 @@
       "h2b": "Pro geht bis zum Flop.",
       "free": {
         "name": "Kostenlos",
-        "price": "0 €",
+        "price": "0,00 €",
         "per": "",
         "sub": "Für immer, ohne Konto.",
         "items": [
