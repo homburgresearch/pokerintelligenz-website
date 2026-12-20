@@ -56,7 +56,8 @@ for (const file of files) {
   for (const ref of refs) {
     if (/^(https?:|mailto:|tel:|data:)/.test(ref)) continue;
     count++;
-    const [rawPath, hash] = ref.split('#');
+    const [withQuery, hash] = ref.split('#');
+    const rawPath = withQuery.split('?')[0];
     let target = file;
 
     if (rawPath) {

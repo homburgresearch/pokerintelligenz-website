@@ -13,8 +13,7 @@
   <p class="badge"><b>{{ h.badgeNew }}</b>{{ h.badge }}</p>
   <h1 class="display">{{ h.h1a }}<br><span class="sh">{{ h.h1b }}</span></h1>
   <p class="lead">{{ h.lead }}</p>
-  <div class="cta-row" id="get">
-    {% include "partials/store-badge.njk" %}
+  <div class="cta-row">
     <a class="btn-ghost" href="#flow">{{ h.how }} <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a>
   </div>
 
@@ -168,7 +167,7 @@
   </div>
 </section>
 
-<section class="final rv w" aria-labelledby="final-title">
+<section id="get" class="final rv w" aria-labelledby="final-title">
   <h2 id="final-title">{{ h.final.h2a }}<br><span class="sh">{{ h.final.h2b }}</span></h2>
   <div class="cta-row">{% include "partials/store-badge.njk" %}</div>
   <p class="small">{{ h.final.meta }}</p>
