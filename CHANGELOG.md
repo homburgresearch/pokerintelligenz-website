@@ -18,6 +18,9 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 
 - Karten auf `#1C1C1E` statt `#111113`, Schrift reinweiß, Rundungen 22 / 14 / 8 / 4 wie in der App.
 - Leuchtschatten der Pro-Karte entfernt, die App erlaubt nur drei Schatten.
+- Hilfe-Seite ohne E-Mail-Adresse. Kontakt läuft über den App-Support im App Store.
+- App-Store-Knöpfe führen direkt zur App (`id6846281688`).
+- Werkzeuge der Veröffentlichung auf aktuelle Versionen, Playwright 1.66.
 
 ### Behoben
 
