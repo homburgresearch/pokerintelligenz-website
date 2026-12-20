@@ -1,0 +1,87 @@
+/* ---------- Bewegung ---------- */
+@keyframes shine {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(0.97);
+  }
+}
+@keyframes lit {
+  from {
+    color: #2c2c2e;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+@supports (animation-timeline: view()) {
+  .rv {
+    animation: up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 25%;
+  }
+  .lt {
+    animation: lit linear both;
+    animation-timeline: view();
+    animation-range: cover 18% cover 40%;
+  }
+  .gr {
+    transform-origin: left;
+    animation: grow linear both;
+    animation-timeline: view();
+    animation-range: entry 30% cover 45%;
+  }
+}
+@media (hover: hover) {
+  .cell:hover {
+    transform: scale(1.18);
+    position: relative;
+    z-index: 2;
+  }
+  .lift {
+    transition:
+      transform 0.6s var(--ease),
+      border-color 0.3s;
+  }
+  .lift:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cell,
+  .sh,
+  .rv,
+  .lt,
+  .gr {
+    animation: none !important;
+  }
+  .cell,
+  .lift,
+  .step,
+  .phone img,
+  .bar i,
+  summary svg,
+  .menu-btn span::before,
+  .menu-btn span::after {
+    transition: none !important;
+  }
+}

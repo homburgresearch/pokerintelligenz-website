@@ -1,0 +1,19 @@
+# Abhängigkeiten
+node_modules/
+
+# Erzeugte Seite und Zwischenspeicher
+_site/
+.cache/
+
+# Testergebnisse
+test-results/
+playwright-report/
+blob-report/
+.lighthouseci/
+
+# Systemdateien
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*

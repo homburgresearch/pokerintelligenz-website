@@ -1,0 +1,26 @@
+{%- set i = t.imprint -%}
+<header class="page-head w">
+  <p class="eyebrow" style="color:var(--muted);font-size:17px">{{ i.eyebrow }}</p>
+  <h1 class="title-xl">{{ i.h1 }}</h1>
+  <p class="small" style="font-size:17px">{{ i.basis }}</p>
+</header>
+
+<section class="sec w" aria-labelledby="provider-title">
+  <div class="tiles">
+    <div class="card imp rv">
+      <h2 id="provider-title" class="eyebrow" style="color:var(--blue)">{{ i.provider }}</h2>
+      {% include "legal/address.njk" %}
+    </div>
+    <div class="card imp rv">
+      <h2 class="eyebrow" style="color:var(--green)">{{ i.contact }}</h2>
+      <p class="val">{{ i.contactMain }}</p>
+      <p class="body" style="font-size:16px">{{ i.contactHow }}</p>
+      <a class="btn" href="{{ site.appStoreUrl }}">{{ i.contactButton }}</a>
+    </div>
+    <div class="card imp rv">
+      <h2 class="eyebrow" style="color:var(--indigo)">{{ i.responsible }}</h2>
+      <p class="val">Norbert Homburg</p>
+      <p class="body">{{ i.sameAddress }}</p>
+    </div>
+  </div>
+</section>

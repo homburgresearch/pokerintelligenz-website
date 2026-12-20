@@ -1,0 +1,43 @@
+{%- set t = i18n[lang] -%}
+{%- set pageText = t[page_key] -%}
+{%- set otherLang = "en" if lang == "de" else "de" -%}
+<!doctype html>
+<html lang="{{ lang }}" data-page="{{ page_key }}"{% if site.pages[page_key] %} data-alt-url="{{ site.pages[page_key][otherLang] | url }}"{% endif %}>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>{{ pageText.title }}</title>
+    <meta name="description" content="{{ pageText.description }}">
+    <meta name="theme-color" content="#000000">
+    <meta name="color-scheme" content="dark">
+    <meta name="format-detection" content="telephone=no">
+    {%- if noindex %}
+    <meta name="robots" content="noindex">
+    {%- endif %}
+    <link rel="canonical" href="{{ site.url }}{{ site.pages[page_key][lang] if site.pages[page_key] else page.url }}">
+    {%- if site.pages[page_key] %}
+    {%- for l in site.languages %}
+    <link rel="alternate" hreflang="{{ l }}" href="{{ site.url }}{{ site.pages[page_key][l] }}">
+    {%- endfor %}
+    <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ site.pages[page_key].de }}">
+    {%- endif %}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ t.appName }}">
+    <meta property="og:locale" content="{{ t.locale | replace('-', '_') }}">
+    <meta property="og:title" content="{{ pageText.title }}">
+    <meta property="og:description" content="{{ pageText.description }}">
+    <meta property="og:image" content="{{ site.url }}/images/social/og-{{ lang }}.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/images/brand/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <script type="module" src="/assets/js/main.js"></script>
+  </head>
+  <body>
+    {% include "partials/nav.njk" %}
+    <main id="content">
+      {{ content | safe }}
+    </main>
+    {% include "partials/footer.njk" %}
+  </body>
+</html>

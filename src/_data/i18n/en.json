@@ -1,0 +1,398 @@
+{
+  "lang": "en",
+  "locale": "en-GB",
+  "appName": "Poker Intelligence",
+  "common": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "mainNav": "Main navigation",
+    "footerNav": "Footer",
+    "otherLanguage": "Deutsch",
+    "language": "Language",
+    "get": "Get",
+    "storeSmall": "Download on the",
+    "storeBig": "App Store",
+    "storeLabel": "Download on the App Store",
+    "tagline": "Learn Texas Hold'em with real maths. No account, no ads.",
+    "footerNote": "For training and review after you play.",
+    "nav": {
+      "home": "Home",
+      "flow": "How it works",
+      "tools": "Tools",
+      "solver": "Solver",
+      "pro": "Pro",
+      "support": "Support",
+      "privacy": "Privacy",
+      "imprint": "Legal notice"
+    }
+  },
+  "home": {
+    "title": "Poker Intelligence – Texas Hold'em with real maths",
+    "description": "Log your hands, see the real numbers and check every decision against GTO. Calculator, trainer and solver for iPhone. No account, no ads.",
+    "badgeNew": "New",
+    "badge": "Progress by area",
+    "h1a": "Poker.",
+    "h1b": "Calculated.",
+    "lead": "Your gut feeling has cost you enough chips. Log your hands, see the real numbers and check every decision against GTO.",
+    "how": "How it works",
+    "matrix": {
+      "label": "All 169 starting hands, coloured by winning chance",
+      "percentWord": "percent",
+      "hand": "Starting hand",
+      "caption": "Winning chance against a random hand",
+      "rank": "Rank of 169",
+      "combos": "of 1,326 combinations",
+      "prob": "Chance of being dealt it",
+      "hint": "Hover over the matrix or tap a hand.",
+      "note": "Values from 40,000 simulated boards per hand."
+    },
+    "statementLabel": "The idea",
+    "statement": [
+      "Gut feeling is not a plan.",
+      "Luck is not a strategy.",
+      "Equity. Pot odds. EV.",
+      "Everything else is an excuse."
+    ],
+    "flow": {
+      "h2a": "You played.",
+      "h2b": "Now we do the maths.",
+      "steps": [
+        {
+          "label": "01 · Sessions",
+          "title": "Log the hand before you talk yourself into it.",
+          "text": "Cards, board or just “KK, all-in on the flop”. Fill in the rest later in the same entry, buy-in and cash-out included.",
+          "image": "sessions",
+          "alt": "Sessions with a logged hand"
+        },
+        {
+          "label": "02 · Review",
+          "title": "Check it against GTO. No excuses.",
+          "text": "For supported decisions the solver shows how your action compares with the best calculated option, in big blinds.",
+          "image": "solver",
+          "alt": "Solver rating an action"
+        },
+        {
+          "label": "03 · Training",
+          "title": "Never the same mistake twice.",
+          "text": "Replay tough spots in the trainer. Wrong answers come back for review until they stick.",
+          "image": "trainer",
+          "alt": "Trainer with review"
+        }
+      ]
+    },
+    "bignumLabel": "Hand evaluator",
+    "bignum": "2,598,960",
+    "bignumText": "Five-card hands. All evaluated, none estimated. That is why equity from the flop on is exact.",
+    "tools": {
+      "h2a": "Five tools.",
+      "h2b": "Zero excuses.",
+      "galleryLabel": "Tools in the app",
+      "prev": "Previous",
+      "next": "Next",
+      "items": [
+        {
+          "label": "Sessions",
+          "title": "Your hands\ndon't lie.",
+          "text": "Cards, board or just a note. Fill in the rest later.",
+          "image": "sessions",
+          "alt": "Sessions with a hand review"
+        },
+        {
+          "label": "Calculator",
+          "title": "Calculate,\ndon't guess.",
+          "text": "Against one or more opponents, with narrowed ranges.",
+          "image": "calculator",
+          "alt": "Calculator with winning chance"
+        },
+        {
+          "label": "Trainer",
+          "title": "Five minutes.\nEvery day. Period.",
+          "text": "The daily round: 20 hands, each with an explanation.",
+          "image": "trainer",
+          "alt": "Trainer with an exercise"
+        },
+        {
+          "label": "Progress",
+          "title": "See exactly where\nyou lose.",
+          "text": "Progress by area and which spots you should practise.",
+          "image": "progress",
+          "alt": "Progress by area"
+        },
+        {
+          "label": "Solver",
+          "title": "The truth\nin big blinds.",
+          "text": "Strategy, EV and accuracy for flop, turn and river.",
+          "image": "solver",
+          "alt": "GTO solver"
+        }
+      ]
+    },
+    "solver": {
+      "eyebrow": "GTO solver",
+      "h2": "What was your call really worth?",
+      "lead": "Most players never find out. You will: for flop, turn and river the solver shows how often the strategy picks each action and what it earns in big blinds. With its accuracy shown openly.",
+      "kpis": [
+        { "value": "0.9 %", "label": "Exploitability, measured" },
+        { "value": "~5 s", "label": "for a turn solution" },
+        { "value": "3", "label": "Streets: flop, turn, river" }
+      ],
+      "cardTitle": "GTO strategy",
+      "solved": "Solved",
+      "boardNote": "Your opponent checked.",
+      "tableLabel": "Strategy",
+      "colAction": "Action",
+      "colEv": "EV",
+      "colFreq": "Frequency",
+      "actions": [
+        { "name": "Check", "ev": "+1.96 BB", "freq": "13.2 %" },
+        { "name": "Bet 33 %", "ev": "+1.97 BB", "freq": "34.6 %" },
+        { "name": "Bet 75 %", "ev": "+1.97 BB", "freq": "52.2 %" }
+      ],
+      "note": "All three actions are worth almost the same. The solver tells you so instead of just showing a frequency."
+    },
+    "bento": {
+      "h2a": "Built for players",
+      "h2b": "who mean it.",
+      "dark": {
+        "eyebrow": "Dark mode",
+        "title": "Light or dark. Always readable.",
+        "text": "Every colour with measured contrast, even with “Increase Contrast”.",
+        "alt": "Calculator in dark mode"
+      },
+      "suits": {
+        "title": "Four-colour deck.",
+        "text": "Tell diamonds from clubs at a glance, if you like."
+      },
+      "small": [
+        {
+          "big": "Aa",
+          "title": "VoiceOver and large text.",
+          "text": "Tested up to the largest size."
+        },
+        {
+          "big": "Offline",
+          "title": "Works without a connection.",
+          "text": "Calculator, trainer and sessions work anywhere."
+        },
+        {
+          "big": "No login",
+          "title": "No ads. No tracking.",
+          "text": "Your hands stay on your iPhone."
+        }
+      ]
+    },
+    "pro": {
+      "tag": "From version 1.1",
+      "h2a": "Getting better costs nothing.",
+      "h2b": "Pro takes you to the flop.",
+      "free": {
+        "name": "Free",
+        "price": "€0",
+        "per": "",
+        "sub": "Free forever, no account.",
+        "items": [
+          "Calculator with exact equity",
+          "Trainer and daily round",
+          "Log hands in sessions",
+          "Learning cards and ranges",
+          "Solver on turn and river"
+        ]
+      },
+      "plus": {
+        "name": "Pro",
+        "price": "€9.99",
+        "per": "per month",
+        "sub": "First week free.",
+        "items": [
+          "Everything in Free",
+          "Solver on the flop",
+          "Solve your own hands from sessions",
+          "Cancel anytime in the App Store"
+        ]
+      }
+    },
+    "faq": {
+      "h2a": "Questions?",
+      "h2b": "Answers.",
+      "items": [
+        {
+          "q": "What does Poker Intelligence cost?",
+          "a": "The app is free. From version 1.1 there is Pro for €9.99 a month, with a free week to try it. Pro covers what costs server time: solving the flop and solving hands from your sessions."
+        },
+        {
+          "q": "Do I need an account?",
+          "a": "No. There is no account and no advertising. Calculator, trainer and sessions run on your iPhone."
+        },
+        {
+          "q": "Does the app work offline?",
+          "a": "Calculator, trainer and sessions do. The solver needs an internet connection because it runs on our own server."
+        },
+        {
+          "q": "Which spots does the solver handle?",
+          "a": "Heads-up spots in pots raised once and called before the flop. Bet sizes of a third or three quarters of the pot, plus all-in on the flop."
+        },
+        {
+          "q": "Can I use the app at the table?",
+          "a": "Poker Intelligence is meant for training and for reviewing hands after you play. Follow your casino’s or poker site’s rules on assistance during a hand."
+        },
+        {
+          "q": "Which devices are supported?",
+          "a": "iPhone with iOS 17 or later, in English and German, in light and dark mode."
+        }
+      ]
+    },
+    "final": {
+      "h2a": "Stop guessing.",
+      "h2b": "Start calculating.",
+      "meta": "iPhone · iOS 17 or later · English and German"
+    }
+  },
+  "support": {
+    "title": "Support · Poker Intelligence",
+    "description": "Support for Poker Intelligence: answers about the calculator, trainer and solver, and how to contact us.",
+    "eyebrow": "Support",
+    "h1": "Ask away. We love the maths.",
+    "lead": "Answers to the most common questions about the calculator, trainer and solver. And if something is missing: write to us.",
+    "contactLabel": "Contact",
+    "mailTitle": "Questions, bugs or ideas?",
+    "mailText": "Just send us an email. The more precisely you describe the situation, the better we can help.",
+    "mailButton": "Send an email",
+    "tipLabel": "Help us help you faster",
+    "tipTitle": "For a calculation, please include:",
+    "tipItems": [
+      "Your cards and the board",
+      "The positions at the table",
+      "Pot and stack, if known"
+    ],
+    "accEyebrow": "Solver accuracy",
+    "accTitle": "How close to perfect?",
+    "accText": "Accuracy is how far a solution is at most from the perfect strategy, in percent of the pot. Smaller is more accurate.",
+    "accNote": "Spots solved before come back at once.",
+    "streets": [
+      {
+        "name": "River",
+        "time": "usually seconds",
+        "value": "0.1 %",
+        "width": 10,
+        "color": "green"
+      },
+      { "name": "Turn", "time": "usually seconds", "value": "0.3 %", "width": 30, "color": "blue" },
+      { "name": "Flop", "time": "up to 5 minutes", "value": "1 %", "width": 100, "color": "indigo" }
+    ],
+    "faqTitle": "Common questions",
+    "groups": [
+      {
+        "name": "Solver",
+        "color": "indigo",
+        "items": [
+          {
+            "q": "Why does the solver take so long on the flop?",
+            "a": "On the flop it works through every possible turn and river card, which takes up to five minutes. Turn and river usually take seconds. Spots solved before come back at once."
+          },
+          {
+            "q": "What does “accuracy” mean?",
+            "a": "How far the solution is at most from the perfect strategy, in percent of the pot: 0.1 % on the river, 0.3 % on the turn, 1 % on the flop."
+          },
+          {
+            "q": "Which spots can the solver handle?",
+            "a": "Heads up in pots raised once and called before the flop. 3-bet pots and multiway pots will follow."
+          }
+        ]
+      },
+      {
+        "name": "App",
+        "color": "blue",
+        "items": [
+          {
+            "q": "Does the app need internet?",
+            "a": "Only for the solver. Calculator, trainer and learning cards work offline."
+          },
+          {
+            "q": "Is the calculator’s recommendation a solver solution?",
+            "a": "No. It is a rule of thumb based on winning chance and pot odds."
+          },
+          {
+            "q": "How do I reset my progress?",
+            "a": "Your progress is stored only on your iPhone. Deleting and reinstalling the app resets everything."
+          }
+        ]
+      },
+      {
+        "name": "Fair play",
+        "color": "orange",
+        "items": [
+          {
+            "q": "Can I use the app at the table?",
+            "a": "The app is meant for learning and reviewing hands after you play. Assistance during play is not allowed in casinos or on poker sites."
+          }
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacy Policy · Poker Intelligence",
+    "description": "Privacy policy of the iPhone app Poker Intelligence. No account, no ads, no tracking.",
+    "eyebrow": "Privacy Policy",
+    "h1a": "Your hands are yours.",
+    "h1b": "Not ours.",
+    "updated": "Last updated: 15 December 2026 · applies to the iPhone app “Poker Intelligence”",
+    "shortLabel": "In short",
+    "short": [
+      { "big": "0", "color": "text", "text": "No account. No ads. No tracking." },
+      { "big": "iPhone", "color": "blue", "text": "Training and hands stay on your iPhone." },
+      {
+        "big": "Solver",
+        "color": "indigo",
+        "text": "Only the solver sends the spot to our server."
+      },
+      { "big": "≤ 1 h", "color": "green", "text": "Identifier and IP are deleted within an hour." }
+    ],
+    "flowTitle": "What goes where.",
+    "flow": [
+      {
+        "via": "Start",
+        "label": "Your iPhone",
+        "color": "blue",
+        "big": "Everything",
+        "text": "Settings and hands stay on your device. We see none of it."
+      },
+      {
+        "via": "→ solver only over HTTPS",
+        "label": "Server in Europe",
+        "color": "indigo",
+        "big": "≤ 1 h",
+        "text": "The spot gets solved. Identifier and IP are deleted within an hour."
+      },
+      {
+        "via": "→ only this is stored",
+        "label": "The solution",
+        "color": "green",
+        "big": "Anonymous",
+        "text": "No cards. No identifier. No IP."
+      }
+    ],
+    "fullTitle": "Privacy Policy",
+    "toc": "Contents"
+  },
+  "imprint": {
+    "title": "Legal notice · Poker Intelligence",
+    "description": "Legal notice (Impressum) of Poker Intelligence under § 5 of the German Digital Services Act.",
+    "eyebrow": "Legal",
+    "h1": "Legal notice",
+    "basis": "Information under § 5 of the German Digital Services Act (DDG)",
+    "provider": "Provider",
+    "contact": "Contact",
+    "contactMain": "Fastest via the App Store.",
+    "contactHow": "Open Poker Intelligence in the App Store and tap “App Support”.",
+    "contactButton": "Go to the App Store",
+    "responsible": "Responsible for the content",
+    "sameAddress": "Address as given."
+  },
+  "notFound": {
+    "title": "Page not found · Poker Intelligence",
+    "eyebrow": "404",
+    "h1": "This hand was never dealt.",
+    "text": "The page has moved or never existed.",
+    "button": "Go to the home page"
+  }
+}

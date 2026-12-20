@@ -1,0 +1,73 @@
+import { readFileSync, existsSync } from 'node:fs';
+import path from 'node:path';
+import Image from '@11ty/eleventy-img';
+import { HtmlBasePlugin } from '@11ty/eleventy';
+
+// Unterordner auf GitHub Pages. Bei eigener Domain: PATH_PREFIX=/ setzen.
+const PATH_PREFIX = process.env.PATH_PREFIX ?? '/pokerintelligenz-website/';
+
+const SCREENSHOT_DIR = 'src/images/screenshots';
+
+export default function (eleventyConfig) {
+  eleventyConfig.addPlugin(HtmlBasePlugin);
+
+  // Dateien, die unverändert kopiert werden
+  eleventyConfig.addPassthroughCopy({ 'src/assets/js': 'assets/js' });
+  eleventyConfig.addPassthroughCopy({ 'src/images/brand': 'images/brand' });
+  eleventyConfig.addPassthroughCopy({ 'src/images/social': 'images/social' });
+
+  eleventyConfig.addWatchTarget('src/assets/css/');
+  eleventyConfig.addWatchTarget('src/images/');
+
+  // Screenshot als <picture> in WebP, zwei Breiten.
+  // Gibt es das Bild in der Sprache der Seite nicht, wird das deutsche genommen.
+  eleventyConfig.addAsyncShortcode(
+    'screenshot',
+    async function (name, alt, lang = 'de', className = '', eager = false) {
+      let file = path.join(SCREENSHOT_DIR, lang, `${name}.png`);
+      if (!existsSync(file)) file = path.join(SCREENSHOT_DIR, 'de', `${name}.png`);
+      if (!existsSync(file)) throw new Error(`Bild fehlt: ${file}`);
+      const meta = await Image(file, {
+        widths: [400, 800],
+        formats: ['webp'],
+        outputDir: '_site/images/screenshots/',
+        urlPath: '/images/screenshots/',
+        filenameFormat: (id, src, width, format) => `${lang}-${name}-${width}.${format}`,
+        sharpWebpOptions: { quality: 82 },
+      });
+      const attributes = {
+        alt: alt || '',
+        sizes: '(max-width: 600px) 72vw, 340px',
+        loading: eager ? 'eager' : 'lazy',
+        decoding: 'async',
+      };
+      if (className) attributes.class = className;
+      return Image.generateHTML(meta, attributes);
+    },
+  );
+
+  // Inhaltsverzeichnis aus <h3 id="…">Titel</h3> eines Rechtstextes
+  eleventyConfig.addFilter('toc', (html) =>
+    [...String(html).matchAll(/<h3 id="([^"]+)"[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => ({
+      id: m[1],
+      title: m[2].replace(/<[^>]+>/g, '').trim(),
+    })),
+  );
+
+  // Adresse derselben Seite in einer anderen Sprache
+  eleventyConfig.addFilter('pageUrl', (site, key, lang) => site.pages[key][lang]);
+
+  // Datei aus src/_includes als Text einlesen (für Rechtstexte in HTML)
+  eleventyConfig.addFilter('readInclude', (file) =>
+    readFileSync(path.join('src/_includes', file), 'utf8'),
+  );
+
+  eleventyConfig.addFilter('json', (value) => JSON.stringify(value));
+
+  return {
+    pathPrefix: PATH_PREFIX,
+    dir: { input: 'src', output: '_site', includes: '_includes', data: '_data' },
+    templateFormats: ['njk', '11ty.js'],
+    htmlTemplateEngine: 'njk',
+  };
+}

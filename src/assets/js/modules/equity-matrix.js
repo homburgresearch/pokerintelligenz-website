@@ -1,0 +1,91 @@
+// Matrix der 169 Starthände: Auswahl per Maus, Tastatur oder Tippen, dazu eine kurze Tour.
+import { reducedMotion } from './motion.js';
+
+const TOUR = ['AKs', 'AA', '72o', 'JTs', '55', 'KQo', 'A5s', 'T9s'];
+const TOUR_INTERVAL = 2600;
+const TOTAL_COMBOS = 1326;
+
+export function initMatrix() {
+  const grid = document.querySelector('.eq-grid');
+  if (!grid) return;
+
+  const equity = JSON.parse(grid.dataset.eq);
+  const order = Object.keys(equity).sort((a, b) => equity[b] - equity[a]);
+  const { spade, heart, decimal = ',' } = grid.dataset;
+  const format = (n, digits) => n.toFixed(digits).replace('.', decimal);
+  const el = (id) => document.getElementById(id);
+  const out = {
+    c1: el('c1'),
+    c2: el('c2'),
+    name: el('h-name'),
+    eq: el('h-eq'),
+    bar: el('h-bar'),
+    rank: el('h-rank'),
+    combos: el('h-combos'),
+    prob: el('h-prob'),
+  };
+
+  const setCard = (card, rank, red) => {
+    const color = red ? '#E0201A' : '#1D1D1F';
+    card.style.color = color;
+    card.querySelector('span').textContent = rank;
+    card.querySelector('svg').setAttribute('fill', color);
+    card.querySelector('path').setAttribute('d', red ? heart : spade);
+  };
+
+  let current = null;
+  const pick = (hand) => {
+    if (hand === current || !(hand in equity)) return;
+    current = hand;
+    grid.querySelector('.cell[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+    grid.querySelector(`[data-h="${hand}"]`)?.setAttribute('aria-pressed', 'true');
+    const pair = hand.length === 2;
+    const suited = hand[2] === 's';
+    const combos = pair ? 6 : suited ? 4 : 12;
+    const value = equity[hand];
+    setCard(out.c1, hand[0], false);
+    setCard(out.c2, hand[1], !suited);
+    out.name.textContent = hand;
+    out.eq.textContent = `${format(value, 1)} %`;
+    out.bar.style.width = `${value}%`;
+    out.rank.textContent = String(order.indexOf(hand) + 1);
+    out.combos.textContent = String(combos);
+    out.prob.textContent = `${format((combos / TOTAL_COMBOS) * 100, 2)} %`;
+  };
+
+  let step = 0;
+  let timer = null;
+  let touched = false;
+  const stop = () => {
+    clearInterval(timer);
+    timer = null;
+  };
+  const start = () => {
+    stop();
+    if (reducedMotion.matches || touched) return;
+    timer = setInterval(() => {
+      step = (step + 1) % TOUR.length;
+      pick(TOUR[step]);
+    }, TOUR_INTERVAL);
+  };
+  const byUser = (event) => {
+    const cell = event.target.closest('.cell');
+    if (!cell) return;
+    touched = true;
+    stop();
+    pick(cell.dataset.h);
+  };
+
+  grid.addEventListener('pointerover', (event) => event.pointerType === 'mouse' && byUser(event));
+  grid.addEventListener('focusin', byUser);
+  grid.addEventListener('click', byUser);
+  reducedMotion.addEventListener?.('change', start);
+
+  pick('AKs');
+  // Die Tour läuft nur, solange die Matrix sichtbar ist.
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop())).observe(grid);
+  } else {
+    start();
+  }
+}

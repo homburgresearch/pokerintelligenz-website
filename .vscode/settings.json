@@ -1,0 +1,14 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.fixAll.stylelint": "explicit"
+  },
+  "css.validate": false,
+  "stylelint.validate": ["css"],
+  "files.associations": { "*.njk": "nunjucks" },
+  "[nunjucks]": { "editor.formatOnSave": false },
+  "cSpell.language": "de,en",
+  "search.exclude": { "_site": true, "node_modules": true, "playwright-report": true }
+}

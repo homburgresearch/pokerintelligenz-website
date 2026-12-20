@@ -1,0 +1,10 @@
+_site/
+.cache/
+node_modules/
+package-lock.json
+test-results/
+playwright-report/
+.lighthouseci/
+src/_data/equity.json
+# Nunjucks-Vorlagen werden nicht automatisch formatiert (Prettier kennt die Syntax nicht sicher).
+*.njk

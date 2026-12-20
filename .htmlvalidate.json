@@ -1,0 +1,30 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "no-inline-style": "off",
+    "long-title": "off",
+    "attribute-boolean-style": "off",
+    "no-trailing-whitespace": "off",
+    "prefer-native-element": [
+      "error",
+      {
+        "exclude": ["group", "region"]
+      }
+    ],
+    "no-redundant-role": "off",
+    "element-required-attributes": "error",
+    "wcag/h37": "error",
+    "valid-id": [
+      "error",
+      {
+        "relaxed": true
+      }
+    ],
+    "doctype-style": [
+      "error",
+      {
+        "style": "lowercase"
+      }
+    ]
+  }
+}

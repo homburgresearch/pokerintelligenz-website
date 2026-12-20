@@ -1,0 +1,79 @@
+// Prüft alle internen Links, Bilder, Skripte und Anker in _site.
+// Externe Adressen (https://…) werden bewusst nicht abgerufen.
+import { readdir, readFile, stat } from 'node:fs/promises';
+import path from 'node:path';
+
+const ROOT = path.resolve('_site');
+const PREFIX = (process.env.PATH_PREFIX || '/pokerintelligenz-website/').replace(/\/?$/, '/');
+
+async function htmlFiles(dir) {
+  const out = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...(await htmlFiles(full)));
+    else if (entry.name.endsWith('.html')) out.push(full);
+  }
+  return out;
+}
+
+async function exists(file) {
+  try {
+    return (await stat(file)).isFile();
+  } catch {
+    return false;
+  }
+}
+
+function ids(html) {
+  return new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+}
+
+const files = await htmlFiles(ROOT);
+const cache = new Map();
+const errors = [];
+let count = 0;
+
+async function load(file) {
+  if (!cache.has(file)) cache.set(file, await readFile(file, 'utf8'));
+  return cache.get(file);
+}
+
+for (const file of files) {
+  const html = await load(file);
+  const pageUrl = '/' + path.relative(ROOT, file).split(path.sep).join('/');
+  const refs = [...html.matchAll(/\s(?:href|src|srcset)="([^"]+)"/g)].flatMap((m) =>
+    m[1].split(',').map((part) => part.trim().split(/\s+/)[0]),
+  );
+
+  for (const ref of refs) {
+    if (/^(https?:|mailto:|tel:|data:)/.test(ref)) continue;
+    count++;
+    const [rawPath, hash] = ref.split('#');
+    let target = file;
+
+    if (rawPath) {
+      if (!rawPath.startsWith(PREFIX)) {
+        errors.push(`${pageUrl}: ${ref} (ohne Pfad-Präfix ${PREFIX})`);
+        continue;
+      }
+      let rel = rawPath.slice(PREFIX.length);
+      if (rel === '' || rel.endsWith('/')) rel += 'index.html';
+      target = path.join(ROOT, rel);
+      if (!(await exists(target))) {
+        errors.push(`${pageUrl}: ${ref} (Datei fehlt)`);
+        continue;
+      }
+    }
+
+    if (hash && target.endsWith('.html') && !ids(await load(target)).has(hash)) {
+      errors.push(`${pageUrl}: ${ref} (Anker #${hash} fehlt)`);
+    }
+  }
+}
+
+if (errors.length) {
+  console.error(errors.join('\n'));
+  console.error(`\n${errors.length} defekte Verweise.`);
+  process.exit(1);
+}
+console.log(`Links OK: ${count} interne Verweise in ${files.length} Seiten.`);

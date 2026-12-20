@@ -1,0 +1,37 @@
+{%- set p = t.privacy -%}
+{%- set legal = ("legal/privacy-" + lang + ".html") | readInclude -%}
+<header class="page-head w">
+  <p class="eyebrow" style="color:var(--green);font-size:17px">{{ p.eyebrow }}</p>
+  <h1 class="title-xl">{{ p.h1a }}<br>{{ p.h1b }}</h1>
+  <p class="small">{{ p.updated }}</p>
+</header>
+
+<section class="sec w" aria-label="{{ p.shortLabel }}">
+  <div class="tiles">
+    {%- for k in p.short %}
+    <div class="card tile lift rv"><p aria-hidden="true" style="color:var(--{{ k.color }})">{{ k.big }}</p><p>{{ k.text }}</p></div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="sec w" aria-labelledby="flow-title">
+  <h2 id="flow-title" class="sec-h2 rv">{{ p.flowTitle }}</h2>
+  <div class="stations">
+    {%- for f in p.flow %}
+    <div class="station rv" style="--c:var(--{{ f.color }})"><p class="via">{{ f.via }}</p><p class="lbl">{{ f.label }}</p><p class="big">{{ f.big }}</p><p class="body">{{ f.text }}</p></div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="sec w" aria-labelledby="full-title">
+  <h2 id="full-title" class="sr">{{ p.fullTitle }}</h2>
+  <div class="legal">
+    <nav class="toc" aria-label="{{ p.toc }}">
+      <p class="toc-title" aria-hidden="true">{{ p.toc }}</p>
+      {%- for entry in legal | toc %}<a href="#{{ entry.id }}">{{ entry.title }}</a>{% endfor %}
+    </nav>
+    <div class="legal-body">
+      {{ legal | safe }}
+    </div>
+  </div>
+</section>

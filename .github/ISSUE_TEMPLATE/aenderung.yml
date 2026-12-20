@@ -1,0 +1,17 @@
+name: Änderung oder neue Seite
+description: Text, Bild oder Bereich ändern oder ergänzen
+labels: [aenderung]
+body:
+  - type: textarea
+    id: wunsch
+    attributes:
+      label: Was soll sich ändern
+    validations:
+      required: true
+  - type: checkboxes
+    id: sprachen
+    attributes:
+      label: Sprachen
+      options:
+        - label: Deutsch
+        - label: Englisch

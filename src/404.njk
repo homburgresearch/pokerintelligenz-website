@@ -1,0 +1,16 @@
+---
+lang: de
+page_key: notFound
+permalink: /404.html
+layout: layouts/base.njk
+noindex: true
+eleventyExcludeFromCollections: true
+---
+{%- set n = t.notFound -%}
+<header class="page-head w" style="text-align:center;padding-bottom:160px">
+  <p class="eyebrow" style="color:var(--indigo);font-size:17px">{{ n.eyebrow }}</p>
+  <h1 class="title-xl">{{ n.h1 }}</h1>
+  <p class="lead" style="margin-inline:auto">{{ n.text }}</p>
+  <p lang="en" class="small" style="margin-top:16px">{{ i18n.en.notFound.h1 }} {{ i18n.en.notFound.text }}</p>
+  <p style="margin-top:40px"><a class="btn" href="{{ '/' | url }}">{{ n.button }}</a></p>
+</header>

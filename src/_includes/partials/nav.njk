@@ -1,0 +1,38 @@
+{%- set home = site.pages.home[lang] -%}
+{%- set onHome = page_key == "home" -%}
+<a class="skip" href="#content">{{ t.common.skip }}</a>
+<nav class="nav has-menu{% if not onHome %} sub{% endif %}" aria-label="{{ t.common.mainNav }}">
+  <div class="w nav-in">
+    <a class="brand" href="{{ home }}">{% include "partials/logo.njk" %}<span class="brand-name">{{ t.appName }}</span></a>
+    <div class="nav-right">
+      <div class="nav-links" id="nav-links">
+        {%- if onHome %}
+        <a href="#flow">{{ t.common.nav.flow }}</a>
+        <a href="#tools">{{ t.common.nav.tools }}</a>
+        <a href="#solver">{{ t.common.nav.solver }}</a>
+        <a href="#pro">{{ t.common.nav.pro }}</a>
+        {%- else %}
+        <a href="{{ home }}">{{ t.common.nav.home }}</a>
+        {%- endif %}
+        <a href="{{ site.pages.support[lang] }}"{% if page_key == "support" %} aria-current="page"{% endif %}>{{ t.common.nav.support }}</a>
+        {%- if not onHome %}
+        <a href="{{ site.pages.privacy[lang] }}"{% if page_key == "privacy" %} aria-current="page"{% endif %}>{{ t.common.nav.privacy }}</a>
+        {%- endif %}
+        {%- if site.pages[page_key] %}
+        {%- for l in site.languages %}{% if l != lang %}
+        <a class="lang-alt" href="{{ site.pages[page_key][l] }}" hreflang="{{ l }}" lang="{{ l }}">{{ t.common.otherLanguage }}</a>
+        {%- endif %}{% endfor %}
+        {%- endif %}
+      </div>
+      {%- if site.pages[page_key] %}
+      <div class="seg" role="group" aria-label="{{ t.common.language }}">
+        {%- for l in site.languages %}
+        <a href="{{ site.pages[page_key][l] }}" hreflang="{{ l }}" lang="{{ l }}"{% if l == lang %} aria-current="true"{% endif %}>{{ l | upper }}</a>
+        {%- endfor %}
+      </div>
+      {%- endif %}
+      <a class="pill" href="{{ home }}#get">{{ t.common.get }}</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="{{ t.common.menu }}"><span></span></button>
+    </div>
+  </div>
+</nav>

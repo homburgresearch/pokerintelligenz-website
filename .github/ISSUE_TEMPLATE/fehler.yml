@@ -1,0 +1,25 @@
+name: Fehler melden
+description: Etwas auf der Webseite sieht falsch aus oder funktioniert nicht
+labels: [fehler]
+body:
+  - type: input
+    id: seite
+    attributes:
+      label: Seite
+      placeholder: z. B. /en/support.html
+    validations:
+      required: true
+  - type: dropdown
+    id: geraet
+    attributes:
+      label: Gerät
+      options: [iPhone, iPad, Mac, Windows, Android, Anderes]
+    validations:
+      required: true
+  - type: textarea
+    id: beschreibung
+    attributes:
+      label: Was passiert
+      description: Was erwartet und was stattdessen zu sehen ist. Screenshot gern anhängen.
+    validations:
+      required: true

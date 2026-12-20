@@ -1,0 +1,175 @@
+{%- import "partials/icons.njk" as icons -%}
+{%- set h = t.home -%}
+{%- set spade = icons.suitPath("s") | trim -%}
+{%- set heart = icons.suitPath("h") | trim -%}
+{%- set stepGlow = ["rgba(0,107,224,0.45)", "rgba(88,86,214,0.5)", "rgba(184,48,0,0.45)"] -%}
+{%- set stepColor = ["var(--blue)", "var(--indigo)", "var(--orange)"] -%}
+{%- set toolColor = ["var(--blue)", "var(--green)", "var(--orange)", "var(--pink)", "var(--indigo)"] -%}
+{%- set actionColor = ["#4DA3FF", "#8E8CFF", "#FF9F0A"] -%}
+{%- set smallColor = ["#F5F5F7", "#FF9F0A", "#32D74B"] -%}
+{%- set dec = "," if lang == "de" else "." -%}
+
+<header id="top" class="hero w">
+  <p class="badge"><b>{{ h.badgeNew }}</b>{{ h.badge }}</p>
+  <h1 class="display">{{ h.h1a }}<br><span class="sh">{{ h.h1b }}</span></h1>
+  <p class="lead">{{ h.lead }}</p>
+  <div class="cta-row" id="get">
+    {% include "partials/store-badge.njk" %}
+    <a class="btn-ghost" href="#flow">{{ h.how }} <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a>
+  </div>
+
+  <div class="eq rv">
+    <div class="eq-grid-wrap">
+      <div class="eq-grid" role="group" aria-label="{{ h.matrix.label }}" data-eq='{{ matrix.equity | json }}' data-spade="{{ spade }}" data-heart="{{ heart }}" data-decimal="{{ dec }}">
+        {%- for c in matrix.cells -%}
+        <button type="button" class="cell" data-h="{{ c.name }}" aria-pressed="false" aria-label="{{ c.name }}, {{ c.value | string | replace('.', dec) }} {{ h.matrix.percentWord }}" style="background:{{ c.background }};color:{{ c.color }};animation-delay:{{ c.delay }}ms">{{ c.name }}</button>
+        {%- endfor -%}
+      </div>
+      <div class="eq-scale num" aria-hidden="true"><span>30 %</span><i></i><span>86 %</span></div>
+    </div>
+    <div class="eq-read" aria-live="polite">
+      <p class="eyebrow" style="color:var(--indigo)">{{ h.matrix.hand }}</p>
+      <div class="eq-top">
+        <div class="eq-hand">{{ icons.card("A", "s", "#1D1D1F", "c1") }}{{ icons.card("K", "s", "#1D1D1F", "c2") }}<span class="eq-name" id="h-name">AKs</span></div>
+        <div><p class="eq-val num" id="h-eq">67{{ dec }}3 %</p></div>
+      </div>
+      <div>
+        <p class="body" style="margin-top:0">{{ h.matrix.caption }}</p>
+        <div class="bar"><i id="h-bar" style="width:67.3%"></i></div>
+      </div>
+      <div class="stats num">
+        <div><b id="h-rank">8</b><span>{{ h.matrix.rank }}</span></div>
+        <div><b id="h-combos">4</b><span>{{ h.matrix.combos }}</span></div>
+        <div><b id="h-prob">0{{ dec }}30 %</b><span>{{ h.matrix.prob }}</span></div>
+      </div>
+      <p class="small"><span class="eq-hint">{{ h.matrix.hint }} </span>{{ h.matrix.note }}</p>
+    </div>
+  </div>
+</header>
+
+<section class="statement w" aria-label="{{ h.statementLabel }}">
+  <p>{% for line in h.statement %}<span class="lt"{% if loop.index == 3 %} style="color:var(--indigo)"{% endif %}>{{ line }}</span>{% endfor %}</p>
+</section>
+
+<section id="flow" class="flow w" aria-labelledby="flow-title">
+  <h2 id="flow-title" class="h2 rv">{{ h.flow.h2a }}<br><span class="muted">{{ h.flow.h2b }}</span></h2>
+  <div class="flow-grid">
+    <ol class="steps">
+      {%- asyncEach s in h.flow.steps %}
+      <li class="step" data-glow="{{ stepGlow[loop.index0] }}">
+        <p class="eyebrow" style="color:{{ stepColor[loop.index0] }}">{{ s.label }}</p>
+        <h3>{{ s.title }}</h3>
+        <p class="body">{{ s.text }}</p>
+        {% screenshot s.image, s.alt, lang, "step-img" %}
+      </li>
+      {%- endeach %}
+    </ol>
+    <div class="phone-stage" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="phone">
+        {%- asyncEach s in h.flow.steps %}{% screenshot s.image, "", lang %}{% endeach -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bignum rv w" aria-label="{{ h.bignumLabel }}">
+  <p class="sh num">{{ h.bignum }}</p>
+  <p class="lead">{{ h.bignumText }}</p>
+</section>
+
+<section id="tools" class="tools" aria-labelledby="tools-title">
+  <div class="tools-head w">
+    <h2 id="tools-title" class="h2 rv">{{ h.tools.h2a }}<br><span class="muted">{{ h.tools.h2b }}</span></h2>
+    <div class="arrows">
+      <button type="button" class="arw" data-dir="-1" aria-label="{{ h.tools.prev }}" aria-controls="gallery"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+      <button type="button" class="arw" data-dir="1" aria-label="{{ h.tools.next }}" aria-controls="gallery"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <div class="gal w" id="gallery" tabindex="0" role="region" aria-label="{{ h.tools.galleryLabel }}">
+    {%- asyncEach item in h.tools.items %}
+    <article class="tool card lift">
+      <p class="eyebrow" style="color:{{ toolColor[loop.index0] }}">{{ item.label }}</p>
+      <h3 class="h3">{{ item.title }}</h3>
+      <p class="body">{{ item.text }}</p>
+      {% screenshot item.image, item.alt, lang %}
+    </article>
+    {%- endeach %}
+  </div>
+</section>
+
+<section id="solver" class="solver w" aria-labelledby="solver-title">
+  <div class="solver-grid">
+    <div class="solver-text rv">
+      <p class="eyebrow" style="color:var(--indigo);font-size:17px">{{ h.solver.eyebrow }}</p>
+      <h2 id="solver-title" class="h2">{{ h.solver.h2 }}</h2>
+      <p class="lead">{{ h.solver.lead }}</p>
+      <div class="kpis">
+        {%- for k in h.solver.kpis %}<div><b>{{ k.value }}</b><span>{{ k.label }}</span></div>{% endfor %}
+      </div>
+    </div>
+    <div class="gto card rv">
+      <div class="gto-head"><p>{{ h.solver.cardTitle }}</p><span class="tag">{{ h.solver.solved }}</span></div>
+      <div class="board">{{ icons.card("A", "h", "#E0201A") }}{{ icons.card("7", "c", "#15852E") }}{{ icons.card("2", "d", "#006BE0") }}<span class="small">{{ h.solver.boardNote }}</span></div>
+      <div class="mix gr" aria-hidden="true"><i style="flex:13.2;background:#4DA3FF"></i><i style="flex:34.6;background:#8E8CFF"></i><i style="flex:52.2;background:#FF9F0A"></i></div>
+      <table class="rows num">
+        <caption class="sr">{{ h.solver.tableLabel }}</caption>
+        <thead><tr class="row"><th scope="col">{{ h.solver.colAction }}</th><th scope="col">{{ h.solver.colEv }}</th><th scope="col">{{ h.solver.colFreq }}</th></tr></thead>
+        <tbody>
+          {%- for a in h.solver.actions %}
+          <tr class="row"><td><i class="dot" style="background:{{ actionColor[loop.index0] }}"></i>{{ a.name }}</td><td>{{ a.ev }}</td><td>{{ a.freq }}</td></tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+      <p class="note">{{ h.solver.note }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="bento w" aria-labelledby="bento-title">
+  <h2 id="bento-title" class="h2 rv">{{ h.bento.h2a }}<br><span class="muted">{{ h.bento.h2b }}</span></h2>
+  <div class="bento-grid">
+    <div class="card lift rv b-dark">
+      <div><p class="eyebrow" style="color:var(--indigo)">{{ h.bento.dark.eyebrow }}</p><h3 class="h3" style="margin-top:12px">{{ h.bento.dark.title }}</h3><p class="body">{{ h.bento.dark.text }}</p></div>
+      {% screenshot "dark-mode", h.bento.dark.alt, lang %}
+    </div>
+    <div class="card lift rv b-suits">
+      <div class="suits">{{ icons.suit("s", "#F5F5F7") }}{{ icons.suit("h", "#FF8580") }}{{ icons.suit("d", "#4DA3FF") }}{{ icons.suit("c", "#32D74B") }}</div>
+      <div><h3 class="h3">{{ h.bento.suits.title }}</h3><p class="body">{{ h.bento.suits.text }}</p></div>
+    </div>
+    {%- for b in h.bento.small %}
+    <div class="card lift rv b-small"><p aria-hidden="true" style="color:{{ smallColor[loop.index0] }}">{{ b.big }}</p><div><h3>{{ b.title }}</h3><p class="body">{{ b.text }}</p></div></div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section id="pro" class="pro w" aria-labelledby="pro-title">
+  <div class="pro-head rv">
+    <span class="outline-tag">{{ h.pro.tag }}</span>
+    <h2 id="pro-title" class="h2">{{ h.pro.h2a }}<br><span class="sh">{{ h.pro.h2b }}</span></h2>
+  </div>
+  <div class="plans">
+    {%- for plan in [h.pro.free, h.pro.plus] %}
+    {%- set isPro = loop.index == 2 %}
+    <div class="plan card rv{% if isPro %} plan-pro{% endif %}">
+      <p{% if isPro %} style="color:#ADABFF"{% endif %}>{{ plan.name }}</p>
+      <p class="price">{{ plan.price }}{% if plan.per %} <small>{{ plan.per }}</small>{% endif %}</p>
+      <p class="sub{% if not isPro %} small{% endif %}"{% if isPro %} style="color:#ADABFF"{% endif %}>{{ plan.sub }}</p>
+      <ul class="check">{% for x in plan.items %}<li>{{ icons.check("#8E8CFF" if isPro else "#86868B") }}{{ x }}</li>{% endfor %}</ul>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section id="faq" class="faq w" aria-labelledby="faq-title">
+  <div class="faq-grid">
+    <h2 id="faq-title" class="h2 rv">{{ h.faq.h2a }}<br><span class="muted">{{ h.faq.h2b }}</span></h2>
+    <div class="qa">{% for q in h.faq.items %}{{ icons.faq(q.q, q.a) }}{% endfor %}</div>
+  </div>
+</section>
+
+<section class="final rv w" aria-labelledby="final-title">
+  <h2 id="final-title">{{ h.final.h2a }}<br><span class="sh">{{ h.final.h2b }}</span></h2>
+  <div class="cta-row">{% include "partials/store-badge.njk" %}</div>
+  <p class="small">{{ h.final.meta }}</p>
+</section>
