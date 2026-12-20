@@ -30,6 +30,7 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 
 ### Behoben
 
+- Die Sprachwahl DE/EN springt beim Umschalten nicht mehr zur Seite: Der Knopf „Laden“/„Get“ hat eine feste Breite.
 - Safari zeigt nach einem Menüsprung keine blaue Fokuslinie mehr über dem Abschnitt.
 - Menüsprünge laufen über eine eigene Scroll-Animation statt über das weiche Scrollen des Browsers, das in manchen Fällen hängen blieb. Jeder Sprung landet gleich unter der Navigation, auch von Unterseiten.
 - Navigation auf allen Seiten gleich: Ablauf, Werkzeuge, Solver, Pro, Hilfe. Fußzeile ergänzt um Werkzeuge.

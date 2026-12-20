@@ -68,6 +68,9 @@
   font-size: 14px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  /* feste Breite: „Laden“ und „Get“ sind verschieden lang, die Sprachwahl daneben soll beim Umschalten nicht springen */
+  min-width: 76px;
 }
 .pill:hover {
   color: var(--page);
