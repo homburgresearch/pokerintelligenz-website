@@ -1,11 +1,6 @@
 {%- set home = site.pages.home[lang] -%}
 <footer class="foot w">
   <div class="foot-1">
-    <p class="foot-brand">{% include "partials/logo.njk" %}{{ t.appName }}</p>
-    {% include "partials/store-badge.njk" %}
-  </div>
-  <div class="foot-2">
-    <p>{{ t.common.tagline }}</p>
     <nav class="foot-nav" aria-label="{{ t.common.footerNav }}">
       <a href="{{ home }}#flow">{{ t.common.nav.flow }}</a>
       <a href="{{ home }}#solver">{{ t.common.nav.solver }}</a>
@@ -14,6 +9,10 @@
       <a href="{{ site.pages.privacy[lang] }}">{{ t.common.nav.privacy }}</a>
       <a href="{{ site.pages.imprint[lang] }}">{{ t.common.nav.imprint }}</a>
     </nav>
+    {% include "partials/store-badge.njk" %}
   </div>
-  <div class="foot-3"><span>© {{ site.year }} {{ t.appName }}</span><span>{{ t.common.footerNote }}</span></div>
+  <div class="foot-2">
+    <p>{{ t.common.tagline }} {{ t.common.footerNote }}</p>
+    <p>© {{ site.year }} {{ t.appName }}</p>
+  </div>
 </footer>

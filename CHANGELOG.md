@@ -21,9 +21,12 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 - Hilfe-Seite ohne E-Mail-Adresse. Kontakt läuft über den App-Support im App Store.
 - App-Store-Knöpfe führen direkt zur App (`id6846281688`).
 - Werkzeuge der Veröffentlichung auf aktuelle Versionen, Playwright 1.66.
+- Offizielles App-Store-Abzeichen von Apple (Deutsch und Englisch) statt eigenem Knopf.
+- Fußzeile aufgeräumt: ohne Logo und Namen, nur noch eine Trennlinie.
 
 ### Behoben
 
+- App-Bilder werden nicht mehr unten abgeschnitten oder ausgeblendet.
 - Englische Datenschutzerklärung um den fehlenden Abschnitt „Changes“ ergänzt.
 
 ## [1.0.0] – 2026-12-20

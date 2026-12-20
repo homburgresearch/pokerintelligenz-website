@@ -8,9 +8,9 @@ export default {
   // Die ID steht auch in der App (ReviewPrompt.swift).
   appStoreUrl: 'https://apps.apple.com/app/id6846281688',
 
-  // true, sobald die offiziellen Abzeichen von Apple in src/images/brand/ liegen:
-  // app-store-badge-de.svg und app-store-badge-en.svg
-  officialStoreBadge: false,
+  // Offizielle Abzeichen von Apple (developer.apple.com, App Store Marketing Guidelines).
+  // Unverändert in src/images/brand/app-store-badge-de.svg und -en.svg.
+  officialStoreBadge: true,
 
   // Bewusst keine E-Mail-Adresse auf der Seite. Kontakt läuft über den App-Support im App Store.
   year: new Date().getFullYear(),

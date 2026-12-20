@@ -343,8 +343,6 @@
   transition:
     opacity 0.7s ease,
     transform 0.7s var(--ease);
-  -webkit-mask-image: linear-gradient(var(--page) 80%, transparent);
-  mask-image: linear-gradient(var(--page) 80%, transparent);
 }
 .phone img.on {
   opacity: 1;
@@ -368,11 +366,8 @@
     margin-top: 32px;
     width: min(280px, 72%);
     height: auto;
-    aspect-ratio: 600 / 1000;
-    object-fit: cover;
-    object-position: top;
-    -webkit-mask-image: linear-gradient(var(--page) 70%, transparent);
-    mask-image: linear-gradient(var(--page) 70%, transparent);
+    aspect-ratio: 936 / 1710;
+    object-fit: contain;
   }
 }
 
@@ -694,9 +689,9 @@ thead .row {
   min-width: 0;
 }
 .b-dark {
-  height: 480px;
-  overflow: hidden;
+  min-height: 480px;
   display: flex;
+  align-items: center;
   gap: 32px;
 }
 .b-dark > div {
@@ -707,8 +702,6 @@ thead .row {
   flex: none;
   width: clamp(200px, 16vw, 280px);
   height: auto;
-  align-self: flex-start;
-  margin-top: 24px;
 }
 .b-suits {
   height: 480px;
@@ -752,12 +745,12 @@ thead .row {
   }
   .b-dark {
     flex-direction: column;
-    height: 560px;
-    gap: 0;
+    align-items: stretch;
+    gap: 28px;
   }
   .b-dark img {
     width: 62%;
-    margin: 28px auto 0;
+    margin-inline: auto;
   }
   .b-suits,
   .b-small {

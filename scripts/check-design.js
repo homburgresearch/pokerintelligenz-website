@@ -29,7 +29,8 @@ if (dup.length) errors.push(`Doppelte Namen: ${[...new Set(dup)].join(', ')}`);
 const markup = [
   ...walk('src/_includes', ['.njk', '.html']),
   ...walk('src/assets/js', ['.js']),
-  ...walk('src/images/brand', ['.svg']),
+  // Die App-Store-Abzeichen sind Dateien von Apple und dürfen nicht verändert werden.
+  ...walk('src/images/brand', ['.svg']).filter((f) => !/app-store-badge-/.test(f)),
   ...walk('src', ['.njk']).filter((f) => !f.includes('_includes')),
 ];
 for (const file of markup) {
