@@ -23,6 +23,7 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 - Werkzeuge der Veröffentlichung auf aktuelle Versionen, Playwright 1.66.
 - Offizielles App-Store-Abzeichen von Apple (Deutsch und Englisch) statt eigenem Knopf.
 - Fußzeile aufgeräumt: ohne Logo und Namen, nur noch eine Trennlinie.
+- Die Seite zeigt die dunklen Aufnahmen aus der App, passend zum schwarzen Hintergrund.
 - Startbereich ohne App-Store-Abzeichen, damit nicht zwei Knopfformen nebeneinander stehen. „Laden“ in der Navigation führt zum Abschnitt mit dem Abzeichen am Seitenende.
 
 ### Behoben

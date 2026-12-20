@@ -15,7 +15,7 @@
     "grund": "Wahrscheinlichkeit von niedrig nach hoch. Zwischenstufen berechnet die Seite aus diesen fünf Farben."
   },
   "screenshots": {
-    "variante": "hell",
+    "variante": "dunkel",
     "varianten": ["hell", "dunkel"],
     "hochformat": { "breite": 1872, "hoehe": 3420 },
     "ziel": { "breite": 936, "hoehe": 1710 },
