@@ -167,3 +167,8 @@ button {
 .anchor {
   display: block;
 }
+/* Die Sprungmarke bekommt nach einem Klick den Fokus (für Tastatur und VoiceOver).
+   Ein sichtbarer Rahmen ist dort nicht gemeint, Safari würde sonst eine blaue Linie zeigen. */
+.anchor:focus {
+  outline: none;
+}
