@@ -38,9 +38,17 @@ async function load(file) {
   return cache.get(file);
 }
 
+// Datenschutz: nichts von fremden Servern nachladen (keine Schriften, Skripte, Tracker, Bilder).
+// Normale Links zu anderen Seiten (<a href>) sind erlaubt.
+const EXTERNAL_LOAD =
+  /<(script|img|source|iframe|link(?![^>]*rel="(?:canonical|alternate)"))\b[^>]*\s(?:src|srcset|href)="https?:\/\//g;
+
 for (const file of files) {
   const html = await load(file);
   const pageUrl = '/' + path.relative(ROOT, file).split(path.sep).join('/');
+  for (const m of html.matchAll(EXTERNAL_LOAD)) {
+    errors.push(`${pageUrl}: <${m[1]}> lädt von einem fremden Server`);
+  }
   const refs = [...html.matchAll(/\s(?:href|src|srcset)="([^"]+)"/g)].flatMap((m) =>
     m[1].split(',').map((part) => part.trim().split(/\s+/)[0]),
   );
@@ -76,4 +84,6 @@ if (errors.length) {
   console.error(`\n${errors.length} defekte Verweise.`);
   process.exit(1);
 }
-console.log(`Links OK: ${count} interne Verweise in ${files.length} Seiten.`);
+console.log(
+  `Links OK: ${count} interne Verweise in ${files.length} Seiten, nichts von fremden Servern.`,
+);

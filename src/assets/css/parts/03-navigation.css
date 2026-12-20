@@ -3,7 +3,7 @@
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(0, 0, 0, 0.65);
+  background: var(--black-65);
   -webkit-backdrop-filter: saturate(180%) blur(24px);
   backdrop-filter: saturate(180%) blur(24px);
   border-bottom: 1px solid var(--line);
@@ -33,8 +33,8 @@
 .logo {
   width: 28px;
   height: 28px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #8e8cff, #4da3ff);
+  border-radius: var(--radius-s);
+  background: linear-gradient(135deg, var(--indigo), var(--blue));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -67,18 +67,18 @@
 }
 .pill {
   background: var(--text);
-  color: #000;
+  color: var(--black);
   padding: 0 16px;
   min-height: 32px;
-  border-radius: 980px;
+  border-radius: var(--radius-pill);
   font-weight: 600;
   font-size: 14px;
   display: inline-flex;
   align-items: center;
 }
 .pill:hover {
-  color: #000;
-  background: #fff;
+  color: var(--black);
+  background: var(--white);
 }
 .chip .chip-l {
   position: absolute;
@@ -88,16 +88,16 @@
   clip-path: inset(50%);
 }
 .chip span.chip-s {
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 8px;
+  border: 1px solid var(--white-22);
+  border-radius: var(--radius-s);
   padding: 3px 8px;
   font-size: 12px;
   font-weight: 600;
 }
 .seg {
   display: flex;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 980px;
+  background: var(--white-08);
+  border-radius: var(--radius-pill);
   padding: 3px;
 }
 .seg a {
@@ -107,7 +107,7 @@
   min-width: 44px;
   min-height: 38px;
   padding: 0 12px;
-  border-radius: 980px;
+  border-radius: var(--radius-pill);
   font-size: 12px;
   font-weight: 600;
   color: var(--muted);
@@ -117,7 +117,7 @@
 }
 .seg a[aria-current='true'] {
   background: var(--text);
-  color: #000;
+  color: var(--black);
 }
 .nav-links .lang-alt {
   display: none;
@@ -129,7 +129,7 @@
   height: 44px;
   border: 0;
   background: transparent;
-  border-radius: 12px;
+  border-radius: var(--radius-m);
   cursor: pointer;
   align-items: center;
   justify-content: center;
@@ -140,7 +140,7 @@
   width: 18px;
   height: 1.6px;
   background: var(--text);
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   transition: background 0.2s;
 }
 .menu-btn span::before,
@@ -151,7 +151,7 @@
   width: 18px;
   height: 1.6px;
   background: var(--text);
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   transition: transform 0.3s var(--ease);
 }
 .menu-btn span::before {
@@ -182,8 +182,8 @@
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    background: #000;
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+    background: var(--black);
+    box-shadow: 0 30px 60px var(--black-65);
     border-bottom: 1px solid var(--line);
     padding: 8px max(var(--gutter), env(safe-area-inset-left)) 20px;
     font-size: 22px;

@@ -4,6 +4,8 @@ Webseite zur iPhone-App **Poker Intelligenz**. Sie hat eine Startseite, Hilfe, D
 
 Gebaut mit [Eleventy](https://www.11ty.dev). Das Ergebnis ist reines HTML, CSS und JavaScript ohne Server und ohne Tracking. Veröffentlicht wird automatisch über GitHub Pages.
 
+**Regeln:** Vor der ersten Änderung [`docs/regeln.md`](docs/regeln.md) lesen. Bilder, Farben, Rundungen und Übersetzungen werden automatisch geprüft.
+
 ## Schnellstart
 
 Voraussetzung ist Node.js 22 (siehe `.nvmrc`).
@@ -20,16 +22,18 @@ Die Seite läuft dann unter `http://localhost:8080/pokerintelligenz-website/` un
 
 ## Befehle
 
-| Befehl               | Wirkung                                                             |
-| -------------------- | ------------------------------------------------------------------- |
-| `npm start`          | Entwicklungsserver mit automatischem Neuladen                       |
-| `npm run build`      | Baut die Seite nach `_site/`                                        |
-| `npm run lint`       | Prüft JavaScript, CSS, HTML, Formatierung, Bilder und interne Links |
-| `npm test`           | Prüft Layout, Bedienung und Barrierefreiheit auf 7 Geräten          |
-| `npm run check`      | Alles zusammen: Build, Code-Prüfung und Tests                       |
-| `npm run format`     | Formatiert alle Dateien mit Prettier                                |
-| `npm run lighthouse` | Misst Ladezeit, Barrierefreiheit und SEO                            |
-| `npm run clean`      | Löscht `_site/` und Testberichte                                    |
+| Befehl                  | Wirkung                                                         |
+| ----------------------- | --------------------------------------------------------------- |
+| `npm start`             | Entwicklungsserver mit automatischem Neuladen                   |
+| `npm run build`         | Baut die Seite nach `_site/`                                    |
+| `npm run lint`          | Prüft Code, Design-Liste, Übersetzungen, Bilder, HTML und Links |
+| `npm run images:check`  | Prüft neue Rohbilder in `rohbilder/`                            |
+| `npm run images:import` | Übernimmt geprüfte Rohbilder mit Datum                          |
+| `npm test`              | Prüft Layout, Bedienung und Barrierefreiheit auf 7 Geräten      |
+| `npm run check`         | Alles zusammen: Build, Code-Prüfung und Tests                   |
+| `npm run format`        | Formatiert alle Dateien mit Prettier                            |
+| `npm run lighthouse`    | Misst Ladezeit, Barrierefreiheit und SEO                        |
+| `npm run clean`         | Löscht `_site/` und Testberichte                                |
 
 Vor jedem Push sollte `npm run check` grün sein. GitHub prüft dasselbe noch einmal.
 
@@ -47,13 +51,16 @@ pokerintelligenz-website/
 │   └── pull_request_template.md
 ├── .vscode/                    Empfohlene Erweiterungen und Einstellungen
 ├── docs/                       Notizen zu Design und Abläufen
-├── scripts/                    Kleine Helfer (Server, Bild- und Linkprüfung)
+├── .githooks/                  Prüfung vor jedem Commit
+├── rohbilder/                  Eingang für App-Screenshots (wird nicht hochgeladen)
+├── scripts/                    Import und Prüfungen
 ├── src/
 │   ├── _data/
 │   │   ├── i18n/
 │   │   │   ├── de.json         Alle deutschen Texte
 │   │   │   └── en.json         Alle englischen Texte
 │   │   ├── site.js             Adressen, App-Store-Link, Seitenliste
+│   │   ├── tokens.json         Erlaubte Farben, Rundungen, Bildmaß
 │   │   ├── equity.json         Gewinnchancen aller 169 Starthände
 │   │   └── matrix.js           Farben der Matrix auf der Startseite
 │   ├── _includes/
@@ -79,15 +86,19 @@ pokerintelligenz-website/
 
 ## Bilder austauschen
 
-1. Neues Bild als PNG unter **demselben Namen** ablegen, z. B. `src/images/screenshots/de/solver.png`.
-2. Für Englisch dasselbe unter `src/images/screenshots/en/`. Fehlt es, wird das deutsche verwendet.
-3. `npm start` zeigt das neue Bild sofort. WebP-Dateien in passenden Größen entstehen beim Build automatisch.
+1. Rohbild aus der App nach `rohbilder/de/` oder `rohbilder/en/` legen, Name wie auf der Seite, z. B. `solver.png`.
+2. `npm run images:check` prüft Format, Maß und Namen.
+3. `npm run images:import` bringt das Bild auf 1179 × 2556 px, rundet die Ecken, entfernt Metadaten und trägt das Datum in `src/images/screenshots/bilder.json` ein.
 
-Mehr dazu in [`src/images/README.md`](src/images/README.md). `npm run lint` meldet falsche Namen, zu kleine Bilder und fehlende Dateien.
+Nie Bilder direkt in `src/images/screenshots/` kopieren. Die Prüfung lehnt sie ab. Mehr dazu in [`docs/regeln.md`](docs/regeln.md) und [`src/images/README.md`](src/images/README.md).
+
+## Farben und Rundungen
+
+Erlaubt ist nur, was in `src/_data/tokens.json` steht. Ansehen unter `/design.html` (intern, nicht verlinkt). Im CSS nur `var(--name)`.
 
 ## Texte ändern
 
-Alle Texte stehen in `src/_data/i18n/de.json` und `src/_data/i18n/en.json`. Beide Dateien haben dieselben Schlüssel. Wird ein Text auf Deutsch geändert, gehört die englische Fassung in denselben Schlüssel der anderen Datei.
+Alle Texte stehen in `src/_data/i18n/de.json` und `src/_data/i18n/en.json`. Beide Dateien haben dieselben Schlüssel. Deutsch und Englisch werden immer im selben Commit geändert. Die Prüfung vergleicht Schlüssel, Listen und Zahlen.
 
 Die Rechtstexte stehen in `src/_includes/legal/` als HTML. Die Anschrift steht nur einmal in `legal/address.njk`.
 

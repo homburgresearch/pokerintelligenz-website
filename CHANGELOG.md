@@ -4,6 +4,18 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 
 ## [Unveröffentlicht]
 
+### Neu
+
+- Regelwerk in `docs/regeln.md`, automatisch geprüft vor jedem Commit und auf GitHub.
+- Bild-Import: Rohbilder werden geprüft, auf 1179 × 2556 px gebracht, ohne Metadaten gespeichert und mit Datum erfasst.
+- Design-Liste `src/_data/tokens.json` mit allen erlaubten Farben und Rundungen, sichtbar unter `/design.html`.
+- Textprüfung vergleicht Deutsch und Englisch: Schlüssel, Listen, Zahlen und Rechtsabschnitte.
+- Prüfung, dass nichts von fremden Servern geladen wird.
+
+### Behoben
+
+- Englische Datenschutzerklärung um den fehlenden Abschnitt „Changes“ ergänzt.
+
 ## [1.0.0] – 2026-12-20
 
 ### Neu

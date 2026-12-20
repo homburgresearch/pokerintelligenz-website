@@ -26,6 +26,36 @@
     "shorthand-property-no-redundant-values": null,
     "declaration-block-no-redundant-longhand-properties": null,
     "keyframes-name-pattern": null,
-    "custom-property-empty-line-before": null
+    "custom-property-empty-line-before": null,
+    "color-no-hex": [
+      true,
+      {
+        "message": "Farben nur über var(--name) aus src/_data/tokens.json"
+      }
+    ],
+    "color-named": [
+      "never",
+      {
+        "message": "Farben nur über var(--name) aus src/_data/tokens.json"
+      }
+    ],
+    "function-disallowed-list": [
+      ["rgb", "rgba", "hsl", "hsla", "hwb", "lab", "lch", "oklab", "oklch", "color", "color-mix"],
+      {
+        "message": "Farben nur über var(--name) aus src/_data/tokens.json"
+      }
+    ],
+    "declaration-property-value-allowed-list": [
+      {
+        "/^border(-(top|bottom)-(left|right))?-radius$/": [
+          "/^var\\(--radius-[a-z]+\\)$/",
+          "0",
+          "inherit"
+        ]
+      },
+      {
+        "message": "Rundungen nur über var(--radius-…) aus src/_data/tokens.json"
+      }
+    ]
   }
 }

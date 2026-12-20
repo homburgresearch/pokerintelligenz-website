@@ -341,7 +341,7 @@
     "eyebrow": "Datenschutz",
     "h1a": "Deine Hände gehören dir.",
     "h1b": "Nicht uns.",
-    "updated": "Stand: 15. Dezember 2026 · gilt für die iPhone-App „Poker Intelligenz“",
+    "updated": "Stand: 20. Dezember 2026 · gilt für die iPhone-App „Poker Intelligenz“",
     "shortLabel": "Kurz gesagt",
     "short": [
       { "big": "0", "color": "text", "text": "Kein Konto. Keine Werbung. Kein Tracking." },
@@ -404,5 +404,9 @@
     "h1": "Diese Hand gibt es nicht.",
     "text": "Die Seite wurde verschoben oder nie ausgeteilt.",
     "button": "Zur Startseite"
+  },
+  "design": {
+    "title": "Design-Liste · Poker Intelligenz",
+    "description": "Alle erlaubten Farben und Rundungen der Webseite."
   }
 }

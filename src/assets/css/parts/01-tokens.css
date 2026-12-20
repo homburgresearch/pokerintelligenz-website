@@ -1,23 +1,9 @@
-/* Design-Tokens: Farben, Abstände, Schrift. Hier zuerst ändern. */
+/* Farben und Rundungen kommen aus src/_data/tokens.json und werden automatisch davor gesetzt.
+   Hier stehen nur Werte ohne Farbe: Abstände, Bewegung, Schrift. */
 
 :root {
   color-scheme: dark;
-  --bg: #000000;
-  --surface: #111113;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.14);
-  --text: #f5f5f7;
-  --text-2: #d2d2d7;
-  --muted: #a1a1a6;
-  --muted-2: #86868b;
-  --dim: #6e6e73;
-  --blue: #4da3ff;
-  --indigo: #8e8cff;
-  --green: #32d74b;
-  --orange: #ff9f0a;
-  --pink: #ff8580;
   --gutter: clamp(20px, 6vw, 160px);
-  --radius-l: clamp(24px, 2.6vw, 36px);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --font:
     -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue',

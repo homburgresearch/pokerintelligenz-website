@@ -335,7 +335,7 @@
     "eyebrow": "Privacy Policy",
     "h1a": "Your hands are yours.",
     "h1b": "Not ours.",
-    "updated": "Last updated: 15 December 2026 · applies to the iPhone app “Poker Intelligence”",
+    "updated": "Last updated: 20 December 2026 · applies to the iPhone app “Poker Intelligence”",
     "shortLabel": "In short",
     "short": [
       { "big": "0", "color": "text", "text": "No account. No ads. No tracking." },
@@ -394,5 +394,9 @@
     "h1": "This hand was never dealt.",
     "text": "The page has moved or never existed.",
     "button": "Go to the home page"
+  },
+  "design": {
+    "title": "Design tokens · Poker Intelligence",
+    "description": "All permitted colours and corner radii of the website."
   }
 }

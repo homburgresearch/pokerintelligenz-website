@@ -64,7 +64,7 @@
   flex: 1 1 300px;
   min-width: 0;
   position: relative;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 1px solid var(--white-16);
   padding: 40px 40px 0 0;
 }
 .station::before {
@@ -74,9 +74,9 @@
   top: -6px;
   width: 11px;
   height: 11px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background: var(--c);
-  box-shadow: 0 0 0 5px #000;
+  box-shadow: 0 0 0 5px var(--black);
 }
 .station .via {
   font-size: 13px;
@@ -131,7 +131,7 @@
 }
 .legal-body section {
   padding-block: 36px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--white-10);
 }
 .legal-body section:first-child {
   border-top: 0;
@@ -163,7 +163,7 @@
   flex: 0 0 6px;
   height: 6px;
   margin-top: 11px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background: var(--green);
 }
 .legal-body strong {
@@ -172,7 +172,7 @@
 }
 .legal-body a {
   text-decoration: underline;
-  text-decoration-color: rgba(77, 163, 255, 0.4);
+  text-decoration-color: var(--blue-40);
   text-underline-offset: 3px;
 }
 @media (max-width: 900px) {
@@ -185,7 +185,7 @@
     padding: 20px 24px;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 20px;
+    border-radius: var(--radius-l);
   }
   .toc a {
     padding: 9px 0;
@@ -305,14 +305,14 @@
 .acc-line > div {
   flex: 1 1 0;
   height: 14px;
-  border-radius: 7px;
-  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-s);
+  background: var(--white-08);
   overflow: hidden;
 }
 .acc-line i {
   display: block;
   height: 100%;
-  border-radius: 7px;
+  border-radius: var(--radius-s);
 }
 .acc-line b {
   flex: 0 0 72px;

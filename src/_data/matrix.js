@@ -1,16 +1,12 @@
+import { tokens, hexToRgb } from '../../scripts/lib/tokens.js';
 // Baut die 13 × 13 Matrix der Starthände aus equity.json.
 // Farben und Kontrast werden beim Bauen berechnet, damit die Seite ohne JavaScript vollständig ist.
 import { readFileSync } from 'node:fs';
 
 const equity = JSON.parse(readFileSync(new URL('./equity.json', import.meta.url)));
 const RANKS = 'AKQJT98765432';
-const RAMP = [
-  [26, 26, 51],
-  [54, 52, 163],
-  [88, 86, 214],
-  [77, 163, 255],
-  [221, 235, 255],
-];
+// Farbverlauf der Matrix aus der Design-Liste (tokens.json → matrixRamp)
+const RAMP = tokens.matrixRamp.map((name) => hexToRgb(tokens.colors[name]));
 const MIN = 30;
 const SPAN = 56;
 

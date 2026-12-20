@@ -1,0 +1,98 @@
+{
+  "de/calculator.png": {
+    "datum": "2026-12-20",
+    "original": "calculator.png",
+    "originalMass": "1072×2308",
+    "mass": "1179×2556",
+    "sha256": "c0ffb5f5e949ee5476266cbd419eead8fa17a9c8ba7f1251919317f69af94850",
+    "platzhalter": true
+  },
+  "de/dark-mode.png": {
+    "datum": "2026-12-20",
+    "original": "dark-mode.png",
+    "originalMass": "1072×2308",
+    "mass": "1179×2556",
+    "sha256": "9ef78d4043d9a8dce0858e9a71250aef0962acc465a059d0387099a19bdbfc85",
+    "platzhalter": true
+  },
+  "de/progress.png": {
+    "datum": "2026-12-20",
+    "original": "progress.png",
+    "originalMass": "1072×2308",
+    "mass": "1179×2556",
+    "sha256": "53d61add27e27d2bdb98afc26c013ddeef8aaf664fcc63eb45b60838c3522a7f",
+    "platzhalter": true
+  },
+  "de/sessions.png": {
+    "datum": "2026-12-20",
+    "original": "sessions.png",
+    "originalMass": "1072×2308",
+    "mass": "1179×2556",
+    "sha256": "a39d655720ef6a242e4191985d9e0aa3dcabad2728e89da6d4ee7e2f79f928f7",
+    "platzhalter": true
+  },
+  "de/solver.png": {
+    "datum": "2026-12-20",
+    "original": "solver.png",
+    "originalMass": "1072×2308",
+    "mass": "1179×2556",
+    "sha256": "4edecf4c750d87a656b848fdbaa5ad842fbd2f833fcf22d023195a64cb8af1ef",
+    "platzhalter": true
+  },
+  "de/trainer.png": {
+    "datum": "2026-12-20",
+    "original": "trainer.png",
+    "originalMass": "1072×2308",
+    "mass": "1179×2556",
+    "sha256": "3c1acbc22ad7d4c86caea7b3cf0e4ac67a253171677ac22f7a7f282349b477d5",
+    "platzhalter": true
+  },
+  "en/calculator.png": {
+    "datum": "2026-12-20",
+    "original": "calculator.png",
+    "originalMass": "1072×2308",
+    "mass": "1179×2556",
+    "sha256": "c0aecaf43d87f116aa2ba9a65f4d797a1da9acfd91539992a1e53bb80fe03bbb",
+    "platzhalter": true
+  },
+  "en/dark-mode.png": {
+    "datum": "2026-12-20",
+    "original": "dark-mode.png",
+    "originalMass": "1072×2308",
+    "mass": "1179×2556",
+    "sha256": "dc42c5b75171cf92882b7d8d68d1eb2e81b1a604007ffa4bebf59a66a2547de3",
+    "platzhalter": true
+  },
+  "en/progress.png": {
+    "datum": "2026-12-20",
+    "original": "progress.png",
+    "originalMass": "1072×2308",
+    "mass": "1179×2556",
+    "sha256": "eb75f89483f141bf11afa289aaae83db31f303b1aefc8f68a8f12fac08d2d1a5",
+    "platzhalter": true
+  },
+  "en/sessions.png": {
+    "datum": "2026-12-20",
+    "original": "sessions.png",
+    "originalMass": "1072×2308",
+    "mass": "1179×2556",
+    "sha256": "51d6b892df63118e00fafcde2b3430d85330ac4252b60ea3c61f5e272ba5794f",
+    "platzhalter": true
+  },
+  "en/solver.png": {
+    "datum": "2026-12-20",
+    "original": "solver.png",
+    "originalMass": "1072×2308",
+    "mass": "1179×2556",
+    "sha256": "138250c2499645e16a0db3e0d74b304b5e82d8e3cb4d297aa5e4dbc4b5e1c8ba",
+    "platzhalter": true
+  },
+  "en/trainer.png": {
+    "datum": "2026-12-20",
+    "original": "trainer.png",
+    "originalMass": "1072×2308",
+    "mass": "1179×2556",
+    "sha256": "df4642a3cdb1b762e81b36374fa24bc686515e3df47c6ca5953ba01c9c525699",
+    "platzhalter": true
+  }
+}

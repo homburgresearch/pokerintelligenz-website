@@ -2,22 +2,22 @@
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius-l);
+  border-radius: var(--radius-xl);
 }
 .store {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  background: #000;
-  color: #fff;
-  border: 1px solid #a6a6a6;
-  border-radius: 13px;
+  background: var(--black);
+  color: var(--white);
+  border: 1px solid var(--badge-gray);
+  border-radius: var(--radius-m);
   padding: 8px 22px 8px 16px;
   min-height: 56px;
 }
 .store:hover {
-  color: #fff;
-  border-color: #fff;
+  color: var(--white);
+  border-color: var(--white);
 }
 .store svg {
   width: 26px;
@@ -46,31 +46,31 @@
   gap: 8px;
   padding: 0 26px;
   min-height: 56px;
-  border-radius: 980px;
+  border-radius: var(--radius-pill);
   font-size: 18px;
   font-weight: 500;
   color: var(--text);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid var(--white-22);
 }
 .btn-ghost:hover {
   color: var(--text);
-  border-color: rgba(255, 255, 255, 0.5);
+  border-color: var(--white-50);
 }
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background: var(--text);
-  color: #000;
+  color: var(--black);
   padding: 0 28px;
   min-height: 50px;
-  border-radius: 980px;
+  border-radius: var(--radius-pill);
   font-size: 17px;
   font-weight: 600;
 }
 .btn:hover {
-  color: #000;
-  background: #fff;
+  color: var(--black);
+  background: var(--white);
 }
 .check {
   list-style: none;
@@ -94,7 +94,7 @@
 }
 
 details {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid var(--white-12);
 }
 summary {
   list-style: none;
@@ -130,5 +130,5 @@ details p {
   color: var(--muted);
 }
 .qa {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid var(--white-12);
 }

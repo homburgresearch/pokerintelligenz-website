@@ -17,3 +17,7 @@ Thumbs.db
 *.log
 .env
 .env.*
+
+# Eingang für Rohbilder aus der App. Wird nie hochgeladen.
+rohbilder/*
+!rohbilder/README.md

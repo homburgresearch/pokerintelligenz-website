@@ -1,0 +1,45 @@
+#!/bin/sh
+# Prüft jeden Commit gegen die Regeln aus docs/regeln.md.
+# Wird durch "npm install" automatisch eingerichtet (Skript "prepare").
+set -e
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$staged" ] && exit 0
+has() { printf '%s\n' "$staged" | grep -qx "$1"; }
+any() { printf '%s\n' "$staged" | grep -q "$1"; }
+fail=0
+
+# Regel 3: Deutsch und Englisch immer zusammen.
+# Ausnahme nur zum Nachziehen einer Sprache: NUR_EINE_SPRACHE=1 git commit …
+pair() {
+  [ "$NUR_EINE_SPRACHE" = 1 ] && return 0
+  if has "$1" && ! has "$2"; then echo "✗ $1 geändert, aber $2 nicht. Englisch gehört in denselben Commit."; fail=1; fi
+  if has "$2" && ! has "$1"; then echo "✗ $2 geändert, aber $1 nicht. Deutsch gehört in denselben Commit."; fail=1; fi
+}
+pair src/_data/i18n/de.json src/_data/i18n/en.json
+pair src/_includes/legal/privacy-de.html src/_includes/legal/privacy-en.html
+
+# Regel 4: Datenschutz geändert, dann Stand-Datum aktualisieren
+if any '^src/_includes/legal/privacy-' && ! git diff --cached -U0 -- src/_data/i18n/de.json | grep -q '"updated"'; then
+  echo "✗ Datenschutz geändert, aber das Datum „Stand“ (privacy.updated) nicht."; fail=1
+fi
+
+# Regel 1: Screenshots nur über den Import
+if any '^src/images/screenshots/.*\.png$' && ! has src/images/screenshots/bilder.json; then
+  echo "✗ Screenshots geändert ohne bilder.json. Bilder nur mit \"npm run images:import\" übernehmen."; fail=1
+fi
+
+[ "$fail" = 1 ] && exit 1
+
+# Inhaltliche Prüfungen
+node scripts/check-texts.js
+node scripts/check-design.js
+node scripts/check-images.js
+files=$(printf '%s\n' "$staged" | grep -E '\.(js|json|css|md|yml|html)$' | grep -v '^src/_includes/' || true)
+[ -n "$files" ] && npx --no-install prettier --check $files
+css=$(printf '%s\n' "$staged" | grep -E '\.css$' || true)
+[ -n "$css" ] && npx --no-install stylelint $css
+
+# Hinweis, kein Abbruch
+if any '^src/' && ! has CHANGELOG.md; then echo "Hinweis: CHANGELOG.md ist nicht ergänzt."; fi
+exit 0

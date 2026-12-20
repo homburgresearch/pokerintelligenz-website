@@ -28,9 +28,11 @@ Welches Bild wo steht, ist in `src/_data/i18n/*.json` über das Feld `image` fes
 
 ## Austauschen
 
-Datei mit demselben Namen überschreiben. Beim Build entstehen daraus automatisch WebP-Dateien in 400 und 800 px Breite. Die Originale bleiben unverändert und werden nicht ausgeliefert.
+Nie direkt hier ablegen. Neue Bilder kommen über `rohbilder/` und `npm run images:import`. Siehe [`docs/regeln.md`](../../docs/regeln.md), Regel 1.
 
-Die Screenshots zeigen den Bildschirm ohne iPhone-Rahmen. Den Rahmen zeichnet die Seite selbst. Ideal ist ein Ausschnitt mit abgerundeten Ecken und transparentem Hintergrund.
+`screenshots/bilder.json` hält für jedes Bild Datum, Originalname, Originalmaß und Prüfsumme fest. Bilder mit `"platzhalter": true` sind noch die alten Bilder und müssen ersetzt werden.
+
+Beim Build entstehen aus jedem Screenshot WebP-Dateien in 400 und 800 px Breite. Die PNG-Dateien selbst werden nicht ausgeliefert.
 
 ## Prüfen
 
