@@ -9,6 +9,7 @@ const version = new URL(import.meta.url).search;
 const modules = [
   ['legacy-links', 'initLegacyLinks'],
   ['menu', 'initMenu'],
+  ['anchors', 'initAnchors'],
   ['spotlight', 'initSpotlight'],
   ['equity-matrix', 'initMatrix'],
   ['story', 'initStory'],

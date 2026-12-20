@@ -30,6 +30,7 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 
 ### Behoben
 
+- Menüsprünge laufen über eine eigene Scroll-Animation statt über das weiche Scrollen des Browsers, das in manchen Fällen hängen blieb. Jeder Sprung landet gleich unter der Navigation, auch von Unterseiten.
 - Navigation auf allen Seiten gleich: Ablauf, Werkzeuge, Solver, Pro, Hilfe. Fußzeile ergänzt um Werkzeuge.
 - Sprünge aus der Navigation landen immer an derselben Stelle unter der Navigation, unabhängig von Einblend-Animationen.
 - Skripte laden einzeln und mit zweitem Versuch: Ein kurzer Serverfehler legt nicht mehr Matrix, Menü und Links lahm.
