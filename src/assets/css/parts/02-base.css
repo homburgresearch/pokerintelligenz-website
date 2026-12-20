@@ -161,3 +161,9 @@ button {
   color: transparent;
   animation: shine 9s linear infinite;
 }
+
+/* Unsichtbare Sprungmarke am Anfang eines Abschnitts. Sie bewegt sich nicht mit
+   Einblend-Animationen, deshalb landet jeder Sprung an derselben Stelle. */
+.anchor {
+  display: block;
+}

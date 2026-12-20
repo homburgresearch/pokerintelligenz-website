@@ -6,18 +6,13 @@
     <a class="brand" href="{{ home }}">{% include "partials/logo.njk" %}<span class="brand-name">{{ t.appName }}</span></a>
     <div class="nav-right">
       <div class="nav-links" id="nav-links">
-        {%- if onHome %}
-        <a href="#flow">{{ t.common.nav.flow }}</a>
-        <a href="#tools">{{ t.common.nav.tools }}</a>
-        <a href="#solver">{{ t.common.nav.solver }}</a>
-        <a href="#pro">{{ t.common.nav.pro }}</a>
-        {%- else %}
-        <a href="{{ home }}">{{ t.common.nav.home }}</a>
-        {%- endif %}
+        {#- Auf jeder Seite dieselben Punkte. Von Unterseiten führen sie zur Startseite. #}
+        {%- set to = "" if onHome else home %}
+        <a href="{{ to }}#flow">{{ t.common.nav.flow }}</a>
+        <a href="{{ to }}#tools">{{ t.common.nav.tools }}</a>
+        <a href="{{ to }}#solver">{{ t.common.nav.solver }}</a>
+        <a href="{{ to }}#pro">{{ t.common.nav.pro }}</a>
         <a href="{{ site.pages.support[lang] }}"{% if page_key == "support" %} aria-current="page"{% endif %}>{{ t.common.nav.support }}</a>
-        {%- if not onHome %}
-        <a href="{{ site.pages.privacy[lang] }}"{% if page_key == "privacy" %} aria-current="page"{% endif %}>{{ t.common.nav.privacy }}</a>
-        {%- endif %}
         {%- if site.pages[page_key] %}
         {%- for l in site.languages %}{% if l != lang %}
         <a class="lang-alt" href="{{ site.pages[page_key][l] }}" hreflang="{{ l }}" lang="{{ l }}">{{ t.common.otherLanguage }}</a>
@@ -31,7 +26,7 @@
         {%- endfor %}
       </div>
       {%- endif %}
-      <a class="pill" href="{{ home }}#get">{{ t.common.get }}</a>
+      <a class="pill" href="{{ "" if onHome else home }}#get">{{ t.common.get }}</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="{{ t.common.menu }}"><span></span></button>
     </div>
   </div>

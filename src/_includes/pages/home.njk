@@ -50,7 +50,8 @@
   <p>{% for line in h.statement %}<span class="lt"{% if loop.index == 3 %} style="color:var(--indigo)"{% endif %}>{{ line }}</span>{% endfor %}</p>
 </section>
 
-<section id="flow" class="flow w" aria-labelledby="flow-title">
+<section class="flow w" aria-labelledby="flow-title">
+  <span id="flow" class="anchor" aria-hidden="true"></span>
   <h2 id="flow-title" class="h2 rv">{{ h.flow.h2a }}<br><span class="muted">{{ h.flow.h2b }}</span></h2>
   <div class="flow-grid">
     <ol class="steps">
@@ -77,7 +78,8 @@
   <p class="lead">{{ h.bignumText }}</p>
 </section>
 
-<section id="tools" class="tools" aria-labelledby="tools-title">
+<section class="tools" aria-labelledby="tools-title">
+  <span id="tools" class="anchor" aria-hidden="true"></span>
   <div class="tools-head w">
     <h2 id="tools-title" class="h2 rv">{{ h.tools.h2a }}<br><span class="muted">{{ h.tools.h2b }}</span></h2>
     <div class="arrows">
@@ -97,7 +99,8 @@
   </div>
 </section>
 
-<section id="solver" class="solver w" aria-labelledby="solver-title">
+<section class="solver w" aria-labelledby="solver-title">
+  <span id="solver" class="anchor" aria-hidden="true"></span>
   <div class="solver-grid">
     <div class="solver-text rv">
       <p class="eyebrow" style="color:var(--indigo);font-size:17px">{{ h.solver.eyebrow }}</p>
@@ -145,7 +148,8 @@
   </div>
 </section>
 
-<section id="pro" class="pro w" aria-labelledby="pro-title">
+<section class="pro w" aria-labelledby="pro-title">
+  <span id="pro" class="anchor" aria-hidden="true"></span>
   <div class="pro-head rv">
     <span class="outline-tag">{{ h.pro.tag }}</span>
     <h2 id="pro-title" class="h2">{{ h.pro.h2a }}<br><span class="sh">{{ h.pro.h2b }}</span></h2>
@@ -170,8 +174,11 @@
   </div>
 </section>
 
-<section id="get" class="final rv w" aria-labelledby="final-title">
-  <h2 id="final-title">{{ h.final.h2a }}<br><span class="sh">{{ h.final.h2b }}</span></h2>
-  <div class="cta-row">{% include "partials/store-badge.njk" %}</div>
-  <p class="small">{{ h.final.meta }}</p>
+<section class="final w" aria-labelledby="final-title">
+  <span id="get" class="anchor" aria-hidden="true"></span>
+  <div class="rv">
+    <h2 id="final-title">{{ h.final.h2a }}<br><span class="sh">{{ h.final.h2b }}</span></h2>
+    <div class="cta-row">{% include "partials/store-badge.njk" %}</div>
+    <p class="small">{{ h.final.meta }}</p>
+  </div>
 </section>
