@@ -27,6 +27,8 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 
 ### Behoben
 
+- Skripte laden einzeln und mit zweitem Versuch: Ein kurzer Serverfehler legt nicht mehr Matrix, Menü und Links lahm.
+- Das mitlaufende iPhone steht mittig im sichtbaren Bereich unter der Navigation.
 - Browser zeigen nach einer Änderung nicht mehr die alte Gestaltung: CSS und JavaScript tragen eine Versionsnummer aus ihrem Inhalt.
 - Werkzeug-Galerie zeigt die iPhones vollständig und gleich groß.
 - App-Bilder werden nicht mehr unten abgeschnitten oder ausgeblendet.

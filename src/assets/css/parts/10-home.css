@@ -127,7 +127,7 @@
   gap: 14px;
 }
 .pc {
-  width: 64px;
+  width: 57px;
   height: 88px;
   background: var(--text);
   border-radius: var(--radius-element);
@@ -152,7 +152,7 @@
   letter-spacing: -0.04em;
 }
 .eq-val {
-  font-size: clamp(64px, 6vw, 112px);
+  font-size: clamp(57px, 6vw, 112px);
   line-height: 1;
   font-weight: 800;
   letter-spacing: -0.05em;
@@ -293,7 +293,7 @@
 }
 .step h3 {
   margin-top: 14px;
-  font-size: clamp(32px, 3.6vw, 64px);
+  font-size: clamp(32px, 3.6vw, 57px);
   line-height: 1.05;
   letter-spacing: -0.035em;
   font-weight: 700;
@@ -311,8 +311,10 @@
   flex: 1 1 0;
   min-width: 0;
   position: sticky;
-  top: 90px;
-  height: 700px;
+  /* unter der Navigation, im sichtbaren Rest genau mittig */
+  top: 57px;
+  height: calc(100vh - 57px);
+  height: calc(100svh - 57px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -329,7 +331,7 @@
   position: relative;
   width: min(340px, 70%);
   aspect-ratio: 936 / 1710;
-  max-height: 100%;
+  max-height: calc(100% - 48px);
 }
 .phone img {
   position: absolute;
@@ -553,7 +555,7 @@
 }
 .board .pc {
   width: 48px;
-  height: 64px;
+  height: 57px;
   font-size: 20px;
   border-radius: var(--radius-element);
   gap: 2px;
@@ -638,7 +640,7 @@ thead .row {
   .row {
     font-size: 16px;
     gap: 10px;
-    grid-template-columns: minmax(0, 1fr) auto 64px;
+    grid-template-columns: minmax(0, 1fr) auto 57px;
   }
   .board .small {
     flex-basis: 100%;
@@ -724,7 +726,7 @@ thead .row {
   justify-content: space-between;
 }
 .b-small > p {
-  font-size: clamp(64px, 5.4vw, 84px);
+  font-size: clamp(57px, 5.4vw, 84px);
   line-height: 1;
   font-weight: 700;
   letter-spacing: -0.045em;
