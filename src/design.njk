@@ -6,41 +6,41 @@ layout: layouts/base.njk
 noindex: true
 eleventyExcludeFromCollections: true
 ---
-{#- Interne Übersicht. Erzeugt aus src/_data/tokens.json, nicht verlinkt, nicht in der Sitemap. -#}
+{#- Interne Übersicht. Erzeugt aus design/app/tokens.json und design/web.json, nicht verlinkt, nicht in der Sitemap. -#}
 <header class="page-head w">
   <p class="eyebrow">Intern</p>
-  <h1 class="title-xl">Design-Liste</h1>
-  <p class="lead">Nur diese Farben und Rundungen sind erlaubt. Die Quelle ist <code>src/_data/tokens.json</code>. Alles andere lehnt die Prüfung ab.</p>
+  <h1 class="title-xl">Designwerte</h1>
+  <p class="lead">Nur diese Werte sind erlaubt. Sie kommen aus der App ({{ design.app.quelle }}). Alles andere lehnt die Prüfung ab.</p>
 </header>
 
-<section class="sec w" aria-labelledby="colors-title">
-  <h2 id="colors-title" class="h3">Farben</h2>
+{%- for group, items in design.groups %}
+{%- set isRadius = group == "Rundungen" %}
+{%- set isColor = group not in ["Rundungen", "Abstände", "Größen", "Schatten"] %}
+<section class="sec w" aria-labelledby="g-{{ loop.index }}">
+  <h2 id="g-{{ loop.index }}" class="h3">{{ group }}</h2>
   <ul class="tokens">
-    {%- for name, hex in tokens.colors %}
-    <li><span class="swatch" style="background:var(--{{ name }})"></span><b>{{ name }}</b><code>{{ hex }}</code></li>
+    {%- for t in items %}
+    <li>
+      {%- if isColor %}<span class="swatch" style="background:var(--{{ t.name }})"></span>
+      {%- elif isRadius %}<span class="swatch swatch-radius" style="border-radius:var(--{{ t.name }})"></span>
+      {%- endif %}
+      <b>{{ t.name }}</b><code>{{ t.value }}</code>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}
+
+<section class="sec w" aria-labelledby="g-web">
+  <h2 id="g-web" class="h3">Warum die Webseite ergänzt</h2>
+  <ul class="tokens tokens-text">
+    {%- for name, e in design.web.ergaenzungen %}
+    <li><b>{{ name }}</b><span>{{ e.grund }}</span></li>
     {%- endfor %}
   </ul>
 </section>
 
-<section class="sec w" aria-labelledby="alpha-title">
-  <h2 id="alpha-title" class="h3">Transparenzen</h2>
-  <ul class="tokens">
-    {%- for name, def in tokens.transparent %}
-    <li><span class="swatch" style="background:var(--{{ name }})"></span><b>{{ name }}</b><code>{{ def[0] }} · {{ (def[1] * 100) | round }} %</code></li>
-    {%- endfor %}
-  </ul>
-</section>
-
-<section class="sec w" aria-labelledby="radii-title">
-  <h2 id="radii-title" class="h3">Rundungen</h2>
-  <ul class="tokens">
-    {%- for name, value in tokens.radii %}
-    <li><span class="swatch swatch-radius" style="border-radius:var(--radius-{{ name }})"></span><b>radius-{{ name }}</b><code>{{ value }}</code></li>
-    {%- endfor %}
-  </ul>
-</section>
-
-<section class="sec w" aria-labelledby="shot-title">
-  <h2 id="shot-title" class="h3">Screenshots</h2>
-  <p class="body">Einheitsmaß {{ tokens.screenshot.width }} × {{ tokens.screenshot.height }} px, Eckenradius {{ tokens.screenshot.cornerRadius }} px. Rohbilder ab {{ tokens.screenshot.minWidth }} px Breite im iPhone-Seitenverhältnis.</p>
+<section class="sec w" aria-labelledby="g-shot">
+  <h2 id="g-shot" class="h3">Aufnahmen</h2>
+  <p class="body">Aufnahmen im iPhone-Rahmen, geliefert mit {{ design.web.screenshots.hochformat.breite }} × {{ design.web.screenshots.hochformat.hoehe }} px, auf der Seite {{ design.web.screenshots.ziel.breite }} × {{ design.web.screenshots.ziel.hoehe }} px. Verwendet wird die Variante „{{ design.web.screenshots.variante }}“.</p>
 </section>

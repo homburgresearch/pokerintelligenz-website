@@ -8,3 +8,6 @@ playwright-report/
 src/_data/equity.json
 # Nunjucks-Vorlagen werden nicht automatisch formatiert (Prettier kennt die Syntax nicht sicher).
 *.njk
+
+# Unverändert aus dem App-Repo übernommen
+design/app/

@@ -1,0 +1,121 @@
+{
+  "brand/app-icon-128.png": {
+    "datum": "2026-12-20",
+    "original": "app-icon-1024.png",
+    "originalMass": "1024×1024",
+    "mass": "128×128",
+    "sha256": "f2f86a7bd5bda3331b306fe3939b8644857958db7252292eeaf524eb74f2ca1b"
+  },
+  "brand/app-icon-192.png": {
+    "datum": "2026-12-20",
+    "original": "app-icon-1024.png",
+    "originalMass": "1024×1024",
+    "mass": "192×192",
+    "sha256": "ba4880f1f9cca9ea077228ce2b2659ec65e7a25a3af9f3170703f48d8eae149f"
+  },
+  "brand/app-icon-512.png": {
+    "datum": "2026-12-20",
+    "original": "app-icon-1024.png",
+    "originalMass": "1024×1024",
+    "mass": "512×512",
+    "sha256": "d371034d1b8d35b86d133ff5ab69d5e81e800c9a1dd1e29562a93665e825d6cb"
+  },
+  "brand/apple-touch-icon.png": {
+    "datum": "2026-12-20",
+    "original": "app-icon-1024.png",
+    "originalMass": "1024×1024",
+    "mass": "180×180",
+    "sha256": "486dd5babc3eea3bc90fe73e9193a9f888e70e61bd5eaa9b53a804048e66d892"
+  },
+  "brand/favicon-32.png": {
+    "datum": "2026-12-20",
+    "original": "app-icon-1024.png",
+    "originalMass": "1024×1024",
+    "mass": "32×32",
+    "sha256": "5bfd5099d1a90108d22b6e8e1c842fc2ef2ba625f6f4ebb906cfd474f1c4b178"
+  },
+  "screenshots/de/lernstand-dunkel.png": {
+    "datum": "2026-12-20",
+    "original": "4-lernstand-dunkel.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "84e31d99e068674e9f0f80ca110ff1f79e4c12014ffc861ef47cd4f701ad4415"
+  },
+  "screenshots/de/lernstand-hell.png": {
+    "datum": "2026-12-20",
+    "original": "4-lernstand-hell.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "31fa06e1203aa0afa90a17829b219851e942f2233aa3d9e5d92e82ca4f4e7012"
+  },
+  "screenshots/de/lerntisch-dunkel.png": {
+    "datum": "2026-12-20",
+    "original": "6-lerntisch-dunkel.png",
+    "originalMass": "3420×1872",
+    "mass": "1710×936",
+    "sha256": "1391b4582c9ed6f9d313cbcab535d0e97b26bbdf257cb5896a62eb8e6c1a7b14"
+  },
+  "screenshots/de/lerntisch-hell.png": {
+    "datum": "2026-12-20",
+    "original": "6-lerntisch-hell.png",
+    "originalMass": "3420×1872",
+    "mass": "1710×936",
+    "sha256": "c774293d47be3686e20f1535b8f4a98b41f2a966673b6cf9b433e2b5525386e8"
+  },
+  "screenshots/de/rechner-dunkel.png": {
+    "datum": "2026-12-20",
+    "original": "1-rechner-dunkel.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "6f84c5598215411f8ddb7c2f17c9495c155b7412503f0a4b168ff91982cda98e"
+  },
+  "screenshots/de/rechner-hell.png": {
+    "datum": "2026-12-20",
+    "original": "1-rechner-hell.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "5b29901c0d63280f23375528adc589c16f623a2998705b3667a22856ef9b61c2"
+  },
+  "screenshots/de/sessions-dunkel.png": {
+    "datum": "2026-12-20",
+    "original": "5-sessions-dunkel.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "e62b05a017da7559544882b55b9077a81d82f0ac1ccd4e0ad243e7a0af886b6b"
+  },
+  "screenshots/de/sessions-hell.png": {
+    "datum": "2026-12-20",
+    "original": "5-sessions-hell.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "6cc332050eb3cddbe03abb7ef8f89f129913f00be216406531875f0de35979c6"
+  },
+  "screenshots/de/solver-dunkel.png": {
+    "datum": "2026-12-20",
+    "original": "2-solver-dunkel.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "c5d56209eef42d529f24e114061a039b9ec2abf0ff1ed3bf334bddc6ec73bf2b"
+  },
+  "screenshots/de/solver-hell.png": {
+    "datum": "2026-12-20",
+    "original": "2-solver-hell.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "4d9bb42a2a9028060b07eac1177f07f59369f8cf05376dcb8e1eab215d5d7f94"
+  },
+  "screenshots/de/trainer-dunkel.png": {
+    "datum": "2026-12-20",
+    "original": "3-trainer-dunkel.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "5492a1bc0172446aee0f9aecb0a9b8f1f4ce55b7a75ce3af1346a5d4ba147e63"
+  },
+  "screenshots/de/trainer-hell.png": {
+    "datum": "2026-12-20",
+    "original": "3-trainer-hell.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "5ce77739bfc2e9f45f64422fc0318bae8939c6125768d262b0ebbae97f9a4943"
+  }
+}

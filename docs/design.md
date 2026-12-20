@@ -2,17 +2,15 @@
 
 ## Grundsätze
 
-- Dunkel, ruhig, volle Breite. Schwarz `#000`, Text `#F5F5F7`.
+- Dunkel, ruhig, volle Breite. Schwarz `#000`, Karten `#1C1C1E`, Text `#FFFFFF`.
 - Systemschrift von Apple (SF Pro über `-apple-system`).
 - Kurze Sätze ohne Doppelpunkt und ohne Komma.
 - Keine Schatten und kein Glühen auf Karten. Tiefe entsteht über Flächen und Abstände.
 - Bewegung nur, wenn das Gerät sie nicht abgeschaltet hat (`prefers-reduced-motion`).
 
-## Farben
+## Farben und Rundungen
 
-Die Farben stehen als Variablen in `src/assets/css/parts/01-tokens.css`. Neue Farben dort anlegen und nicht direkt im CSS verwenden.
-
-Text muss überall mindestens 4,5:1 Kontrast haben. Die Tests prüfen das mit axe.
+Alle Werte kommen aus der App (`design/app/`). Regeln dazu in [`regeln.md`](regeln.md), Regel 2.
 
 ## Schriftgrößen
 

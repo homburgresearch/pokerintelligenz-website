@@ -1,7 +1,7 @@
 /* ---------- Fußzeile ---------- */
 .foot {
-  border-top: 1px solid var(--line);
-  color: var(--muted-2);
+  border-top: 1px solid var(--separator);
+  color: var(--text-secondary);
   padding-bottom: env(safe-area-inset-bottom);
 }
 .foot-1 {
@@ -24,11 +24,6 @@
 .foot-brand .logo {
   width: 32px;
   height: 32px;
-  border-radius: var(--radius-s);
-}
-.foot-brand .logo svg {
-  width: 17px;
-  height: 17px;
 }
 .foot-2 {
   padding-block: 24px 40px;
@@ -40,7 +35,7 @@
 }
 .foot-2 p {
   font-size: 14px;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 .foot-nav {
   display: flex;
@@ -49,7 +44,7 @@
   font-size: 14px;
 }
 .foot-nav a {
-  color: var(--muted);
+  color: var(--text-secondary);
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -58,7 +53,7 @@
   color: var(--text);
 }
 .foot-3 {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--separator);
   padding-block: 22px 32px;
   display: flex;
   flex-wrap: wrap;

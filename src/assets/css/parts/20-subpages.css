@@ -43,7 +43,7 @@
 .tile > p:last-child {
   font-size: 17px;
   line-height: 1.5;
-  color: var(--text-2);
+  color: var(--text-secondary);
 }
 .sec {
   padding-bottom: clamp(96px, 10vw, 140px);
@@ -64,7 +64,7 @@
   flex: 1 1 300px;
   min-width: 0;
   position: relative;
-  border-top: 1px solid var(--white-16);
+  border-top: 1px solid var(--separator);
   padding: 40px 40px 0 0;
 }
 .station::before {
@@ -74,13 +74,13 @@
   top: -6px;
   width: 11px;
   height: 11px;
-  border-radius: var(--radius-round);
+  border-radius: var(--radius-capsule);
   background: var(--c);
-  box-shadow: 0 0 0 5px var(--black);
+  box-shadow: 0 0 0 5px var(--page);
 }
 .station .via {
   font-size: 13px;
-  color: var(--muted-2);
+  color: var(--text-secondary);
   letter-spacing: 0.02em;
 }
 .station .lbl {
@@ -118,7 +118,7 @@
 .toc a {
   display: block;
   padding: 6px 0;
-  color: var(--muted-2);
+  color: var(--text-secondary);
   font-size: 15px;
 }
 .toc a:hover {
@@ -131,7 +131,7 @@
 }
 .legal-body section {
   padding-block: 36px;
-  border-top: 1px solid var(--white-10);
+  border-top: 1px solid var(--separator);
 }
 .legal-body section:first-child {
   border-top: 0;
@@ -141,7 +141,7 @@
 .legal-body li {
   font-size: 17px;
   line-height: 1.65;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 .legal-body p {
   margin-top: 14px;
@@ -163,7 +163,7 @@
   flex: 0 0 6px;
   height: 6px;
   margin-top: 11px;
-  border-radius: var(--radius-round);
+  border-radius: var(--radius-capsule);
   background: var(--green);
 }
 .legal-body strong {
@@ -172,7 +172,7 @@
 }
 .legal-body a {
   text-decoration: underline;
-  text-decoration-color: var(--blue-40);
+  text-decoration-color: var(--separator);
   text-underline-offset: 3px;
 }
 @media (max-width: 900px) {
@@ -183,9 +183,9 @@
     position: static;
     margin-bottom: 40px;
     padding: 20px 24px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-l);
+    background: var(--background);
+    border: 1px solid var(--separator);
+    border-radius: var(--radius-container);
   }
   .toc a {
     padding: 9px 0;
@@ -239,13 +239,13 @@
   flex-direction: column;
   gap: 10px;
   font-size: 16px;
-  color: var(--text-2);
+  color: var(--text-secondary);
 }
 .tip li {
   display: flex;
   gap: 10px;
   align-items: center;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--separator);
   padding-top: 10px;
 }
 .tip svg {
@@ -294,7 +294,7 @@
 }
 .acc-top span {
   font-size: 15px;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 .acc-line {
   margin-top: 10px;
@@ -305,14 +305,14 @@
 .acc-line > div {
   flex: 1 1 0;
   height: 14px;
-  border-radius: var(--radius-s);
-  background: var(--white-08);
+  border-radius: var(--radius-small);
+  background: var(--fill);
   overflow: hidden;
 }
 .acc-line i {
   display: block;
   height: 100%;
-  border-radius: var(--radius-s);
+  border-radius: var(--radius-small);
 }
 .acc-line b {
   flex: 0 0 72px;
@@ -354,7 +354,7 @@
   font-style: normal;
   font-size: 18px;
   line-height: 1.6;
-  color: var(--text-2);
+  color: var(--text-secondary);
 }
 .imp .btn {
   margin-top: auto;

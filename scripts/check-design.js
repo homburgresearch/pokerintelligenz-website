@@ -1,8 +1,8 @@
-// Prüft, dass überall nur Farben und Rundungen aus src/_data/tokens.json vorkommen.
+// Prüft, dass überall nur Designwerte der App (design/app/) und begründete Ergänzungen (design/web.json) vorkommen.
 // CSS prüft Stylelint. Dieses Skript prüft Vorlagen, JavaScript, SVG und die Namen in var(--…).
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { allowedHex, normaliseHex, tokenNames, tokens } from './lib/tokens.js';
+import { allowedHex, normaliseHex, palette, tokenNames, variables, web } from './lib/tokens.js';
 
 function walk(dir, exts) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -14,18 +14,16 @@ function walk(dir, exts) {
 
 const errors = [];
 
-// 1. Jede Farbe der Liste ist ein gültiger Hex-Wert, jeder Verweis zeigt auf eine vorhandene Farbe
-for (const [name, hex] of Object.entries(tokens.colors)) {
-  if (!/^#[0-9a-f]{6}$/.test(hex))
-    errors.push(`tokens.json: ${name} muss sechsstellig und klein geschrieben sein (${hex})`);
+// 1. Ergänzungen der Webseite: begründet und nicht schon in der App vorhanden
+for (const [name, e] of Object.entries(web.ergaenzungen)) {
+  if (!e.grund?.trim()) errors.push(`design/web.json: Ergänzung ${name} hat keinen Grund`);
 }
-for (const [name, [base]] of Object.entries(tokens.transparent)) {
-  if (!tokens.colors[base])
-    errors.push(`tokens.json: ${name} verweist auf unbekannte Farbe ${base}`);
+for (const name of web.matrixVerlauf.farben) {
+  if (!palette[name]) errors.push(`design/web.json: matrixVerlauf nennt unbekannte Farbe ${name}`);
 }
-for (const name of tokens.matrixRamp) {
-  if (!tokens.colors[name]) errors.push(`tokens.json: matrixRamp nennt unbekannte Farbe ${name}`);
-}
+const names = variables.map(([n]) => n);
+const dup = names.filter((n, i) => names.indexOf(n) !== i);
+if (dup.length) errors.push(`Doppelte Namen: ${[...new Set(dup)].join(', ')}`);
 
 // 2. Hex-Farben in Vorlagen, JavaScript und SVG
 const markup = [
@@ -42,7 +40,7 @@ for (const file of markup) {
     if (/href="$|url\($/.test(before)) continue;
     if (!allowedHex.has(normaliseHex(m[0]))) {
       const line = text.slice(0, m.index).split('\n').length;
-      errors.push(`${file}:${line} Farbe ${m[0]} steht nicht in tokens.json`);
+      errors.push(`${file}:${line} Farbe ${m[0]} steht nicht in den Designwerten der App`);
     }
   }
   for (const m of text.matchAll(/rgba?\([^)]*\)/g)) {
@@ -72,6 +70,7 @@ if (errors.length) {
   console.error(`\n${errors.length} Verstöße gegen die Design-Liste.`);
   process.exit(1);
 }
+const count = (g) => variables.filter(([, , group]) => group === g).length;
 console.log(
-  `Design OK: ${Object.keys(tokens.colors).length} Farben, ${Object.keys(tokens.transparent).length} Transparenzen, ${Object.keys(tokens.radii).length} Rundungen.`,
+  `Design OK: nur Werte der App (${Object.keys(palette).length} deckende Farben, ${count('Rundungen')} Rundungen, ${count('Schatten')} Schatten) und ${Object.keys(web.ergaenzungen).length} begründete Ergänzungen.`,
 );

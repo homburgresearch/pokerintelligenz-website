@@ -101,7 +101,7 @@
           "label": "Calculator",
           "title": "Calculate,\ndon't guess.",
           "text": "Against one or more opponents, with narrowed ranges.",
-          "image": "calculator",
+          "image": "rechner",
           "alt": "Calculator with winning chance"
         },
         {
@@ -115,7 +115,7 @@
           "label": "Progress",
           "title": "See exactly where\nyou lose.",
           "text": "Progress by area and which spots you should practise.",
-          "image": "progress",
+          "image": "lernstand",
           "alt": "Progress by area"
         },
         {

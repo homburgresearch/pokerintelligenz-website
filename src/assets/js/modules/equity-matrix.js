@@ -26,7 +26,7 @@ export function initMatrix() {
   };
 
   const setCard = (card, rank, red) => {
-    const color = red ? '#E0201A' : '#1D1D1F';
+    const color = red ? '#E0201A' : '#000000';
     card.style.color = color;
     card.querySelector('span').textContent = rank;
     card.querySelector('svg').setAttribute('fill', color);

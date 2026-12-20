@@ -8,10 +8,10 @@
   background:
     radial-gradient(
       800px circle at var(--mx, 50%) var(--my, 280px),
-      var(--indigo-15),
+      var(--indigo-tint),
       transparent 60%
     ),
-    var(--black);
+    var(--page);
 }
 .badge {
   display: inline-flex;
@@ -19,19 +19,19 @@
   gap: 10px;
   font-size: 15px;
   font-weight: 500;
-  color: var(--text-2);
-  background: var(--white-05);
-  border: 1px solid var(--white-10);
+  color: var(--text-secondary);
+  background: var(--fill);
+  border: 1px solid var(--separator);
   padding: 7px 16px 7px 8px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-capsule);
 }
 .badge b {
   font-size: 12px;
   font-weight: 700;
-  color: var(--black);
+  color: var(--page);
   background: var(--green);
   padding: 3px 9px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-capsule);
   letter-spacing: 0.02em;
 }
 .hero h1 {
@@ -53,9 +53,9 @@
 .eq {
   margin: clamp(56px, 7vw, 88px) auto 0;
   max-width: 1360px;
-  background: var(--surface-80);
-  border: 1px solid var(--white-10);
-  border-radius: var(--radius-xl);
+  background: var(--background);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-container);
   padding: clamp(16px, 3vw, 56px);
   display: flex;
   flex-wrap: wrap;
@@ -77,7 +77,7 @@
   min-width: 0;
   border: 0;
   padding: 0;
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-cell);
   cursor: pointer;
   font-size: clamp(7.5px, 0.72vw, 12px);
   font-weight: 600;
@@ -88,7 +88,7 @@
 }
 .cell[aria-pressed='true'] {
   box-shadow:
-    0 0 0 2px var(--black),
+    0 0 0 2px var(--page),
     0 0 0 4px var(--text);
   position: relative;
   z-index: 3;
@@ -99,19 +99,19 @@
   align-items: center;
   gap: 12px;
   font-size: 13px;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 .eq-scale i {
   flex: 1 1 0;
   height: 8px;
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-cell);
   background: linear-gradient(
     90deg,
-    var(--night),
-    var(--violet-deep),
-    var(--violet),
+    var(--background),
+    var(--indigo-light-hc),
+    var(--indigo-light),
     var(--blue),
-    var(--ice)
+    var(--blue-hc)
   );
 }
 .eq-read {
@@ -129,8 +129,8 @@
 .pc {
   width: 64px;
   height: 88px;
-  background: var(--white);
-  border-radius: var(--radius-m);
+  background: var(--text);
+  border-radius: var(--radius-element);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -160,21 +160,21 @@
 .bar {
   margin-top: 16px;
   height: 10px;
-  border-radius: var(--radius-xs);
-  background: var(--white-08);
+  border-radius: var(--radius-cell);
+  background: var(--fill);
   overflow: hidden;
 }
 .bar i {
   display: block;
   height: 100%;
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-cell);
   background: var(--blue);
   transition: width 0.5s var(--ease);
 }
 .stats {
   display: flex;
   flex-wrap: wrap;
-  border-top: 1px solid var(--white-10);
+  border-top: 1px solid var(--separator);
   padding-top: 20px;
   row-gap: 16px;
 }
@@ -191,7 +191,7 @@
   display: block;
   margin-top: 4px;
   font-size: 13px;
-  color: var(--muted-2);
+  color: var(--text-secondary);
   padding-right: 8px;
   -webkit-hyphens: auto;
   hyphens: auto;
@@ -214,7 +214,7 @@
     width: 48px;
     height: 66px;
     font-size: 22px;
-    border-radius: var(--radius-s);
+    border-radius: var(--radius-small);
   }
   .pc svg {
     width: 17px;
@@ -244,7 +244,7 @@
     display: none;
   }
   .cell {
-    border-radius: var(--radius-xs);
+    border-radius: var(--radius-cell);
   }
   .eq-grid {
     gap: 2px;
@@ -321,14 +321,14 @@
   position: absolute;
   width: 80%;
   aspect-ratio: 1;
-  border-radius: var(--radius-round);
+  border-radius: var(--radius-capsule);
   filter: blur(40px);
   transition: background 0.8s;
 }
 .phone {
   position: relative;
   width: min(340px, 70%);
-  aspect-ratio: 600 / 1292;
+  aspect-ratio: 936 / 1710;
   max-height: 100%;
 }
 .phone img {
@@ -343,8 +343,8 @@
   transition:
     opacity 0.7s ease,
     transform 0.7s var(--ease);
-  -webkit-mask-image: linear-gradient(var(--black) 80%, transparent);
-  mask-image: linear-gradient(var(--black) 80%, transparent);
+  -webkit-mask-image: linear-gradient(var(--page) 80%, transparent);
+  mask-image: linear-gradient(var(--page) 80%, transparent);
 }
 .phone img.on {
   opacity: 1;
@@ -371,8 +371,8 @@
     aspect-ratio: 600 / 1000;
     object-fit: cover;
     object-position: top;
-    -webkit-mask-image: linear-gradient(var(--black) 70%, transparent);
-    mask-image: linear-gradient(var(--black) 70%, transparent);
+    -webkit-mask-image: linear-gradient(var(--page) 70%, transparent);
+    mask-image: linear-gradient(var(--page) 70%, transparent);
   }
 }
 
@@ -408,9 +408,9 @@
 .arw {
   width: 52px;
   height: 52px;
-  border-radius: var(--radius-round);
+  border-radius: var(--radius-capsule);
   border: 0;
-  background: var(--white-10);
+  background: var(--key);
   color: var(--text);
   cursor: pointer;
   display: flex;
@@ -421,7 +421,7 @@
     opacity 0.2s;
 }
 .arw:hover {
-  background: var(--white-22);
+  background: var(--raised);
 }
 .arw:disabled {
   opacity: 0.35;
@@ -523,7 +523,7 @@
   display: block;
   margin-top: 4px;
   font-size: 15px;
-  color: var(--muted-2);
+  color: var(--text-secondary);
 }
 .gto {
   flex: 1 1 480px;
@@ -545,9 +545,9 @@
   font-size: 13px;
   font-weight: 600;
   color: var(--green);
-  background: var(--green-14);
+  background: var(--green-tint);
   padding: 6px 12px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-capsule);
 }
 .board {
   margin-top: 16px;
@@ -560,7 +560,7 @@
   width: 48px;
   height: 64px;
   font-size: 20px;
-  border-radius: var(--radius-m);
+  border-radius: var(--radius-element);
   gap: 2px;
 }
 .board .pc svg {
@@ -570,7 +570,7 @@
 .board span.small {
   margin-left: 8px;
   font-size: 15px;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 .mix {
   margin-top: 28px;
@@ -579,14 +579,14 @@
   height: 16px;
 }
 .mix i {
-  border-radius: var(--radius-s);
+  border-radius: var(--radius-small);
 }
 .row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto 80px;
   gap: 16px;
   padding: 16px 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--separator);
   font-size: 18px;
   align-items: center;
 }
@@ -608,14 +608,14 @@ thead .row {
   border-top: 0;
   padding: 10px 0;
   font-size: 13px;
-  color: var(--muted-2);
+  color: var(--text-secondary);
 }
 .row > :nth-child(2),
 .row > :nth-child(3) {
   text-align: right;
 }
 .row > :nth-child(2) {
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 .row > :nth-child(3) {
   font-weight: 700;
@@ -627,16 +627,16 @@ thead .row {
   display: inline-block;
   width: 10px;
   height: 10px;
-  border-radius: var(--radius-round);
+  border-radius: var(--radius-capsule);
   margin-right: 12px;
 }
 .note {
   margin-top: 16px;
   font-size: 15px;
   line-height: 1.5;
-  color: var(--muted);
-  background: var(--white-05);
-  border-radius: var(--radius-l);
+  color: var(--text-secondary);
+  background: var(--fill);
+  border-radius: var(--radius-container);
   padding: 14px 16px;
 }
 @media (max-width: 480px) {
@@ -777,9 +777,9 @@ thead .row {
   font-size: 14px;
   font-weight: 600;
   color: var(--indigo);
-  border: 1px solid var(--indigo-40);
+  border: 1px solid var(--indigo-light);
   padding: 7px 16px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-capsule);
 }
 .pro-head h2 {
   margin-top: 24px;
@@ -797,9 +797,8 @@ thead .row {
   padding: clamp(28px, 3.4vw, 56px);
 }
 .plan-pro {
-  background: linear-gradient(160deg, var(--night-2), var(--surface) 60%);
-  border-color: var(--indigo-40);
-  box-shadow: 0 40px 120px var(--violet-28);
+  background: linear-gradient(160deg, var(--indigo-tint), transparent 60%), var(--background);
+  border-color: var(--indigo-light);
 }
 .plan > p:first-child {
   font-size: 22px;
@@ -816,7 +815,7 @@ thead .row {
   white-space: nowrap;
   font-size: 20px;
   font-weight: 500;
-  color: var(--muted);
+  color: var(--text-secondary);
   letter-spacing: 0;
 }
 .plan .check {
@@ -857,8 +856,8 @@ thead .row {
   width: min(1400px, 100%);
   height: 600px;
   transform: translate(-50%, -50%);
-  border-radius: var(--radius-round);
-  background: radial-gradient(ellipse, var(--deep-blue-35), transparent 65%);
+  border-radius: var(--radius-capsule);
+  background: radial-gradient(ellipse, var(--blue-tint), transparent 65%);
   filter: blur(40px);
   pointer-events: none;
 }

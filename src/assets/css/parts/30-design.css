@@ -15,18 +15,26 @@
 }
 
 .tokens code {
-  color: var(--muted);
+  color: var(--text-secondary);
   font-size: 13px;
 }
 
 .swatch {
   height: 72px;
-  border-radius: var(--radius-m);
-  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-element);
+  border: 1px solid var(--separator);
 }
 
 .swatch-radius {
   width: 96px;
   height: 96px;
-  background: var(--surface);
+  background: var(--background);
+}
+
+.tokens-text {
+  grid-template-columns: 1fr;
+}
+
+.tokens-text span {
+  color: var(--text-secondary);
 }

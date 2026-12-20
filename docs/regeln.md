@@ -4,8 +4,8 @@ Diese Regeln gelten für jede Änderung an der Webseite. Wo es geht, prüft eine
 
 | Nr. | Regel                                   | Geprüft durch                                 |
 | --- | --------------------------------------- | --------------------------------------------- |
-| 1   | Bilder nur über den Import              | `images:import`, `lint:images`, Git-Hook      |
-| 2   | Nur Farben und Rundungen aus der Liste  | `lint:css`, `lint:design`                     |
+| 1   | Bilder und Icon nur über den Import     | `images:import`, `lint:images`, Git-Hook      |
+| 2   | Nur Designwerte der App                 | `lint:css`, `lint:design`                     |
 | 3   | Deutsch und Englisch immer zusammen     | `lint:texts`, Git-Hook                        |
 | 4   | Datenschutz geändert heißt Datum ändern | Git-Hook                                      |
 | 5   | Nichts von fremden Servern laden        | `lint:links`                                  |
@@ -15,37 +15,48 @@ Diese Regeln gelten für jede Änderung an der Webseite. Wo es geht, prüft eine
 | 9   | Jede Änderung im CHANGELOG              | Git-Hook (Hinweis), Vorlage für Pull Requests |
 | 10  | Inhalt der Screenshots                  | von Hand, Checkliste unten                    |
 
-## 1. Bilder nur über den Import
+## 1. Bilder und Icon nur über den Import
 
-Rohbilder aus der App kommen nie direkt nach `src/images/screenshots/`. Der Weg ist immer:
+Aufnahmen und App-Icon kommen nie direkt nach `src/images/`. Der Weg ist immer:
 
-1. Rohbild nach `rohbilder/de/` oder `rohbilder/en/` legen, Name wie auf der Seite (`solver.png`).
-2. `npm run images:check` prüft das Bild:
-   - PNG oder JPG
-   - Hochformat
-   - Seitenverhältnis eines aktuellen iPhones (kein iPhone SE, kein iPad)
-   - mindestens 1080 px breit
-   - nicht leer oder einfarbig
-   - der Name ist bekannt
-3. `npm run images:import` macht daraus das fertige Bild:
-   - bringt es auf das Einheitsmaß **1179 × 2556 px**
-   - rundet die Ecken einheitlich
-   - **entfernt alle Metadaten** (Aufnahmeort, Gerät, Uhrzeit)
-   - trägt **Datum**, Originalname, Originalmaß und Prüfsumme in `src/images/screenshots/bilder.json` ein
-4. Das Rohbild wandert nach `rohbilder/archiv/<datum>/`. Der Ordner `rohbilder/` wird nie hochgeladen.
+1. Die App liefert die Aufnahmen im iPhone-Rahmen, je Bildschirm hell und dunkel, als PNG mit **transparentem Hintergrund** (Ordner „transparent“, nicht „schwarz“).
+2. Aufnahmen nach `rohbilder/de/` oder `rohbilder/en/` legen, so wie sie kommen, z. B. `1-rechner-hell.png`. Das App-Icon (`app-icon-1024.png`) kommt nach `rohbilder/icon/`.
+3. `npm run images:check` prüft jedes Bild:
+   - Name bekannt (`rechner`, `solver`, `trainer`, `lernstand`, `sessions`, `lerntisch`) und endet auf `-hell` oder `-dunkel`
+   - PNG, Hintergrund transparent
+   - Seitenverhältnis des iPhone-Rahmens (1872 × 3420, Lerntisch quer)
+   - mindestens 1872 px an der kurzen Seite
+   - Icon quadratisch und mindestens 1024 px
+4. `npm run images:import` macht daraus die fertigen Bilder:
+   - Aufnahmen auf das Einheitsmaß **936 × 1710 px** (quer 1710 × 936)
+   - Icon in allen Größen (Favicon, Apple-Touch-Icon, Logo)
+   - **alle Metadaten entfernt** (Aufnahmeort, Gerät, Uhrzeit)
+   - **Datum**, Originalname, Originalmaß und Prüfsumme in `src/images/bilder.json`
+5. Die Rohbilder wandern nach `rohbilder/archiv/<datum>/`. Der Ordner `rohbilder/` wird nie hochgeladen.
 
-Wird ein Screenshot danach von Hand verändert, passt die Prüfsumme nicht mehr und die Prüfung schlägt fehl. Gibt es ein Bild auf Deutsch und Englisch mit unterschiedlichem Datum, kommt ein Hinweis.
+Wird ein Bild danach von Hand verändert, passt die Prüfsumme nicht mehr und die Prüfung schlägt fehl. Fehlt eine Aufnahme auf Englisch oder sind beide Sprachen verschieden alt, kommt ein Hinweis.
 
-Einheitsmaß und Grenzwerte stehen in `src/_data/tokens.json` unter `screenshot`.
+Welche Variante die Seite zeigt, steht in `design/web.json` unter `screenshots.variante` (`hell` oder `dunkel`). Die Kachel „Dunkelmodus“ zeigt immer `rechner-dunkel`.
 
-## 2. Nur Farben und Rundungen aus der Liste
+Vorschaubilder für geteilte Links erzeugt `npm run images:social` aus Titel, Icon und Farben.
 
-Die einzige Quelle ist `src/_data/tokens.json`. Ansehen lässt sich die Liste unter `/design.html`. Die Seite ist intern, nicht verlinkt und nicht in Suchmaschinen.
+## 2. Nur Designwerte der App
 
-- Im CSS nur `var(--name)`. Keine Hex-Werte, kein `rgb()`, keine Farbnamen wie `white`.
-- Rundungen nur als `var(--radius-xs)` bis `var(--radius-xl)`, `var(--radius-pill)` oder `var(--radius-round)`.
-- In Vorlagen, SVG und JavaScript sind Hex-Werte erlaubt, aber nur solche aus der Liste.
-- Eine neue Farbe kommt erst in die Liste, dann ins CSS. Jede neue Farbe braucht einen Grund im Commit.
+Die einzige Quelle für Farben, Rundungen, Abstände und Schatten ist die App: `design/app/` enthält `tokens.json`, `tokens.css` und `README.md` **unverändert** aus dem App-Repo (`PokerIntelligenz/DesignSystem/Theme.swift`, `docs/FARBEN.md`). Ändern sich die Werte in der App, werden alle drei Dateien zusammen ersetzt. Der Git-Hook prüft das.
+
+Daraus entstehen beim Bauen die CSS-Variablen. Ansehen unter `/design.html` (intern, nicht verlinkt, nicht in Suchmaschinen).
+
+- Auf Schwarz gelten die **Dunkelmodus-Werte**: `var(--green)`, `var(--blue)` usw.
+- Knöpfe mit weißer Schrift: `var(--green-fill)`, `var(--blue-fill)` usw.
+- Hauch hinter Inhalt: nur `var(--…-tint)` mit 12 % Deckkraft.
+- Karten auf Schwarz: `var(--background)` (#1C1C1E) oder `var(--surface)` (#2C2C2E).
+- Schrift: `var(--text)`, zweitrangig `var(--text-secondary)`. Graue Großüberschriften `var(--raised)`.
+- `var(--gray)` nur für Grafik, nie für Schrift.
+- Rundungen nur `var(--radius-container)` 22, `element` 14, `small` 8, `cell` 4, `capsule`.
+- Schatten nur `var(--shadow-key)`, `lifted`, `floating`. Fokusringe (`0 0 0 2px …`) sind erlaubt.
+- Bei „Kontrast erhöhen“ schaltet die Seite automatisch auf die Kontrastwerte der App.
+- Im CSS keine Hex-Werte, kein `rgb()`, keine Farbnamen. In Vorlagen, SVG und JavaScript nur Hex-Werte aus der App.
+- Was die App nicht kennt, steht mit Grund in `design/web.json` unter `ergaenzungen`. Ergänzungen so wenig wie möglich.
 - Text braucht mindestens 4,5 : 1 Kontrast. Die Tests prüfen das.
 
 ## 3. Deutsch und Englisch immer zusammen
@@ -81,26 +92,26 @@ Geprüft wird auf iPhone SE, iPhone 15, iPhone 15 Pro Max, iPad mini, iPad Pro q
 
 ## 8. Namen
 
-- Dateien und Ordner klein, Wörter mit Bindestrich: `dark-mode.png`, `20-subpages.css`.
+- Dateien und Ordner klein, Wörter mit Bindestrich: `rechner-hell.png`, `20-subpages.css`.
 - Keine Leerzeichen, keine Umlaute, kein ß.
 - CSS-Klassen und Variablen ebenso.
-- Bildschlüssel in den Texten (`"image": "solver"`) entsprechen dem Dateinamen ohne Endung.
+- Bildschlüssel in den Texten (`"image": "solver"`) entsprechen dem Namen der Aufnahme ohne `-hell` oder `-dunkel`.
 
 ## 9. CHANGELOG
 
 Jede sichtbare Änderung bekommt eine Zeile in `CHANGELOG.md` unter „Unveröffentlicht“. Der Git-Hook erinnert daran.
 
-## 10. Inhalt der Screenshots (von Hand)
+## 10. Inhalt der Aufnahmen (von Hand)
 
 Vor dem Import kurz prüfen:
 
-- [ ] Statusleiste sauber: 9:41 Uhr, voller Akku, volles Netz (Apple-Standard)
-- [ ] keine Mitteilungen, keine Banner, kein Bildschirm-Aufnahme-Symbol
+- [ ] Statusleiste sauber: 9:41 Uhr, voller Akku, volles Netz
+- [ ] keine Mitteilungen, keine Banner
 - [ ] keine echten Namen, E-Mail-Adressen oder persönlichen Daten sichtbar
 - [ ] App-Sprache passt zum Ordner (`de/` deutsch, `en/` englisch)
 - [ ] gleicher Inhalt in beiden Sprachen, nur übersetzt
-- [ ] Erscheinungsbild wie die übrigen Bilder (hell oder dunkel einheitlich)
-- [ ] Werte und Preise im Bild stimmen mit dem Text auf der Seite überein
+- [ ] je Bildschirm hell und dunkel geliefert
+- [ ] Werte und Preise im Bild passen zum Text auf der Seite
 
 ## Notfall
 

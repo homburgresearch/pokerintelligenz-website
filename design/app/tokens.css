@@ -1,0 +1,107 @@
+/*
+ * Poker Intelligenz: Designwerte der App für die Webseite.
+ * Quelle: PokerIntelligenz/DesignSystem/Theme.swift und docs/FARBEN.md (App-Repo).
+ * Werte nur dort ändern und dann hierher übernehmen.
+ *
+ * Die Webseite hat einen tiefschwarzen Hintergrund. Darauf gelten die Werte für den
+ * Dunkelmodus (Standard unten). Die hellen Werte stehen für helle Flächen bereit.
+ */
+
+:root {
+  /* Seite */
+  --page: #000000;
+
+  /* Die sechs Farben, Dunkelmodus (für Schrift, Symbole, Linien, Balken auf Schwarz) */
+  --green: #32D74B;
+  --red: #FF8580;
+  --blue: #4DA3FF;
+  --orange: #FF9F0A;
+  --indigo: #8E8CFF;
+  --gray: #98989D;     /* nur Grafik, nie Schrift */
+
+  /* Dieselben Farben, hell (auf weißen Flächen) */
+  --green-light: #15852E;
+  --red-light: #E0201A;
+  --blue-light: #006BE0;
+  --orange-light: #B83000;
+  --indigo-light: #5856D6;
+  --gray-light: #8E8E93;
+
+  /* Mehr Kontrast (prefers-contrast: more) */
+  --green-hc: #7EE694;
+  --red-hc: #FF9C98;
+  --blue-hc: #85C0FF;
+  --orange-hc: #FFBD5C;
+  --indigo-hc: #ADABFF;
+  --gray-hc: #AEAEB2;
+
+  /* Flächen mit weißer Schrift: immer der helle Wert (weiße Schrift mindestens 4,7 : 1) */
+  --green-fill: #15852E;
+  --red-fill: #E0201A;
+  --blue-fill: #006BE0;
+  --orange-fill: #B83000;
+
+  /* Neutrale Töne, dunkel */
+  --background: #1C1C1E;
+  --surface: #2C2C2E;
+  --raised: #636366;
+  --key: #48484A;
+  --fill: rgba(118, 118, 128, 0.24);
+  --separator: rgba(84, 84, 88, 0.60);
+  --text: #FFFFFF;
+  --text-secondary: #C7C7CC;
+
+  /* Neutrale Töne, hell */
+  --background-light: #F2F2F7;
+  --surface-light: #FFFFFF;
+  --fill-light: rgba(118, 118, 128, 0.12);
+  --separator-light: rgba(60, 60, 67, 0.29);
+  --text-light: #000000;
+  --text-secondary-light: #636366;
+
+  /* Hauch: die eine Farbe mit 12 % Deckkraft hinter Inhalt */
+  --tint-opacity: 0.12;
+
+  /* Rundungen (px = pt) */
+  --radius-container: 22px; /* Karten, große Flächen */
+  --radius-element: 14px;   /* Spielkarten, Tasten, Eingabefelder, Kästen in einer Karte */
+  --radius-small: 8px;      /* kleine Teile, Markierungen */
+  --radius-cell: 4px;       /* Zellen der Range-Tabelle */
+  --radius-capsule: 999px;  /* alles, was man antippt */
+
+  /* Abstände: Raster in 4er-Schritten, plus 2 zwischen Titel und Untertitel */
+  --space-hairline: 2px;
+  --space-xs: 4px;
+  --space-s: 8px;
+  --space-m: 12px;
+  --space-l: 16px;
+  --space-card: 20px;
+  --space-screen: 24px;
+  --space-xl: 32px;
+
+  /* Größen */
+  --tap-min: 44px;
+  --button-height: 54px;
+  --row-height: 56px;
+  --bar-height: 8px;
+
+  /* Schatten (nur diese drei) */
+  --shadow-key: 0 1px 0 rgba(0, 0, 0, 0.14);
+  --shadow-lifted: 0 2px 4px rgba(0, 0, 0, 0.10);
+  --shadow-floating: 0 6px 14px rgba(0, 0, 0, 0.08);
+
+  /* Schrift: die Systemschrift von Apple (SF Pro), sonst die des Geräts */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --green: var(--green-hc);
+    --red: var(--red-hc);
+    --blue: var(--blue-hc);
+    --orange: var(--orange-hc);
+    --indigo: var(--indigo-hc);
+    --gray: var(--gray-hc);
+    --text-secondary: #E5E5EA;
+  }
+}

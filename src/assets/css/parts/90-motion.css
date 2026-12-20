@@ -15,7 +15,7 @@
 }
 @keyframes lit {
   from {
-    color: var(--graphite);
+    color: var(--surface);
   }
 }
 @keyframes grow {
@@ -60,7 +60,7 @@
   }
   .lift:hover {
     transform: translateY(-6px);
-    border-color: var(--white-22);
+    border-color: var(--separator);
   }
 }
 @media (prefers-reduced-motion: reduce) {

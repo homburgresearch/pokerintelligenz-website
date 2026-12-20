@@ -1,4 +1,4 @@
-/* Farben und Rundungen kommen aus src/_data/tokens.json und werden automatisch davor gesetzt.
+/* Farben, Rundungen, Abstände und Schatten kommen aus design/app/ und werden automatisch davor gesetzt.
    Hier stehen nur Werte ohne Farbe: Abstände, Bewegung, Schrift. */
 
 :root {

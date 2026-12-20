@@ -50,7 +50,10 @@ pokerintelligenz-website/
 │   ├── dependabot.yml          Monatliche Updates der Werkzeuge
 │   └── pull_request_template.md
 ├── .vscode/                    Empfohlene Erweiterungen und Einstellungen
-├── docs/                       Notizen zu Design und Abläufen
+├── design/
+│   ├── app/                    Designwerte der App, unverändert (Quelle)
+│   └── web.json                Ergänzungen der Webseite, Bildmaße
+├── docs/                       Regeln und Notizen
 ├── .githooks/                  Prüfung vor jedem Commit
 ├── rohbilder/                  Eingang für App-Screenshots (wird nicht hochgeladen)
 ├── scripts/                    Import und Prüfungen
@@ -60,7 +63,6 @@ pokerintelligenz-website/
 │   │   │   ├── de.json         Alle deutschen Texte
 │   │   │   └── en.json         Alle englischen Texte
 │   │   ├── site.js             Adressen, App-Store-Link, Seitenliste
-│   │   ├── tokens.json         Erlaubte Farben, Rundungen, Bildmaß
 │   │   ├── equity.json         Gewinnchancen aller 169 Starthände
 │   │   └── matrix.js           Farben der Matrix auf der Startseite
 │   ├── _includes/
@@ -72,9 +74,10 @@ pokerintelligenz-website/
 │   │   ├── css/parts/          CSS in nummerierten Teilen
 │   │   └── js/modules/         JavaScript je Funktion
 │   ├── images/
-│   │   ├── screenshots/de/     App-Bilder Deutsch
-│   │   ├── screenshots/en/     App-Bilder Englisch
-│   │   ├── brand/              Favicon, Touch-Icon, App-Store-Abzeichen
+│   │   ├── bilder.json         Datum und Prüfsumme jedes Bildes
+│   │   ├── screenshots/de/     Aufnahmen Deutsch
+│   │   ├── screenshots/en/     Aufnahmen Englisch
+│   │   ├── brand/              App-Icon in allen Größen
 │   │   └── social/             Vorschaubilder für geteilte Links
 │   ├── de/                     Deutsche Seiten (Adressen ohne Sprachkürzel)
 │   ├── en/                     Englische Seiten unter /en/
@@ -86,15 +89,15 @@ pokerintelligenz-website/
 
 ## Bilder austauschen
 
-1. Rohbild aus der App nach `rohbilder/de/` oder `rohbilder/en/` legen, Name wie auf der Seite, z. B. `solver.png`.
+1. Aufnahmen aus der App (im iPhone-Rahmen, transparent) nach `rohbilder/de/` oder `rohbilder/en/` legen, Namen wie geliefert, z. B. `1-rechner-hell.png`. Das App-Icon nach `rohbilder/icon/`.
 2. `npm run images:check` prüft Format, Maß und Namen.
-3. `npm run images:import` bringt das Bild auf 1179 × 2556 px, rundet die Ecken, entfernt Metadaten und trägt das Datum in `src/images/screenshots/bilder.json` ein.
+3. `npm run images:import` bringt die Aufnahmen auf 936 × 1710 px, erzeugt alle Icon-Größen, entfernt Metadaten und trägt das Datum in `src/images/bilder.json` ein.
 
-Nie Bilder direkt in `src/images/screenshots/` kopieren. Die Prüfung lehnt sie ab. Mehr dazu in [`docs/regeln.md`](docs/regeln.md) und [`src/images/README.md`](src/images/README.md).
+Nie Bilder direkt in `src/images/` kopieren. Die Prüfung lehnt sie ab. Mehr dazu in [`docs/regeln.md`](docs/regeln.md) und [`src/images/README.md`](src/images/README.md).
 
 ## Farben und Rundungen
 
-Erlaubt ist nur, was in `src/_data/tokens.json` steht. Ansehen unter `/design.html` (intern, nicht verlinkt). Im CSS nur `var(--name)`.
+Alle Designwerte kommen aus der App: `design/app/` (unverändert aus dem App-Repo). Ändern sich die Werte in der App, dort alle drei Dateien ersetzen. Die wenigen Ergänzungen der Webseite stehen mit Grund in `design/web.json`. Ansehen unter `/design.html` (intern). Im CSS nur `var(--name)`.
 
 ## Texte ändern
 

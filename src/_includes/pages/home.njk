@@ -2,11 +2,11 @@
 {%- set h = t.home -%}
 {%- set spade = icons.suitPath("s") | trim -%}
 {%- set heart = icons.suitPath("h") | trim -%}
-{%- set stepGlow = ["var(--deep-blue-45)", "var(--violet-50)", "var(--rust-45)"] -%}
+{%- set stepGlow = ["var(--blue-tint)", "var(--indigo-tint)", "var(--orange-tint)"] -%}
 {%- set stepColor = ["var(--blue)", "var(--indigo)", "var(--orange)"] -%}
-{%- set toolColor = ["var(--blue)", "var(--green)", "var(--orange)", "var(--pink)", "var(--indigo)"] -%}
+{%- set toolColor = ["var(--blue)", "var(--green)", "var(--orange)", "var(--red)", "var(--indigo)"] -%}
 {%- set actionColor = ["#4DA3FF", "#8E8CFF", "#FF9F0A"] -%}
-{%- set smallColor = ["#F5F5F7", "#FF9F0A", "#32D74B"] -%}
+{%- set smallColor = ["#FFFFFF", "#FF9F0A", "#32D74B"] -%}
 {%- set dec = "," if lang == "de" else "." -%}
 
 <header id="top" class="hero w">
@@ -30,7 +30,7 @@
     <div class="eq-read" aria-live="polite">
       <p class="eyebrow" style="color:var(--indigo)">{{ h.matrix.hand }}</p>
       <div class="eq-top">
-        <div class="eq-hand">{{ icons.card("A", "s", "#1D1D1F", "c1") }}{{ icons.card("K", "s", "#1D1D1F", "c2") }}<span class="eq-name" id="h-name">AKs</span></div>
+        <div class="eq-hand">{{ icons.card("A", "s", "#000000", "c1") }}{{ icons.card("K", "s", "#000000", "c2") }}<span class="eq-name" id="h-name">AKs</span></div>
         <div><p class="eq-val num" id="h-eq">67{{ dec }}3 %</p></div>
       </div>
       <div>
@@ -131,10 +131,10 @@
   <div class="bento-grid">
     <div class="card lift rv b-dark">
       <div><p class="eyebrow" style="color:var(--indigo)">{{ h.bento.dark.eyebrow }}</p><h3 class="h3" style="margin-top:12px">{{ h.bento.dark.title }}</h3><p class="body">{{ h.bento.dark.text }}</p></div>
-      {% screenshot "dark-mode", h.bento.dark.alt, lang %}
+      {% screenshot "rechner-dunkel", h.bento.dark.alt, lang %}
     </div>
     <div class="card lift rv b-suits">
-      <div class="suits">{{ icons.suit("s", "#F5F5F7") }}{{ icons.suit("h", "#FF8580") }}{{ icons.suit("d", "#4DA3FF") }}{{ icons.suit("c", "#32D74B") }}</div>
+      <div class="suits">{{ icons.suit("s", "#FFFFFF") }}{{ icons.suit("h", "#FF8580") }}{{ icons.suit("d", "#4DA3FF") }}{{ icons.suit("c", "#32D74B") }}</div>
       <div><h3 class="h3">{{ h.bento.suits.title }}</h3><p class="body">{{ h.bento.suits.text }}</p></div>
     </div>
     {%- for b in h.bento.small %}
@@ -155,7 +155,7 @@
       <p{% if isPro %} style="color:#ADABFF"{% endif %}>{{ plan.name }}</p>
       <p class="price">{{ plan.price }}{% if plan.per %} <small>{{ plan.per }}</small>{% endif %}</p>
       <p class="sub{% if not isPro %} small{% endif %}"{% if isPro %} style="color:#ADABFF"{% endif %}>{{ plan.sub }}</p>
-      <ul class="check">{% for x in plan.items %}<li>{{ icons.check("#8E8CFF" if isPro else "#86868B") }}{{ x }}</li>{% endfor %}</ul>
+      <ul class="check">{% for x in plan.items %}<li>{{ icons.check("#8E8CFF" if isPro else "#98989D") }}{{ x }}</li>{% endfor %}</ul>
     </div>
     {%- endfor %}
   </div>

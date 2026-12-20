@@ -101,7 +101,7 @@
           "label": "Rechner",
           "title": "Rechnen\nstatt raten.",
           "text": "Gegen einen oder mehrere Gegner, mit eingegrenzten Ranges.",
-          "image": "calculator",
+          "image": "rechner",
           "alt": "Rechner mit Gewinnchance"
         },
         {
@@ -115,7 +115,7 @@
           "label": "Fortschritt",
           "title": "Sieh genau, wo\ndu verlierst.",
           "text": "Lernstand je Bereich und welche Situationen du üben solltest.",
-          "image": "progress",
+          "image": "lernstand",
           "alt": "Fortschritt je Bereich"
         },
         {

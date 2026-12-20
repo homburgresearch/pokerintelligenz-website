@@ -1,23 +1,23 @@
 /* ---------- Bausteine ---------- */
 .card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-xl);
+  background: var(--background);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-container);
 }
 .store {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  background: var(--black);
-  color: var(--white);
-  border: 1px solid var(--badge-gray);
-  border-radius: var(--radius-m);
+  background: var(--page);
+  color: var(--text);
+  border: 1px solid var(--gray);
+  border-radius: var(--radius-element);
   padding: 8px 22px 8px 16px;
   min-height: 56px;
 }
 .store:hover {
-  color: var(--white);
-  border-color: var(--white);
+  color: var(--text);
+  border-color: var(--text);
 }
 .store svg {
   width: 26px;
@@ -46,31 +46,31 @@
   gap: 8px;
   padding: 0 26px;
   min-height: 56px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-capsule);
   font-size: 18px;
   font-weight: 500;
   color: var(--text);
-  border: 1px solid var(--white-22);
+  border: 1px solid var(--separator);
 }
 .btn-ghost:hover {
   color: var(--text);
-  border-color: var(--white-50);
+  border-color: var(--text-secondary);
 }
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background: var(--text);
-  color: var(--black);
+  color: var(--page);
   padding: 0 28px;
   min-height: 50px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-capsule);
   font-size: 17px;
   font-weight: 600;
 }
 .btn:hover {
-  color: var(--black);
-  background: var(--white);
+  color: var(--page);
+  background: var(--text);
 }
 .check {
   list-style: none;
@@ -79,7 +79,7 @@
   flex-direction: column;
   gap: 16px;
   font-size: 18px;
-  color: var(--text-2);
+  color: var(--text-secondary);
 }
 .check li {
   display: flex;
@@ -94,7 +94,7 @@
 }
 
 details {
-  border-bottom: 1px solid var(--white-12);
+  border-bottom: 1px solid var(--separator);
 }
 summary {
   list-style: none;
@@ -127,8 +127,8 @@ details p {
   max-width: 62ch;
   font-size: 17px;
   line-height: 1.6;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 .qa {
-  border-top: 1px solid var(--white-12);
+  border-top: 1px solid var(--separator);
 }

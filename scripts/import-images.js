@@ -1,13 +1,14 @@
-// Übernimmt Rohbilder aus der App in die Webseite.
+// Übernimmt Aufnahmen und das App-Icon aus der App in die Webseite.
 //
-//   rohbilder/de/solver.png  →  prüfen  →  auf Einheitsmaß bringen  →  Ecken runden
-//   →  Metadaten (Ort, Gerät) entfernen  →  src/images/screenshots/de/solver.png
-//   →  Datum und Prüfsumme in src/images/screenshots/bilder.json eintragen
-//   →  Rohbild nach rohbilder/archiv/<datum>/ verschieben
+// Aufnahmen:  rohbilder/de/1-rechner-hell.png  →  prüfen  →  auf Einheitsmaß bringen
+//             →  Metadaten entfernen  →  src/images/screenshots/de/rechner-hell.png
+// App-Icon:   rohbilder/icon/app-icon-1024.png →  prüfen  →  alle Größen in src/images/brand/
 //
-// Aufruf:  npm run images:import            importiert alles aus rohbilder/
-//          npm run images:import -- --check  prüft nur, schreibt nichts
-//          npm run images:import -- --placeholder   markiert die Bilder als Platzhalter
+// Jedes übernommene Bild bekommt Datum, Originalname, Originalmaß und Prüfsumme in
+// src/images/bilder.json. Das Rohbild wandert nach rohbilder/archiv/<datum>/.
+//
+// Aufruf:  npm run images:import            übernimmt alles aus rohbilder/
+//          npm run images:check             prüft nur, schreibt nichts
 import { createHash } from 'node:crypto';
 import {
   existsSync,
@@ -19,148 +20,183 @@ import {
 } from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { tokens } from './lib/tokens.js';
+import { web } from './lib/tokens.js';
 
 const INBOX = 'rohbilder';
-const TARGET = 'src/images/screenshots';
-const MANIFEST = path.join(TARGET, 'bilder.json');
+const IMAGES = 'src/images';
+const MANIFEST = path.join(IMAGES, 'bilder.json');
 const LANGS = ['de', 'en'];
-const RAW_TYPES = ['png', 'jpeg'];
-const { width: W, height: H, cornerRadius: R, minWidth, aspectMin, aspectMax } = tokens.screenshot;
+const shots = web.screenshots;
+const SOURCE_RATIO = shots.hochformat.breite / shots.hochformat.hoehe;
 
 const checkOnly = process.argv.includes('--check');
-const placeholder = process.argv.includes('--placeholder');
 const today = new Date().toISOString().slice(0, 10);
+const manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : {};
 
-// Erlaubte Namen: alle Bildschlüssel aus den Texten plus dark-mode
-function knownNames() {
-  const names = new Set(['dark-mode']);
-  for (const l of LANGS) {
-    const text = readFileSync(`src/_data/i18n/${l}.json`, 'utf8');
-    for (const m of text.matchAll(/"image":\s*"([^"]+)"/g)) names.add(m[1]);
-  }
-  return names;
-}
+const sha256 = (buffer) => createHash('sha256').update(buffer).digest('hex');
 
-export function sha256(buffer) {
-  return createHash('sha256').update(buffer).digest('hex');
-}
-
-function roundedMask() {
-  return Buffer.from(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="${W}" height="${H}" rx="${R}" ry="${R}"/></svg>`,
-  );
-}
-
-async function inspect(file, names) {
-  const problems = [];
-  const base = path.basename(file);
-  const name = base
+// "1-Rechner_hell.PNG" → "rechner-hell"
+function cleanName(file) {
+  return path
+    .basename(file)
     .replace(/\.[^.]+$/, '')
     .toLowerCase()
-    .replace(/[\s_]+/g, '-');
-  if (!names.has(name)) {
-    problems.push(`Name „${base}“ ist unbekannt. Erlaubt: ${[...names].sort().join(', ')}`);
-  }
-  let meta;
+    .replace(/[\s_]+/g, '-')
+    .replace(/^\d+-/, '');
+}
+
+async function readMeta(file) {
   try {
-    meta = await sharp(file).metadata();
+    return await sharp(file).metadata();
   } catch {
-    return { name, problems: [...problems, 'keine lesbare Bilddatei'] };
+    return null;
   }
-  if (!RAW_TYPES.includes(meta.format))
-    problems.push(`Format ${meta.format}, erlaubt sind PNG und JPG`);
-  // Gedrehte Fotos (EXIF) richtig herum betrachten
-  const turned = meta.orientation >= 5;
-  const w = turned ? meta.height : meta.width;
-  const h = turned ? meta.width : meta.height;
-  const ratio = w / h;
-  if (h <= w)
-    problems.push(`Querformat (${w} × ${h}), erwartet wird ein iPhone-Screenshot im Hochformat`);
-  else if (ratio < aspectMin || ratio > aspectMax) {
+}
+
+// Ecken durchsichtig? Dann ist es die Fassung mit transparentem Hintergrund.
+async function cornersTransparent(file) {
+  const { data, info } = await sharp(file)
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const at = (x, y) => data[(y * info.width + x) * 4 + 3];
+  const { width: w, height: h } = info;
+  return [at(0, 0), at(w - 1, 0), at(0, h - 1), at(w - 1, h - 1)].every((a) => a === 0);
+}
+
+async function checkScreenshot(file) {
+  const problems = [];
+  const name = cleanName(file);
+  const variant = name.match(/-(hell|dunkel)$/)?.[1];
+  const base = name.replace(/-(hell|dunkel)$/, '');
+  if (!shots.namen.includes(base)) {
+    problems.push(`Name „${path.basename(file)}“ unbekannt. Erlaubt: ${shots.namen.join(', ')}`);
+  }
+  if (!variant) problems.push('Name muss auf -hell oder -dunkel enden, z. B. rechner-hell.png');
+  const meta = await readMeta(file);
+  if (!meta) return { name, problems: [...problems, 'keine lesbare Bilddatei'] };
+  if (meta.format !== 'png') problems.push(`Format ${meta.format}, erwartet PNG mit Transparenz`);
+  const landscape = meta.width > meta.height;
+  const ratio = landscape ? meta.height / meta.width : meta.width / meta.height;
+  if (Math.abs(ratio - SOURCE_RATIO) > shots.toleranz) {
     problems.push(
-      `Seitenverhältnis ${ratio.toFixed(3)} passt nicht zu einem aktuellen iPhone (${aspectMin}–${aspectMax}). iPhone SE oder iPad?`,
+      `Seitenverhältnis passt nicht zum iPhone-Rahmen (${meta.width} × ${meta.height}, erwartet ${shots.hochformat.breite} × ${shots.hochformat.hoehe})`,
     );
   }
-  if (w < minWidth && !placeholder) problems.push(`nur ${w} px breit, mindestens ${minWidth} px`);
-  // Fast einfarbige Bilder sind meist ein Fehler beim Aufnehmen
-  const stats = await sharp(file).stats();
-  const spread = stats.channels.slice(0, 3).reduce((s, c) => s + c.stdev, 0) / 3;
-  if (spread < 4) problems.push('Bild ist fast einfarbig, bitte Aufnahme prüfen');
-  return { name, size: `${w}×${h}`, problems };
+  if (Math.min(meta.width, meta.height) < shots.hochformat.breite) {
+    problems.push(
+      `zu klein (${meta.width} × ${meta.height}), mindestens ${shots.hochformat.breite} px an der kurzen Seite`,
+    );
+  }
+  if (meta.format === 'png' && (!meta.hasAlpha || !(await cornersTransparent(file)))) {
+    problems.push('Hintergrund nicht transparent. Bitte die Fassung aus „transparent“ verwenden.');
+  }
+  return { name, landscape, size: `${meta.width}×${meta.height}`, problems };
 }
 
-async function normalise(file) {
-  return sharp(file)
-    .rotate()
-    .resize(W, H, { fit: 'cover', position: 'top' })
-    .ensureAlpha()
-    .composite([{ input: roundedMask(), blend: 'dest-in' }])
-    .png({ compressionLevel: 9, adaptiveFiltering: true })
-    .toBuffer();
+async function checkIcon(file) {
+  const problems = [];
+  const meta = await readMeta(file);
+  if (!meta) return { problems: ['keine lesbare Bilddatei'] };
+  if (meta.width !== meta.height)
+    problems.push(`nicht quadratisch (${meta.width} × ${meta.height})`);
+  if (meta.width < web.icon.mindestgroesse) {
+    problems.push(`zu klein, mindestens ${web.icon.mindestgroesse} px`);
+  }
+  return { size: `${meta.width}×${meta.height}`, problems };
 }
 
-const names = knownNames();
-const manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : {};
-const jobs = LANGS.flatMap((lang) => {
-  const dir = path.join(INBOX, lang);
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir)
-    .filter((f) => !f.startsWith('.'))
-    .map((f) => ({ lang, file: path.join(dir, f) }));
-});
-
-if (!jobs.length) {
-  console.log(`Keine Rohbilder in ${INBOX}/de oder ${INBOX}/en.`);
-  process.exit(0);
+function record(rel, buffer, source, size, mass) {
+  manifest[rel] = {
+    datum: today,
+    original: path.basename(source),
+    originalMass: size,
+    mass,
+    sha256: sha256(buffer),
+  };
 }
+
+function archive(file, sub) {
+  const dir = path.join(INBOX, 'archiv', today, sub);
+  mkdirSync(dir, { recursive: true });
+  renameSync(file, path.join(dir, path.basename(file)));
+}
+
+const list = (dir) =>
+  existsSync(dir)
+    ? readdirSync(dir)
+        .filter((f) => !f.startsWith('.'))
+        .map((f) => path.join(dir, f))
+    : [];
 
 let failed = 0;
-for (const job of jobs) {
-  const result = await inspect(job.file, names);
-  if (result.problems.length) {
-    failed++;
-    console.error(`✗ ${job.file}\n    ${result.problems.join('\n    ')}`);
+let done = 0;
+const fail = (file, problems) => {
+  failed++;
+  console.error(`✗ ${file}\n    ${problems.join('\n    ')}`);
+};
+
+// Aufnahmen
+for (const lang of LANGS) {
+  for (const file of list(path.join(INBOX, lang))) {
+    const r = await checkScreenshot(file);
+    if (r.problems.length) {
+      fail(file, r.problems);
+      continue;
+    }
+    if (checkOnly) {
+      console.log(`✓ ${file} (${r.size}) wäre bereit als ${lang}/${r.name}.png`);
+      continue;
+    }
+    const [w, h] = r.landscape
+      ? [shots.ziel.hoehe, shots.ziel.breite]
+      : [shots.ziel.breite, shots.ziel.hoehe];
+    // sharp schreibt ohne .withMetadata() keine Metadaten: Ort, Gerät und Zeit fallen weg
+    const out = await sharp(file)
+      .resize(w, h, { fit: 'fill' })
+      .png({ compressionLevel: 9, adaptiveFiltering: true })
+      .toBuffer();
+    const rel = `screenshots/${lang}/${r.name}.png`;
+    mkdirSync(path.join(IMAGES, 'screenshots', lang), { recursive: true });
+    writeFileSync(path.join(IMAGES, rel), out);
+    record(rel, out, file, r.size, `${w}×${h}`);
+    archive(file, lang);
+    done++;
+    console.log(`✓ ${rel} (${r.size} → ${w}×${h}, ${Math.round(out.length / 1024)} KB)`);
+  }
+}
+
+// App-Icon
+for (const file of list(path.join(INBOX, 'icon'))) {
+  const r = await checkIcon(file);
+  if (r.problems.length) {
+    fail(file, r.problems);
     continue;
   }
   if (checkOnly) {
-    console.log(`✓ ${job.file} (${result.size}) wäre bereit`);
+    console.log(`✓ ${file} (${r.size}) wäre bereit als App-Icon`);
     continue;
   }
-  const out = await normalise(job.file);
-  const rel = `${job.lang}/${result.name}.png`;
-  writeFileSync(path.join(TARGET, rel), out);
-  manifest[rel] = {
-    datum: today,
-    original: path.basename(job.file),
-    originalMass: result.size,
-    mass: `${W}×${H}`,
-    sha256: sha256(out),
-    ...(placeholder ? { platzhalter: true } : {}),
-  };
-  const archive = path.join(INBOX, 'archiv', today, job.lang);
-  mkdirSync(archive, { recursive: true });
-  renameSync(job.file, path.join(archive, path.basename(job.file)));
-  console.log(
-    `✓ ${rel} übernommen (${result.size} → ${W}×${H}, ${Math.round(out.length / 1024)} KB)`,
-  );
+  for (const [target, px] of Object.entries(web.icon.groessen)) {
+    const out = await sharp(file).resize(px, px).png({ compressionLevel: 9 }).toBuffer();
+    const rel = `brand/${target}`;
+    writeFileSync(path.join(IMAGES, rel), out);
+    record(rel, out, file, r.size, `${px}×${px}`);
+  }
+  archive(file, 'icon');
+  done++;
+  console.log(`✓ App-Icon in ${Object.keys(web.icon.groessen).length} Größen übernommen`);
 }
 
-if (!checkOnly) {
+if (!checkOnly && done) {
   const sorted = Object.fromEntries(
     Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b)),
   );
   writeFileSync(MANIFEST, JSON.stringify(sorted, null, 2) + '\n');
 }
-
-// Beide Sprachen gleich alt?
-for (const name of names) {
-  const [de, en] = LANGS.map((l) => manifest[`${l}/${name}.png`]?.datum);
-  if (de && en && de !== en)
-    console.warn(`Hinweis: ${name} ist auf Deutsch vom ${de}, auf Englisch vom ${en}.`);
-  if (de && !en) console.warn(`Hinweis: ${name} fehlt auf Englisch.`);
+if (!done && !failed) {
+  console.log(`Nichts zu tun: ${INBOX}/de, ${INBOX}/en und ${INBOX}/icon sind leer.`);
 }
-
 if (failed) {
   console.error(`\n${failed} Bild(er) abgelehnt. Sie bleiben in ${INBOX}/ liegen.`);
   process.exit(1);

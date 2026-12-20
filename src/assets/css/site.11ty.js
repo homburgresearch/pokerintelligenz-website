@@ -1,4 +1,4 @@
-// Fügt die Design-Liste (src/_data/tokens.json) und alle Dateien aus parts/
+// Fügt die Designwerte (design/app/ und design/web.json) und alle Dateien aus parts/
 // in der Reihenfolge ihrer Nummern zu einer site.css zusammen.
 // Neue Bereiche: Datei mit passender Nummer in parts/ anlegen, fertig.
 import { readdirSync, readFileSync } from 'node:fs';

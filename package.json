@@ -13,6 +13,7 @@
     "clean": "node scripts/clean.js",
     "images:import": "node scripts/import-images.js",
     "images:check": "node scripts/import-images.js --check",
+    "images:social": "node scripts/make-social.js",
     "lint": "npm-run-all --continue-on-error lint:*",
     "lint:js": "eslint .",
     "lint:css": "stylelint \"src/**/*.css\"",

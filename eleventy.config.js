@@ -2,6 +2,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import Image from '@11ty/eleventy-img';
 import { HtmlBasePlugin } from '@11ty/eleventy';
+import { web } from './scripts/lib/tokens.js';
 
 // Unterordner auf GitHub Pages. Bei eigener Domain: PATH_PREFIX=/ setzen.
 const PATH_PREFIX = process.env.PATH_PREFIX ?? '/pokerintelligenz-website/';
@@ -19,11 +20,14 @@ export default function (eleventyConfig) {
   eleventyConfig.addWatchTarget('src/assets/css/');
   eleventyConfig.addWatchTarget('src/images/');
 
-  // Screenshot als <picture> in WebP, zwei Breiten.
+  // Aufnahme als <picture> in WebP, zwei Breiten.
+  // Ohne Angabe der Variante gilt die aus design/web.json (hell oder dunkel).
   // Gibt es das Bild in der Sprache der Seite nicht, wird das deutsche genommen.
   eleventyConfig.addAsyncShortcode(
     'screenshot',
-    async function (name, alt, lang = 'de', className = '', eager = false) {
+    async function (key, alt, lang = 'de', className = '', eager = false) {
+      const hasVariant = web.screenshots.varianten.some((v) => key.endsWith(`-${v}`));
+      const name = hasVariant ? key : `${key}-${web.screenshots.variante}`;
       let file = path.join(SCREENSHOT_DIR, lang, `${name}.png`);
       if (!existsSync(file)) file = path.join(SCREENSHOT_DIR, 'de', `${name}.png`);
       if (!existsSync(file)) throw new Error(`Bild fehlt: ${file}`);

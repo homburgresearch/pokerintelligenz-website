@@ -1,0 +1,36 @@
+{
+  "$beschreibung": "Ergänzungen der Webseite zu den Designwerten der App (design/app/tokens.json). Jede Ergänzung braucht einen Grund. Farben und Rundungen kommen sonst nur aus der App.",
+  "ergaenzungen": {
+    "page": {
+      "wert": "#000000",
+      "grund": "Die Webseite ist tiefschwarz (design/app/README.md, Abschnitt „Auf schwarzem Hintergrund“)."
+    },
+    "page-glass": {
+      "wert": ["page", 0.72],
+      "grund": "Navigationsleiste über dem Inhalt, mit Unschärfe dahinter wie in iOS."
+    }
+  },
+  "matrixVerlauf": {
+    "farben": ["background", "indigo-light-hc", "indigo-light", "blue", "blue-hc"],
+    "grund": "Wahrscheinlichkeit von niedrig nach hoch. Zwischenstufen berechnet die Seite aus diesen fünf Farben."
+  },
+  "screenshots": {
+    "variante": "hell",
+    "varianten": ["hell", "dunkel"],
+    "hochformat": { "breite": 1872, "hoehe": 3420 },
+    "ziel": { "breite": 936, "hoehe": 1710 },
+    "toleranz": 0.003,
+    "namen": ["rechner", "solver", "trainer", "lernstand", "sessions", "lerntisch"]
+  },
+  "icon": {
+    "quelle": "app-icon-1024.png",
+    "mindestgroesse": 1024,
+    "groessen": {
+      "favicon-32.png": 32,
+      "apple-touch-icon.png": 180,
+      "app-icon-192.png": 192,
+      "app-icon-512.png": 512,
+      "app-icon-128.png": 128
+    }
+  }
+}

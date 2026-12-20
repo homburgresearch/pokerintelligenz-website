@@ -3,10 +3,10 @@
   position: sticky;
   top: 0;
   z-index: 30;
-  background: var(--black-65);
+  background: var(--page-glass);
   -webkit-backdrop-filter: saturate(180%) blur(24px);
   backdrop-filter: saturate(180%) blur(24px);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--separator);
   padding-top: env(safe-area-inset-top);
 }
 .nav-in {
@@ -31,18 +31,11 @@
   color: var(--text);
 }
 .logo {
+  /* App-Icon mit eigenen runden Ecken (src/images/brand/app-icon-128.png) */
+  display: block;
   width: 28px;
   height: 28px;
-  border-radius: var(--radius-s);
-  background: linear-gradient(135deg, var(--indigo), var(--blue));
-  display: flex;
-  align-items: center;
-  justify-content: center;
   flex: none;
-}
-.logo svg {
-  width: 15px;
-  height: 15px;
 }
 .nav-links {
   display: flex;
@@ -51,7 +44,7 @@
   font-size: 14px;
 }
 .nav-links a {
-  color: var(--muted);
+  color: var(--text-secondary);
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -67,18 +60,18 @@
 }
 .pill {
   background: var(--text);
-  color: var(--black);
+  color: var(--page);
   padding: 0 16px;
   min-height: 32px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-capsule);
   font-weight: 600;
   font-size: 14px;
   display: inline-flex;
   align-items: center;
 }
 .pill:hover {
-  color: var(--black);
-  background: var(--white);
+  color: var(--page);
+  background: var(--text);
 }
 .chip .chip-l {
   position: absolute;
@@ -88,16 +81,16 @@
   clip-path: inset(50%);
 }
 .chip span.chip-s {
-  border: 1px solid var(--white-22);
-  border-radius: var(--radius-s);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-small);
   padding: 3px 8px;
   font-size: 12px;
   font-weight: 600;
 }
 .seg {
   display: flex;
-  background: var(--white-08);
-  border-radius: var(--radius-pill);
+  background: var(--fill);
+  border-radius: var(--radius-capsule);
   padding: 3px;
 }
 .seg a {
@@ -107,17 +100,17 @@
   min-width: 44px;
   min-height: 38px;
   padding: 0 12px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-capsule);
   font-size: 12px;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 .seg a:hover {
   color: var(--text);
 }
 .seg a[aria-current='true'] {
   background: var(--text);
-  color: var(--black);
+  color: var(--page);
 }
 .nav-links .lang-alt {
   display: none;
@@ -129,7 +122,7 @@
   height: 44px;
   border: 0;
   background: transparent;
-  border-radius: var(--radius-m);
+  border-radius: var(--radius-element);
   cursor: pointer;
   align-items: center;
   justify-content: center;
@@ -140,7 +133,7 @@
   width: 18px;
   height: 1.6px;
   background: var(--text);
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-cell);
   transition: background 0.2s;
 }
 .menu-btn span::before,
@@ -151,7 +144,7 @@
   width: 18px;
   height: 1.6px;
   background: var(--text);
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-cell);
   transition: transform 0.3s var(--ease);
 }
 .menu-btn span::before {
@@ -182,9 +175,9 @@
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    background: var(--black);
-    box-shadow: 0 30px 60px var(--black-65);
-    border-bottom: 1px solid var(--line);
+    background: var(--page);
+    box-shadow: var(--shadow-floating);
+    border-bottom: 1px solid var(--separator);
     padding: 8px max(var(--gutter), env(safe-area-inset-left)) 20px;
     font-size: 22px;
     font-weight: 600;
@@ -200,7 +193,7 @@
   .nav.has-menu .nav-links a {
     color: var(--text);
     min-height: 52px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--separator);
   }
   .nav.has-menu .nav-links a:last-child {
     border-bottom: 0;

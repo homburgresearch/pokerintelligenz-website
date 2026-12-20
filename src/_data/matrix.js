@@ -1,12 +1,12 @@
-import { tokens, hexToRgb } from '../../scripts/lib/tokens.js';
+import { hexToRgb, palette, web } from '../../scripts/lib/tokens.js';
 // Baut die 13 × 13 Matrix der Starthände aus equity.json.
 // Farben und Kontrast werden beim Bauen berechnet, damit die Seite ohne JavaScript vollständig ist.
 import { readFileSync } from 'node:fs';
 
 const equity = JSON.parse(readFileSync(new URL('./equity.json', import.meta.url)));
 const RANKS = 'AKQJT98765432';
-// Farbverlauf der Matrix aus der Design-Liste (tokens.json → matrixRamp)
-const RAMP = tokens.matrixRamp.map((name) => hexToRgb(tokens.colors[name]));
+// Farbverlauf der Matrix aus den Designwerten (design/web.json → matrixVerlauf)
+const RAMP = web.matrixVerlauf.farben.map((name) => hexToRgb(palette[name]));
 const MIN = 30;
 const SPAN = 56;
 
@@ -20,7 +20,7 @@ function luminance(rgb) {
 }
 
 // Weiß oder Schwarz, je nachdem was auf der Zellfarbe stärker kontrastiert
-const WHITE = luminance([245, 245, 247]);
+const WHITE = luminance([255, 255, 255]);
 
 // Im mittleren Blau erreicht keine der beiden Schriftfarben 4,5:1.
 // Dort wird der Hintergrund minimal abgedunkelt bis Weiß lesbar ist.
@@ -31,7 +31,7 @@ function readable(rgb) {
     const onWhite = (WHITE + 0.05) / (l + 0.05);
     const onBlack = (l + 0.05) / 0.05;
     if (onBlack >= 4.6) return { bg, color: '#000000' };
-    if (onWhite >= 4.6) return { bg, color: '#F5F5F7' };
+    if (onWhite >= 4.6) return { bg, color: '#FFFFFF' };
     bg = bg.map((v) => Math.round(v * 0.97));
   }
 }
