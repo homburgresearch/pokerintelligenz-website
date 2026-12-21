@@ -22,7 +22,7 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 - App-Store-Knöpfe führen direkt zur App (`id6846281688`).
 - Werkzeuge der Veröffentlichung auf aktuelle Versionen, Playwright 1.66.
 - Offizielles App-Store-Abzeichen von Apple (Deutsch und Englisch) statt eigenem Knopf.
-- Fußzeile aufgeräumt: ohne Logo und Namen, nur noch eine Trennlinie.
+- Fußzeile in einer Zeile: links © Jahr und Name, rechts Impressum und Datenschutz. Navigation, App-Store-Abzeichen und Werbesatz stehen schon oben oder am Seitenende.
 - Die Seite zeigt die dunklen Aufnahmen aus der App, passend zum schwarzen Hintergrund.
 - Kachel „Hell oder dunkel“ wechselt sanft zwischen dunkler und heller Aufnahme (nicht bei „Bewegung reduzieren“).
 - Preis „Kostenlos“ als 0,00 € / €0.00.

@@ -1,19 +1,7 @@
-{%- set home = site.pages.home[lang] -%}
 <footer class="foot w">
-  <div class="foot-1">
-    <nav class="foot-nav" aria-label="{{ t.common.footerNav }}">
-      <a href="{{ home }}#flow">{{ t.common.nav.flow }}</a>
-      <a href="{{ home }}#tools">{{ t.common.nav.tools }}</a>
-      <a href="{{ home }}#solver">{{ t.common.nav.solver }}</a>
-      <a href="{{ home }}#pro">{{ t.common.nav.pro }}</a>
-      <a href="{{ site.pages.support[lang] }}">{{ t.common.nav.support }}</a>
-      <a href="{{ site.pages.privacy[lang] }}">{{ t.common.nav.privacy }}</a>
-      <a href="{{ site.pages.imprint[lang] }}">{{ t.common.nav.imprint }}</a>
-    </nav>
-    {% include "partials/store-badge.njk" %}
-  </div>
-  <div class="foot-2">
-    <p>{{ t.common.tagline }} {{ t.common.footerNote }}</p>
-    <p>© {{ site.year }} {{ t.appName }}</p>
-  </div>
+  <p>© {{ site.year }} {{ t.appName }}</p>
+  <nav class="foot-nav" aria-label="{{ t.common.footerNav }}">
+    <a href="{{ site.pages.imprint[lang] }}"{% if page_key == "imprint" %} aria-current="page"{% endif %}>{{ t.common.nav.imprint }}</a>
+    <a href="{{ site.pages.privacy[lang] }}"{% if page_key == "privacy" %} aria-current="page"{% endif %}>{{ t.common.nav.privacy }}</a>
+  </nav>
 </footer>

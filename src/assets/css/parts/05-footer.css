@@ -1,47 +1,28 @@
 /* ---------- Fußzeile ---------- */
+/* Eine Zeile: links das Copyright, rechts die Rechtstexte. Alles andere steht schon oben. */
 .foot {
   border-top: 1px solid var(--separator);
   color: var(--text-secondary);
-  padding-bottom: env(safe-area-inset-bottom);
-}
-.foot-1 {
-  padding-top: 48px;
+  font-size: 12px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 24px 40px;
+  gap: 0 24px;
+  padding-block: 16px calc(16px + env(safe-area-inset-bottom));
 }
 .foot-nav {
   display: flex;
-  flex-wrap: wrap;
-  column-gap: 28px;
-  font-size: 14px;
+  gap: 24px;
 }
 .foot-nav a {
   color: var(--text-secondary);
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  transition: color 0.2s;
 }
-.foot-nav a:hover {
+.foot-nav a:hover,
+.foot-nav a[aria-current='page'] {
   color: var(--text);
-}
-.foot-2 {
-  padding-block: 20px 40px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 32px;
-  font-size: 12px;
-}
-@media (max-width: 600px) {
-  .foot-1 {
-    padding-top: 36px;
-    flex-direction: column-reverse;
-    align-items: flex-start;
-  }
-  .foot-nav {
-    column-gap: 24px;
-  }
 }
