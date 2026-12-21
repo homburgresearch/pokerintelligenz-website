@@ -158,6 +158,13 @@ button {
   background-clip: text;
   color: transparent;
   animation: shine 9s linear infinite;
+  /* Die enge Laufweite gilt auch nach dem letzten Zeichen: Der Punkt ragt dann über die
+     Box hinaus, und der Verlauf wird nur in der Box gemalt (Punkt abgeschnitten).
+     Etwas Raum rechts, mit negativem Rand ausgeglichen, damit nichts verrutscht. */
+  padding-right: 0.12em;
+  margin-right: -0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 /* Unsichtbare Sprungmarke am Anfang eines Abschnitts. Sie bewegt sich nicht mit
