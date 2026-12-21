@@ -23,6 +23,8 @@
     "lint:images": "node scripts/check-images.js",
     "lint:texts": "node scripts/check-texts.js",
     "lint:links": "node scripts/check-links.js",
+    "lint:unused": "node scripts/check-css-unused.js",
+    "live": "node scripts/check-live.js",
     "format": "prettier --write .",
     "test": "playwright test",
     "test:update": "playwright test --update-snapshots",

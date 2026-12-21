@@ -50,3 +50,46 @@ test('Matrix zeigt die gewählte Hand', async ({ page }, info) => {
   await page.locator('.cell[data-h="72o"]').click();
   await expect(page.locator('#h-eq')).toHaveText('34.5 %');
 });
+
+test.describe('Matrix-Tour', () => {
+  // Die Tour läuft nur ohne „Bewegung reduzieren“. Die Uhr wird vorgespult statt zu warten.
+  test.use({ reducedMotion: 'no-preference' });
+
+  test('läuft nach dem Antippen auf dem iPhone wieder an', async ({ page }, info) => {
+    test.skip(info.project.name !== 'iphone-15', 'einmal genügt');
+    await page.clock.install();
+    await page.goto('');
+    await page.locator('.eq-grid').scrollIntoViewIfNeeded();
+    await page.locator('.cell[data-h="QQ"]').tap();
+    await expect(page.locator('#h-name')).toHaveText('QQ');
+    await page.clock.runFor(4000);
+    await expect(page.locator('#h-name')).toHaveText('QQ');
+    await page.clock.runFor(6000);
+    await expect(page.locator('#h-name')).not.toHaveText('QQ');
+  });
+
+  test('pausiert, solange die Matrix nicht sichtbar ist', async ({ page }, info) => {
+    test.skip(info.project.name !== 'laptop', 'einmal genügt');
+    await page.clock.install();
+    await page.goto('');
+    // Erst selbst eine Hand wählen: Das plant das Weiterlaufen in 6 Sekunden.
+    await page.locator('.cell[data-h="QQ"]').click();
+    await page.mouse.move(0, 0);
+    await page.evaluate(() => document.activeElement.blur());
+    await page.locator('#faq-title, .final').first().scrollIntoViewIfNeeded();
+    await page.waitForTimeout(200);
+    const before = await page.locator('#h-name').textContent();
+    await page.clock.runFor(10000);
+    await expect(page.locator('#h-name')).toHaveText(before);
+  });
+
+  test('bleibt stehen, solange die Maus in der Matrix ist', async ({ page }, info) => {
+    test.skip(info.project.name !== 'laptop', 'einmal genügt');
+    await page.clock.install();
+    await page.goto('');
+    await page.locator('.cell[data-h="KK"]').hover();
+    await expect(page.locator('#h-name')).toHaveText('KK');
+    await page.clock.runFor(15000);
+    await expect(page.locator('#h-name')).toHaveText('KK');
+  });
+});

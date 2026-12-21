@@ -29,6 +29,8 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 - Navigation ohne App-Store-Knopf. Die Sprachwahl DE/EN ist 40 px hoch, schwarz, mit feinem grauem Rand und Rundung „small“.
 - Alle Abstände im 4er-Raster der App, automatisch geprüft. Die Matrix hat wie in der App 2 px zwischen den Zellen.
 - Startbereich mit iPhone: Text links, Rechner im iPhone rechts mit leichtem blauem Schein, immer ganz sichtbar. Auf iPhone und iPad steht das Foto unter dem Text. Die Matrix folgt direkt darunter.
+- Neue automatische Prüfungen: Zustand jeder Seite (Dateien, IDs, Anker, ARIA, Kopfdaten), Layout auch auf 404 und Designwerte, drei Tests für die Matrix-Tour, ungenutztes CSS, wöchentliche Prüfung der Seite im Netz.
+- Matrix-Tour lief weiter, obwohl die Maus noch in der Matrix war (gefunden vom neuen Test).
 - Technischer Feinschliff:
   - Matrix-Tour läuft nach dem Antippen auch in Chrome auf Android wieder an (ein angetippter Knopf behielt den Fokus) und pausiert zuverlässig, solange die Matrix nicht sichtbar ist.
   - Lange Wörter brechen um statt seitlich überzustehen (Designseite auf dem iPhone).

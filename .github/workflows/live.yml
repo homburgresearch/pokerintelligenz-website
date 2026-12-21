@@ -1,0 +1,22 @@
+# Prüft jede Woche die veröffentlichte Seite im Netz.
+# Schlägt die Prüfung fehl, schickt GitHub eine E-Mail an den Besitzer des Repos.
+name: Live-Prüfung
+
+on:
+  schedule:
+    - cron: '23 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: npm run live

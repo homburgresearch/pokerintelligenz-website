@@ -1,6 +1,6 @@
 // Layout auf allen Geräten: kein seitliches Scrollen, ausreichend große Tippflächen, keine Fehler.
 import { test, expect } from '@playwright/test';
-import { pages } from './pages.js';
+import { allPages as pages } from './pages.js';
 
 for (const page of pages) {
   test.describe(page.name, () => {

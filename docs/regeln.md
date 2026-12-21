@@ -88,10 +88,17 @@ App und App Store Connect verweisen auf `/support.html` und `/datenschutz.html`.
 
 Geprüft wird auf iPhone SE, iPhone 15, iPhone 15 Pro Max, iPad mini, iPad Pro quer, Laptop und großem Bildschirm:
 
-- kein seitliches Scrollen
-- keine Fehler in der Konsole
+- kein seitliches Scrollen, auf jeder gebauten Seite (auch 404 und Designwerte)
+- keine Fehler in der Konsole, keine Datei mit Fehler 404
+- keine doppelten IDs, keine Anker und ARIA-Verweise ins Leere
+- Kopfdaten vollständig (canonical, og:url, Vorschaubild); versteckte Seiten ohne canonical
 - Tippflächen groß genug
 - Barrierefreiheit nach WCAG 2.2 AA
+- Matrix-Tour: läuft nach dem Antippen weiter, steht still unter der Maus und außerhalb des Bildschirms
+- keine CSS-Klasse, die nirgends benutzt wird
+
+Jede Woche prüft GitHub zusätzlich die Seite im Netz: alle Seiten und Dateien erreichbar,
+richtiges Jahr im Footer. Schlägt das fehl, kommt eine E-Mail von GitHub.
 
 ## 8. Namen
 

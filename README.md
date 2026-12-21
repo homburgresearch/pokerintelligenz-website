@@ -22,18 +22,19 @@ Die Seite läuft dann unter `http://localhost:8080/pokerintelligenz-website/` un
 
 ## Befehle
 
-| Befehl                  | Wirkung                                                         |
-| ----------------------- | --------------------------------------------------------------- |
-| `npm start`             | Entwicklungsserver mit automatischem Neuladen                   |
-| `npm run build`         | Baut die Seite nach `_site/`                                    |
-| `npm run lint`          | Prüft Code, Design-Liste, Übersetzungen, Bilder, HTML und Links |
-| `npm run images:check`  | Prüft neue Rohbilder in `rohbilder/`                            |
-| `npm run images:import` | Übernimmt geprüfte Rohbilder mit Datum                          |
-| `npm test`              | Prüft Layout, Bedienung und Barrierefreiheit auf 7 Geräten      |
-| `npm run check`         | Alles zusammen: Build, Code-Prüfung und Tests                   |
-| `npm run format`        | Formatiert alle Dateien mit Prettier                            |
-| `npm run lighthouse`    | Misst Ladezeit, Barrierefreiheit und SEO                        |
-| `npm run clean`         | Löscht `_site/` und Testberichte                                |
+| Befehl                  | Wirkung                                                                          |
+| ----------------------- | -------------------------------------------------------------------------------- |
+| `npm start`             | Entwicklungsserver mit automatischem Neuladen                                    |
+| `npm run build`         | Baut die Seite nach `_site/`                                                     |
+| `npm run lint`          | Prüft Code, Design-Liste, Übersetzungen, Bilder, HTML, Links und ungenutztes CSS |
+| `npm run images:check`  | Prüft neue Rohbilder in `rohbilder/`                                             |
+| `npm run images:import` | Übernimmt geprüfte Rohbilder mit Datum                                           |
+| `npm test`              | Prüft Layout, Bedienung und Barrierefreiheit auf 7 Geräten                       |
+| `npm run check`         | Alles zusammen: Build, Code-Prüfung und Tests                                    |
+| `npm run format`        | Formatiert alle Dateien mit Prettier                                             |
+| `npm run lighthouse`    | Misst Ladezeit, Barrierefreiheit und SEO                                         |
+| `npm run clean`         | Löscht `_site/` und Testberichte                                                 |
+| `npm run live`          | Prüft die veröffentlichte Seite im Netz (läuft auch wöchentlich)                 |
 
 Vor jedem Push sollte `npm run check` grün sein. GitHub prüft dasselbe noch einmal.
 
@@ -45,7 +46,8 @@ pokerintelligenz-website/
 │   ├── workflows/
 │   │   ├── ci.yml              Prüfung bei jedem Push und Pull Request
 │   │   ├── deploy.yml          Veröffentlichung auf GitHub Pages (main)
-│   │   └── lighthouse.yml      Wöchentliche Messung
+│   │   ├── lighthouse.yml      Wöchentliche Messung
+│   │   └── live.yml            Wöchentliche Prüfung der Seite im Netz
 │   ├── ISSUE_TEMPLATE/         Vorlagen für Fehler und Änderungen
 │   ├── dependabot.yml          Monatliche Updates der Werkzeuge
 │   └── pull_request_template.md

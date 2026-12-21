@@ -109,9 +109,12 @@ export function initMatrix() {
     resumeLater();
   };
 
-  grid.addEventListener('pointerover', (event) => event.pointerType === 'mouse' && byUser(event));
-  grid.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'mouse') pointerInside = true;
+  // pointerover kommt vor pointerenter: Die Maus zählt schon hier als „in der Matrix“,
+  // sonst plant byUser das Weiterlaufen, obwohl die Maus noch drin ist.
+  grid.addEventListener('pointerover', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    pointerInside = true;
+    byUser(event);
   });
   grid.addEventListener('pointerleave', (event) => {
     if (event.pointerType !== 'mouse') return;

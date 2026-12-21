@@ -40,6 +40,7 @@ fi
 node scripts/check-texts.js
 node scripts/check-design.js
 node scripts/check-images.js
+node scripts/check-css-unused.js
 files=$(printf '%s\n' "$staged" | grep -E '\.(js|json|css|md|yml|html)$' | grep -v '^src/_includes/' || true)
 [ -n "$files" ] && npx --no-install prettier --check $files
 css=$(printf '%s\n' "$staged" | grep -E '\.css$' | grep -v '^design/app/' || true)
