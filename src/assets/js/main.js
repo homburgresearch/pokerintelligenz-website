@@ -15,6 +15,8 @@ const modules = [
   ['story', 'initStory'],
   ['gallery', 'initGallery'],
 ];
+// Messanzeige nur mit ?debug in der Adresse
+if (/[?&]debug\b/.test(window.location.search)) modules.unshift(['debug', 'initDebug']);
 
 async function load(name, attempt = 1) {
   try {

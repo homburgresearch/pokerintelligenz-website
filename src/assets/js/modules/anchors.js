@@ -8,6 +8,9 @@ import { reducedMotion } from './motion.js';
 const GAP = 16;
 let running = 0;
 
+// Für die Messanzeige (?debug in der Adresse, modules/debug.js). Ohne sie passiert nichts.
+const log = (text) => window.dispatchEvent(new CustomEvent('pi-debug', { detail: text }));
+
 function navHeight() {
   return document.querySelector('.nav')?.getBoundingClientRect().height ?? 0;
 }
@@ -26,17 +29,27 @@ function animateTo(getTop) {
   const distance = Math.abs(getTop() - start);
   const duration = Math.min(1100, 450 + distance / 8);
   const begin = performance.now();
+  log(
+    `Sprung startet ${Math.round(start)} → ${Math.round(getTop())} in ${Math.round(duration)} ms`,
+  );
   const step = (now) => {
-    if (id !== running) return; // ein neuer Sprung hat übernommen
+    if (id !== running) {
+      log(`Sprung abgebrochen bei ${Math.round(window.scrollY)}`);
+      return; // ein neuer Sprung hat übernommen oder jemand scrollt selbst
+    }
     const t = Math.min(1, (now - begin) / duration);
     window.scrollTo({ top: start + (getTop() - start) * ease(t), behavior: 'instant' });
     if (t < 1) requestAnimationFrame(step);
+    else log(`Sprung fertig: ${Math.round(window.scrollY)} (Ziel ${Math.round(getTop())})`);
   };
   requestAnimationFrame(step);
 }
 
 function scrollToId(id, smooth) {
   const target = id && document.getElementById(id);
+  log(
+    `Ziel #${id}: ${target ? 'gefunden' : 'fehlt'}${smooth && reducedMotion.matches ? ', Bewegung reduziert' : ''}`,
+  );
   if (!target) return false;
   if (smooth && !reducedMotion.matches) animateTo(() => targetTop(target));
   else window.scrollTo({ top: targetTop(target), behavior: 'instant' });
@@ -48,7 +61,14 @@ function scrollToId(id, smooth) {
 // Finger und noch Sekunden nach einem Wisch kleine Scroll-Ereignisse. Der Sprung brach
 // dann sofort ab, die Adresse zeigte #tools, die Seite blieb stehen.
 for (const type of ['touchstart', 'keydown']) {
-  window.addEventListener(type, () => running++, { passive: true });
+  window.addEventListener(
+    type,
+    () => {
+      running++;
+      log(`${type}: laufender Sprung gestoppt`);
+    },
+    { passive: true },
+  );
 }
 
 export function initAnchors() {
