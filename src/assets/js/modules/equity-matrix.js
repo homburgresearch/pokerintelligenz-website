@@ -2,6 +2,8 @@
 import { reducedMotion } from './motion.js';
 
 const TOUR = ['AKs', 'AA', '72o', 'JTs', '55', 'KQo', 'A5s', 'T9s'];
+// Pause nach eigener Bedienung, bevor die Tour weiterläuft
+const RESUME_DELAY = 6000;
 const TOUR_INTERVAL = 2600;
 const TOTAL_COMBOS = 1326;
 
@@ -57,7 +59,9 @@ export function initMatrix() {
 
   let step = 0;
   let timer = null;
+  let resume = null;
   let touched = false;
+  let pointerInside = false;
   const stop = () => {
     clearInterval(timer);
     timer = null;
@@ -70,16 +74,40 @@ export function initMatrix() {
       pick(TOUR[step]);
     }, TOUR_INTERVAL);
   };
+  // Nach eigener Bedienung läuft die Tour erst nach einer Pause weiter, und nie, solange
+  // die Maus oder der Tastaturfokus noch in der Matrix ist.
+  const resumeLater = () => {
+    clearTimeout(resume);
+    if (pointerInside || grid.contains(document.activeElement)) return;
+    resume = setTimeout(() => {
+      touched = false;
+      const i = TOUR.indexOf(current);
+      if (i >= 0) step = i;
+      start();
+    }, RESUME_DELAY);
+  };
   const byUser = (event) => {
     const cell = event.target.closest('.cell');
     if (!cell) return;
     touched = true;
     stop();
     pick(cell.dataset.h);
+    resumeLater();
   };
 
   grid.addEventListener('pointerover', (event) => event.pointerType === 'mouse' && byUser(event));
+  grid.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse') pointerInside = true;
+  });
+  grid.addEventListener('pointerleave', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    pointerInside = false;
+    if (touched) resumeLater();
+  });
   grid.addEventListener('focusin', byUser);
+  grid.addEventListener('focusout', (event) => {
+    if (touched && !grid.contains(event.relatedTarget)) resumeLater();
+  });
   grid.addEventListener('click', byUser);
   reducedMotion.addEventListener?.('change', start);
 

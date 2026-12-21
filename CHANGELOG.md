@@ -34,6 +34,8 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 
 ### Behoben
 
+- Die Tour durch die Matrix läuft nach eigener Bedienung wieder weiter: 6 Sekunden nachdem Maus, Finger oder Tastatur die Matrix verlassen haben.
+
 - Die Sprachwahl DE/EN springt beim Umschalten nicht mehr zur Seite.
 - Bilddateien tragen einen Hash im Namen. Ein neues Bild bekommt eine neue Adresse, Browser zeigen kein altes mehr.
 - Safari zeigt nach einem Menüsprung keine blaue Fokuslinie mehr über dem Abschnitt.
