@@ -57,6 +57,9 @@
 .hero-top .cta-row {
   justify-content: flex-start;
 }
+.hero-top .btn-ghost {
+  min-height: 52px;
+}
 .hero-phone {
   position: relative;
   display: flex;

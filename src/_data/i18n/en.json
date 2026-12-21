@@ -85,7 +85,7 @@
     },
     "statementLabel": "The idea",
     "statement": [
-      "Gut feeling is not a plan.",
+      "Hope is not a plan.",
       "Luck is not a strategy.",
       "Equity. Pot odds. EV.",
       "Everything else is an excuse."
@@ -103,7 +103,7 @@
         },
         {
           "label": "02 · Review",
-          "title": "Check it against GTO. No excuses.",
+          "title": "Check it against GTO. Down to the big blind.",
           "text": "For supported decisions the solver shows how your action compares with the best calculated option, in big blinds.",
           "image": "solver",
           "alt": "Solver showing check at 92.9 % as the GTO strategy on the river"

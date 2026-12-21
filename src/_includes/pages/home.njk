@@ -23,6 +23,7 @@
       <h1 class="display">{{ h.h1a }}<br><span class="sh">{{ h.h1b }}</span></h1>
       <p class="lead"><span class="lead-a">{%- for part in h.leadA.split(". ") %}<span>{{ part }}{% if not loop.last %}.{% endif %}</span>{% if not loop.last %} {% endif %}{% endfor -%}</span> <span class="lead-b">{{ h.leadB }}</span></p>
       <div class="cta-row">
+        {% include "partials/store-badge.njk" %}
         <a class="btn-ghost" href="#flow">{{ h.how }} <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a>
       </div>
     </div>

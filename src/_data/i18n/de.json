@@ -85,7 +85,7 @@
     },
     "statementLabel": "Grundidee",
     "statement": [
-      "Bauchgefühl ist kein Plan.",
+      "Hoffen ist kein Plan.",
       "Glück ist keine Strategie.",
       "Equity. Pot Odds. EV.",
       "Alles andere ist Ausrede."
@@ -103,7 +103,7 @@
         },
         {
           "label": "02 · Analyse",
-          "title": "Gegen GTO prüfen. Ohne Ausreden.",
+          "title": "Gegen GTO prüfen. Auf den Big Blind genau.",
           "text": "Für unterstützte Entscheidungen zeigt der Solver, wie deine Aktion gegen die beste berechnete Option abschneidet, in Big Blinds.",
           "image": "solver",
           "alt": "Solver zeigt am River Check mit 92,9 % als GTO-Strategie"
