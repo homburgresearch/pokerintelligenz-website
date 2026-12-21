@@ -38,7 +38,18 @@
 }
 .hero .lead {
   margin: 32px auto 0;
-  max-width: 34ch;
+  max-width: 40ch;
+}
+/* Zwei Gedanken auf eigenen Zeilen: die Pointe weiß, der Nutzen darunter grau */
+.hero .lead span {
+  display: block;
+  text-wrap: balance;
+}
+.hero .lead .lead-a {
+  color: var(--text);
+}
+.hero .lead .lead-b {
+  margin-top: 8px;
 }
 .cta-row {
   margin-top: 40px;

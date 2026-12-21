@@ -4,6 +4,43 @@
   "appName": "Poker Intelligence",
   "common": {
     "skip": "Skip to content",
+    "cards": {
+      "ranks": {
+        "A": "Ace",
+        "K": "King",
+        "Q": "Queen",
+        "J": "Jack",
+        "T": "Ten",
+        "9": "Nine",
+        "8": "Eight",
+        "7": "Seven",
+        "6": "Six",
+        "5": "Five",
+        "4": "Four",
+        "3": "Three",
+        "2": "Two"
+      },
+      "plural": {
+        "A": "aces",
+        "K": "kings",
+        "Q": "queens",
+        "J": "jacks",
+        "T": "tens",
+        "9": "nines",
+        "8": "eights",
+        "7": "sevens",
+        "6": "sixes",
+        "5": "fives",
+        "4": "fours",
+        "3": "threes",
+        "2": "twos"
+      },
+      "suits": { "s": "spades", "h": "hearts", "d": "diamonds", "c": "clubs" },
+      "card": "{rank} of {suit}",
+      "pair": "Pair of {plural}",
+      "suited": "{r1} {r2} suited",
+      "offsuit": "{r1} {r2} offsuit"
+    },
     "menu": "Menu",
     "mainNav": "Main navigation",
     "footerNav": "Footer",
@@ -31,7 +68,8 @@
     "badge": "Progress by area",
     "h1a": "Poker.",
     "h1b": "Calculated.",
-    "lead": "Your gut feeling has cost you enough chips. Log your hands, see the real numbers and check every decision against GTO.",
+    "leadA": "Your gut bluffs. The numbers in your pocket don't.",
+    "leadB": "Log every hand and check it against GTO.",
     "how": "How it works",
     "matrix": {
       "label": "All 169 starting hands, coloured by winning chance",
@@ -60,21 +98,21 @@
           "title": "Log the hand before you talk yourself into it.",
           "text": "Cards, board or just “KK, all-in on the flop”. Fill in the rest later in the same entry, buy-in and cash-out included.",
           "image": "sessions",
-          "alt": "Sessions with a logged hand"
+          "alt": "A session with three logged hands"
         },
         {
           "label": "02 · Review",
           "title": "Check it against GTO. No excuses.",
           "text": "For supported decisions the solver shows how your action compares with the best calculated option, in big blinds.",
           "image": "solver",
-          "alt": "Solver rating an action"
+          "alt": "Solver showing check at 92.9 % as the GTO strategy on the river"
         },
         {
           "label": "03 · Training",
           "title": "Never the same mistake twice.",
           "text": "Replay tough spots in the trainer. Wrong answers come back for review until they stick.",
           "image": "trainer",
-          "alt": "Trainer with review"
+          "alt": "Trainer asking whether you call 120 with queen-jack of hearts"
         }
       ]
     },
@@ -93,35 +131,35 @@
           "title": "Your hands\ndon't lie.",
           "text": "Cards, board or just a note. Fill in the rest later.",
           "image": "sessions",
-          "alt": "Sessions with a hand review"
+          "alt": "A session with three logged hands and one missing board"
         },
         {
           "label": "Calculator",
           "title": "Calculate,\ndon't guess.",
           "text": "Against one or more opponents, with narrowed ranges.",
           "image": "rechner",
-          "alt": "Calculator with winning chance"
+          "alt": "Calculator with ace-king of hearts and 76.3 % winning chance"
         },
         {
           "label": "Trainer",
           "title": "Five minutes.\nEvery day. Period.",
           "text": "The daily round: 20 hands, each with an explanation.",
           "image": "trainer",
-          "alt": "Trainer with an exercise"
+          "alt": "Trainer with a pot odds exercise and the daily round"
         },
         {
           "label": "Progress",
           "title": "See exactly where\nyou lose.",
           "text": "Progress by area and which spots you should practise.",
           "image": "lernstand",
-          "alt": "Progress by area"
+          "alt": "Progress by position with 81 % correct over 130 hands"
         },
         {
           "label": "Solver",
           "title": "The truth\nin big blinds.",
           "text": "Strategy, EV and accuracy for flop, turn and river.",
           "image": "solver",
-          "alt": "GTO solver"
+          "alt": "GTO solver with a strategy for check and bet"
         }
       ]
     },
@@ -155,7 +193,7 @@
         "eyebrow": "Dark mode",
         "title": "Light or dark. Always readable.",
         "text": "Every colour with measured contrast, even with “Increase Contrast”.",
-        "alt": "Calculator in dark mode and light mode"
+        "alt": "Calculator with ace-king of hearts in dark mode and light mode"
       },
       "suits": {
         "title": "Four-colour deck.",

@@ -14,12 +14,21 @@ export function initMatrix() {
   const equity = JSON.parse(grid.dataset.eq);
   const order = Object.keys(equity).sort((a, b) => equity[b] - equity[a]);
   const { spade, heart, decimal = ',' } = grid.dataset;
+  // Vorlesbarer Name der Hand („Ass König suited“), Wörter aus i18n common.cards
+  const names = JSON.parse(grid.dataset.cards || 'null');
+  const spokenHand = (hand) => {
+    if (!names) return hand;
+    if (hand.length === 2) return names.pair.replace('{plural}', names.plural[hand[0]]);
+    const pattern = hand[2] === 's' ? names.suited : names.offsuit;
+    return pattern.replace('{r1}', names.ranks[hand[0]]).replace('{r2}', names.ranks[hand[1]]);
+  };
   const format = (n, digits) => n.toFixed(digits).replace('.', decimal);
   const el = (id) => document.getElementById(id);
   const out = {
     c1: el('c1'),
     c2: el('c2'),
     name: el('h-name'),
+    spoken: el('h-spoken'),
     eq: el('h-eq'),
     bar: el('h-bar'),
     rank: el('h-rank'),
@@ -50,6 +59,7 @@ export function initMatrix() {
     setCard(out.c1, hand[0], false);
     setCard(out.c2, hand[1], !suited);
     out.name.textContent = hand;
+    if (out.spoken) out.spoken.textContent = spokenHand(hand);
     out.eq.textContent = `${format(value, 1)} %`;
     out.bar.style.width = `${value}%`;
     out.rank.textContent = String(order.indexOf(hand) + 1);

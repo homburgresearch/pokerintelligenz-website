@@ -7,7 +7,8 @@
 {%- endif -%}
 {%- endmacro -%}
 {%- macro suit(s, color) -%}<svg aria-hidden="true" viewBox="0 0 24 24" fill="{{ color }}"><path d="{{ suitPath(s) }}"/></svg>{%- endmacro -%}
-{%- macro card(rank, s, color, id="") -%}<span class="pc{% if rank | length > 1 %} ten{% endif %}"{% if id %} id="{{ id }}"{% endif %} style="color:{{ color }}"><span>{{ rank }}</span>{{ suit(s, color) }}</span>{%- endmacro -%}
+{#- label: vorgelesener Name der Karte, ohne label ist die Karte nur Schmuck -#}
+{%- macro card(rank, s, color, id="", label="") -%}<span class="pc{% if rank | length > 1 %} ten{% endif %}"{% if id %} id="{{ id }}"{% endif %}{% if label %} role="img" aria-label="{{ label }}"{% else %} aria-hidden="true"{% endif %} style="color:{{ color }}"><span>{{ rank }}</span>{{ suit(s, color) }}</span>{%- endmacro -%}
 {%- macro check(color) -%}<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="{{ color }}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>{%- endmacro -%}
 {%- macro plus() -%}<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#98989D" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>{%- endmacro -%}
 {%- macro faq(q, a) -%}<details><summary>{{ q }}{{ plus() }}</summary><p>{{ a }}</p></details>{%- endmacro -%}

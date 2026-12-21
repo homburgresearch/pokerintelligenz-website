@@ -8,28 +8,35 @@
 {%- set actionColor = ["#4DA3FF", "#8E8CFF", "#FF9F0A"] -%}
 {%- set smallColor = ["#FFFFFF", "#FF9F0A", "#32D74B"] -%}
 {%- set dec = "," if lang == "de" else "." -%}
+{%- set cn = t.common.cards -%}
+{#- Vorlesbare Namen: „Herz-Ass“, „Ass König suited“, „Paar Asse“ -#}
+{%- macro cardName(r, s) -%}{{ cn.card | replace("{rank}", cn.ranks[r]) | replace("{suit}", cn.suits[s]) }}{%- endmacro -%}
+{%- macro handName(n) -%}
+{%- if n | length == 2 -%}{{ cn.pair | replace("{plural}", cn.plural[n[0]]) }}
+{%- else -%}{{ (cn.suited if n[2] == "s" else cn.offsuit) | replace("{r1}", cn.ranks[n[0]]) | replace("{r2}", cn.ranks[n[1]]) }}{%- endif -%}
+{%- endmacro -%}
 
 <header id="top" class="hero w">
   <p class="badge"><b>{{ h.badgeNew }}</b>{{ h.badge }}</p>
   <h1 class="display">{{ h.h1a }}<br><span class="sh">{{ h.h1b }}</span></h1>
-  <p class="lead">{{ h.lead }}</p>
+  <p class="lead"><span class="lead-a">{%- for part in h.leadA.split(". ") %}<span>{{ part }}{% if not loop.last %}.{% endif %}</span>{% if not loop.last %} {% endif %}{% endfor -%}</span> <span class="lead-b">{{ h.leadB }}</span></p>
   <div class="cta-row">
     <a class="btn-ghost" href="#flow">{{ h.how }} <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a>
   </div>
 
   <div class="eq rv">
     <div class="eq-grid-wrap">
-      <div class="eq-grid" role="group" aria-label="{{ h.matrix.label }}" data-eq='{{ matrix.equity | json }}' data-spade="{{ spade }}" data-heart="{{ heart }}" data-decimal="{{ dec }}">
+      <div class="eq-grid" role="group" aria-label="{{ h.matrix.label }}" data-eq='{{ matrix.equity | json }}' data-spade="{{ spade }}" data-heart="{{ heart }}" data-decimal="{{ dec }}" data-cards='{{ cn | dump }}'>
         {%- for c in matrix.cells -%}
-        <button type="button" class="cell" data-h="{{ c.name }}" aria-pressed="false" aria-label="{{ c.name }}, {{ c.value | string | replace('.', dec) }} {{ h.matrix.percentWord }}" style="background:{{ c.background }};color:{{ c.color }};animation-delay:{{ c.delay }}ms">{{ c.name }}</button>
+        <button type="button" class="cell" data-h="{{ c.name }}" aria-pressed="false" aria-label="{{ c.name }}, {{ handName(c.name) }}, {{ c.value | string | replace('.', dec) }} {{ h.matrix.percentWord }}" style="background:{{ c.background }};color:{{ c.color }};animation-delay:{{ c.delay }}ms">{{ c.name }}</button>
         {%- endfor -%}
       </div>
       <div class="eq-scale num" aria-hidden="true"><span>30 %</span><i></i><span>86 %</span></div>
     </div>
-    <div class="eq-read" aria-live="polite">
+    <div class="eq-read">
       <p class="eyebrow" style="color:var(--indigo)">{{ h.matrix.hand }}</p>
       <div class="eq-top">
-        <div class="eq-hand">{{ icons.card("A", "s", "#000000", "c1") }}{{ icons.card("K", "s", "#000000", "c2") }}<span class="eq-name" id="h-name">AKs</span></div>
+        <div class="eq-hand">{{ icons.card("A", "s", "#000000", "c1") }}{{ icons.card("K", "s", "#000000", "c2") }}<span class="eq-name" id="h-name" aria-hidden="true">AKs</span><span class="sr" id="h-spoken">{{ handName("AKs") }}</span></div>
         <div><p class="eq-val num" id="h-eq">67{{ dec }}3 %</p></div>
       </div>
       <div>
@@ -112,7 +119,7 @@
     </div>
     <div class="gto card rv">
       <div class="gto-head"><p>{{ h.solver.cardTitle }}</p><span class="tag">{{ h.solver.solved }}</span></div>
-      <div class="board">{{ icons.card("A", "h", "#E0201A") }}{{ icons.card("7", "c", "#000000") }}{{ icons.card("2", "d", "#E0201A") }}<span class="small">{{ h.solver.boardNote }}</span></div>
+      <div class="board">{{ icons.card("A", "h", "#E0201A", "", cardName("A", "h")) }}{{ icons.card("7", "c", "#000000", "", cardName("7", "c")) }}{{ icons.card("2", "d", "#E0201A", "", cardName("2", "d")) }}<span class="small">{{ h.solver.boardNote }}</span></div>
       <div class="mix gr" aria-hidden="true"><i style="flex:13.2;background:#4DA3FF"></i><i style="flex:34.6;background:#8E8CFF"></i><i style="flex:52.2;background:#FF9F0A"></i></div>
       <table class="rows num">
         <caption class="sr">{{ h.solver.tableLabel }}</caption>

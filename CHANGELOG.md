@@ -28,6 +28,8 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 - Preis „Kostenlos“ als 0,00 € / €0.00.
 - Navigation ohne App-Store-Knopf. Die Sprachwahl DE/EN ist 40 px hoch, schwarz, mit feinem grauem Rand und Rundung „small“.
 - Alle Abstände im 4er-Raster der App, automatisch geprüft. Die Matrix hat wie in der App 2 px zwischen den Zellen.
+- Neuer Text im Startbereich: „Dein Bauchgefühl blufft. Die Zahlen in deiner Hosentasche nicht. Notier jede Hand und prüf sie gegen GTO.“ Ein Satz pro Zeile, die Pointe in Weiß.
+- Vorlesbare Karten und Hände: „AKs, Ass König suited“, „Paar Asse“, „Herz-Ass“ statt nur „AKs“ oder „A“ (Deutsch und Englisch). Der sichtbare Text bleibt für Sprachsteuerung vorne im Namen.
 - Abstände zwischen Abschnitten in drei festen Stufen (klein, normal, groß) statt zwölf Einzelwerten. Die Startseite ist ruhiger und rund 900 px kürzer. Die Prüfung meldet eigene Werte.
 - Designwerte der App aktualisiert: Maße der Spielkarte (`design/app/`, unverändert aus der App).
 - Spielkarten exakt wie CardChip: 64 × 72, Ecke 14, Schatten „lifted“, Rang 27,4, auf dem Foto aus der App vermessen (Abweichung unter 1 pt). Überall in Originalgröße, auch im Solver und auf dem iPhone.
@@ -36,6 +38,9 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 - Startbereich ohne App-Store-Abzeichen, damit nicht zwei Knopfformen nebeneinander stehen.
 
 ### Behoben
+
+- Bildbeschreibungen passen zum Inhalt: „Sessions mit Analyse einer Hand“ zeigte eine Liste von drei Händen. Alle Beschreibungen nennen jetzt, was zu sehen ist (Hand, Zahlen, Bereich).
+- VoiceOver liest die Matrix nicht mehr alle 2,6 Sekunden vor, während die Tour läuft.
 
 - Die Tour durch die Matrix läuft nach eigener Bedienung wieder weiter: 6 Sekunden nachdem Maus, Finger oder Tastatur die Matrix verlassen haben.
 

@@ -4,6 +4,43 @@
   "appName": "Poker Intelligenz",
   "common": {
     "skip": "Zum Inhalt springen",
+    "cards": {
+      "ranks": {
+        "A": "Ass",
+        "K": "König",
+        "Q": "Dame",
+        "J": "Bube",
+        "T": "Zehn",
+        "9": "Neun",
+        "8": "Acht",
+        "7": "Sieben",
+        "6": "Sechs",
+        "5": "Fünf",
+        "4": "Vier",
+        "3": "Drei",
+        "2": "Zwei"
+      },
+      "plural": {
+        "A": "Asse",
+        "K": "Könige",
+        "Q": "Damen",
+        "J": "Buben",
+        "T": "Zehnen",
+        "9": "Neunen",
+        "8": "Achten",
+        "7": "Siebenen",
+        "6": "Sechsen",
+        "5": "Fünfen",
+        "4": "Vieren",
+        "3": "Dreien",
+        "2": "Zweien"
+      },
+      "suits": { "s": "Pik", "h": "Herz", "d": "Karo", "c": "Kreuz" },
+      "card": "{suit}-{rank}",
+      "pair": "Paar {plural}",
+      "suited": "{r1} {r2} suited",
+      "offsuit": "{r1} {r2} offsuit"
+    },
     "menu": "Menü",
     "mainNav": "Hauptnavigation",
     "footerNav": "Fußzeile",
@@ -31,7 +68,8 @@
     "badge": "Lernstand je Bereich",
     "h1a": "Poker.",
     "h1b": "Berechnet.",
-    "lead": "Dein Bauchgefühl hat dich genug Chips gekostet. Notier deine Hände, sieh die echten Zahlen und prüf jede Entscheidung gegen GTO.",
+    "leadA": "Dein Bauchgefühl blufft. Die Zahlen in deiner Hosentasche nicht.",
+    "leadB": "Notier jede Hand und prüf sie gegen GTO.",
     "how": "So funktioniert's",
     "matrix": {
       "label": "Alle 169 Starthände, eingefärbt nach Gewinnchance",
@@ -60,21 +98,21 @@
           "title": "Notier die Hand, bevor du sie dir schönredest.",
           "text": "Karten, Board oder nur „K‑K, am Flop all-in“. Fehlende Angaben ergänzt du später im selben Eintrag, Buy-in und Auszahlung inklusive.",
           "image": "sessions",
-          "alt": "Sessions mit notierter Hand"
+          "alt": "Session mit drei notierten Händen"
         },
         {
           "label": "02 · Analyse",
           "title": "Gegen GTO prüfen. Ohne Ausreden.",
           "text": "Für unterstützte Entscheidungen zeigt der Solver, wie deine Aktion gegen die beste berechnete Option abschneidet, in Big Blinds.",
           "image": "solver",
-          "alt": "Solver bewertet die Aktion"
+          "alt": "Solver zeigt am River Check mit 92,9 % als GTO-Strategie"
         },
         {
           "label": "03 · Training",
           "title": "Kein Fehler zweimal.",
           "text": "Schwierige Situationen spielst du im Trainer erneut. Falsche Antworten kommen zur Wiederholung zurück, bis sie sitzen.",
           "image": "trainer",
-          "alt": "Trainer mit Wiederholung"
+          "alt": "Trainer fragt ob du mit Dame-Bube in Herz 120 callst"
         }
       ]
     },
@@ -93,35 +131,35 @@
           "title": "Deine Hände\nlügen nicht.",
           "text": "Karten, Board oder nur eine Notiz. Fehlendes ergänzt du später.",
           "image": "sessions",
-          "alt": "Sessions mit Analyse einer Hand"
+          "alt": "Session mit drei notierten Händen und fehlendem Board"
         },
         {
           "label": "Rechner",
           "title": "Rechnen\nstatt raten.",
           "text": "Gegen einen oder mehrere Gegner, mit eingegrenzten Ranges.",
           "image": "rechner",
-          "alt": "Rechner mit Gewinnchance"
+          "alt": "Rechner mit Ass-König in Herz und 76,3 % Gewinnchance"
         },
         {
           "label": "Trainer",
           "title": "Fünf Minuten.\nJeden Tag. Punkt.",
           "text": "Die Tagesrunde: 20 Hände, jede mit Erklärung.",
           "image": "trainer",
-          "alt": "Trainer mit Aufgabe"
+          "alt": "Trainer mit Pot-Odds-Aufgabe und Tagesrunde"
         },
         {
           "label": "Fortschritt",
           "title": "Sieh genau, wo\ndu verlierst.",
           "text": "Lernstand je Bereich und welche Situationen du üben solltest.",
           "image": "lernstand",
-          "alt": "Fortschritt je Bereich"
+          "alt": "Fortschritt je Position mit 81 % richtig aus 130 Händen"
         },
         {
           "label": "Solver",
           "title": "Die Wahrheit\nin Big Blinds.",
           "text": "Strategie, EV und Genauigkeit für Flop, Turn und River.",
           "image": "solver",
-          "alt": "GTO-Solver"
+          "alt": "GTO-Solver mit Strategie für Check und Bet"
         }
       ]
     },
@@ -155,7 +193,7 @@
         "eyebrow": "Dunkelmodus",
         "title": "Hell oder dunkel. Immer lesbar.",
         "text": "Jede Farbe mit gemessenem Kontrast, auch mit „Kontrast erhöhen“.",
-        "alt": "Rechner im Dunkelmodus und im hellen Modus"
+        "alt": "Rechner mit Ass-König in Herz im dunklen und im hellen Modus"
       },
       "suits": {
         "title": "Vier Kartenfarben.",
