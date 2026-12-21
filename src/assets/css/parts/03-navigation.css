@@ -58,23 +58,20 @@
   align-items: center;
   gap: 12px;
 }
-.pill {
-  background: var(--text);
-  color: var(--page);
-  padding: 0 16px;
-  min-height: 32px;
-  border-radius: var(--radius-capsule);
-  font-weight: 600;
-  font-size: 14px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  /* feste Breite: „Laden“ und „Get“ sind verschieden lang, die Sprachwahl daneben soll beim Umschalten nicht springen */
-  min-width: 76px;
+/* Offizielles App-Store-Abzeichen von Apple, unverändert, in der Mindesthöhe von 40 px */
+.nav-store {
+  display: block;
+  flex: none;
+  border-radius: var(--radius-small);
+  transition: opacity 0.2s;
 }
-.pill:hover {
-  color: var(--page);
-  background: var(--text);
+.nav-store img {
+  display: block;
+  height: 40px;
+  width: auto;
+}
+.nav-store:hover {
+  opacity: 0.8;
 }
 .chip .chip-l {
   position: absolute;
@@ -90,23 +87,31 @@
   font-size: 12px;
   font-weight: 600;
 }
+/* Sprachwahl in derselben Form wie das App-Store-Abzeichen daneben:
+   40 px hoch, schwarz, feiner grauer Rand, Rundung „small“ */
 .seg {
   display: flex;
-  background: var(--fill);
-  border-radius: var(--radius-capsule);
+  gap: 2px;
+  height: 40px;
   padding: 3px;
+  background: var(--page);
+  border: 1px solid var(--gray);
+  border-radius: var(--radius-small);
 }
 .seg a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: 44px;
-  min-height: 38px;
-  padding: 0 12px;
-  border-radius: var(--radius-capsule);
+  padding: 0 10px;
+  border-radius: var(--radius-cell);
   font-size: 12px;
   font-weight: 600;
+  letter-spacing: 0.02em;
   color: var(--text-secondary);
+  transition:
+    color 0.2s,
+    background 0.2s;
 }
 .seg a:hover {
   color: var(--text);
@@ -231,7 +236,7 @@
   }
 }
 @media (max-width: 440px) {
-  .nav .pill {
+  .nav .nav-store {
     display: none;
   }
 }

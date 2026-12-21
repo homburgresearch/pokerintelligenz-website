@@ -26,7 +26,7 @@
         {%- endfor %}
       </div>
       {%- endif %}
-      <a class="pill" href="{{ "" if onHome else home }}#get">{{ t.common.get }}</a>
+      <a class="nav-store" href="{{ site.appStoreUrl }}"><img src="/images/brand/app-store-badge-{{ lang }}.svg" alt="{{ t.common.storeLabel }}" width="120" height="40"></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="{{ t.common.menu }}"><span></span></button>
     </div>
   </div>

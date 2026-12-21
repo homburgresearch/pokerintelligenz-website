@@ -26,6 +26,7 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 - Die Seite zeigt die dunklen Aufnahmen aus der App, passend zum schwarzen Hintergrund.
 - Kachel „Hell oder dunkel“ wechselt sanft zwischen dunkler und heller Aufnahme (nicht bei „Bewegung reduzieren“).
 - Preis „Kostenlos“ als 0,00 € / €0.00.
+- Navigation: Statt „Laden“/„Get“ steht das offizielle App-Store-Abzeichen (40 px). Die Sprachwahl DE/EN hat dieselbe Form: 40 px hoch, schwarz, feiner grauer Rand, Rundung „small“.
 - Startbereich ohne App-Store-Abzeichen, damit nicht zwei Knopfformen nebeneinander stehen. „Laden“ in der Navigation führt zum Abschnitt mit dem Abzeichen am Seitenende.
 
 ### Behoben
