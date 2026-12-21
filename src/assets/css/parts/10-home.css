@@ -46,8 +46,6 @@
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   align-items: center;
   gap: 48px;
-  max-width: 1360px;
-  margin: 0 auto;
   text-align: left;
 }
 .hero-top .display {
@@ -72,12 +70,32 @@
   background: var(--blue-tint);
   filter: blur(64px);
 }
-.hero-img {
+/* Drei iPhones wie bei Apple: Rechner vorne, Solver und Trainer kleiner dahinter. */
+.hero-phones {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+.hero-phones img {
+  grid-area: 1 / 1;
   position: relative;
   width: auto;
-  height: min(640px, calc(100svh - 160px));
-  max-width: 100%;
-  object-fit: contain;
+  height: min(620px, calc(100svh - 180px), 40vw);
+  max-width: none;
+}
+.hero-phones .hp-left,
+.hero-phones .hp-right {
+  filter: brightness(0.55);
+}
+.hero-phones .hp-left {
+  transform: translateX(-52%) scale(0.84);
+}
+.hero-phones .hp-right {
+  transform: translateX(52%) scale(0.84);
+}
+.hero-phones .hp-front {
+  z-index: 1;
 }
 @media (max-width: 900px) {
   .hero-top {
@@ -93,8 +111,14 @@
   .hero-top .cta-row {
     justify-content: center;
   }
-  .hero-img {
-    height: min(520px, 70svh);
+  .hero-phones img {
+    height: min(420px, 56svh);
+  }
+  .hero-phones .hp-left {
+    transform: translateX(-36%) scale(0.8);
+  }
+  .hero-phones .hp-right {
+    transform: translateX(36%) scale(0.8);
   }
 }
 /* Zwei Gedanken auf eigenen Zeilen: die Pointe weiß, der Nutzen darunter grau */
@@ -118,8 +142,7 @@
 }
 
 .eq {
-  margin: clamp(56px, 7vw, 88px) auto 0;
-  max-width: 1360px;
+  margin: clamp(56px, 7vw, 88px) 0 0;
   background: var(--background);
   border: 1px solid var(--separator);
   border-radius: var(--radius-container);
@@ -858,8 +881,7 @@ thead .row {
   margin-top: 24px;
 }
 .plans {
-  margin: 72px auto 0;
-  max-width: 1400px;
+  margin: 72px 0 0;
   display: flex;
   flex-wrap: wrap;
   gap: clamp(16px, 1.6vw, 24px);
