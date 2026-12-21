@@ -19,7 +19,7 @@
 <header id="top" class="hero w">
   <div class="hero-top">
     <div class="hero-copy">
-      <p class="badge"><b>{{ h.badgeNew }}</b>{{ h.badge }}</p>
+      <p class="badge"><b>{{ h.badgeNew }}</b> {{ h.badge }}</p>
       <h1 class="display">{{ h.h1a }}<br><span class="sh">{{ h.h1b }}</span></h1>
       <p class="lead"><span class="lead-a">{%- for part in h.leadA.split(". ") %}<span>{{ part }}{% if not loop.last %}.{% endif %}</span>{% if not loop.last %} {% endif %}{% endfor -%}</span> <span class="lead-b">{{ h.leadB }}</span></p>
       <div class="cta-row">

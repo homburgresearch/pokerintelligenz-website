@@ -231,7 +231,7 @@
           "Calculator with exact equity",
           "Trainer and daily round",
           "Log hands in sessions",
-          "Learning cards and ranges",
+          "Study cards and ranges",
           "Solver on turn and river"
         ]
       },
@@ -342,7 +342,7 @@
         "items": [
           {
             "q": "Does the app need internet?",
-            "a": "Only for the solver. Calculator, trainer and learning cards work offline."
+            "a": "Only for the solver. Calculator, trainer and study cards work offline."
           },
           {
             "q": "Is the calculator’s recommendation a solver solution?",
