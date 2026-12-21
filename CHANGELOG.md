@@ -28,6 +28,9 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 - Preis „Kostenlos“ als 0,00 € / €0.00.
 - Navigation ohne App-Store-Knopf. Die Sprachwahl DE/EN ist 40 px hoch, schwarz, mit feinem grauem Rand und Rundung „small“.
 - Alle Abstände im 4er-Raster der App, automatisch geprüft. Die Matrix hat wie in der App 2 px zwischen den Zellen.
+- Abstände zwischen Abschnitten in drei festen Stufen (klein, normal, groß) statt zwölf Einzelwerten. Die Startseite ist ruhiger und rund 900 px kürzer. Die Prüfung meldet eigene Werte.
+- Designwerte der App aktualisiert: Maße der Spielkarte (`design/app/`, unverändert aus der App).
+- Spielkarten exakt wie CardChip: 64 × 72, Ecke 14, Schatten „lifted“, Rang 27,4, auf dem Foto aus der App vermessen (Abweichung unter 1 pt). Überall in Originalgröße, auch im Solver und auf dem iPhone.
 - Spielkarten wie in der App: Wert und Farbzeichen nebeneinander, gerundete Schrift, fast quadratische Karte. Die Zehn steht als „10“. Klassische Formen für Pik, Herz, Karo und Kreuz. Im Solver-Board rot und schwarz wie in der App (vier Farben nur auf Wunsch).
 - Neue Aufnahmen vom 2026-12-21: Rechner, Lernstand, Sessions und Lerntisch auf Deutsch, alle zwölf auf Englisch. Die englische Seite zeigt jetzt englische Bilder.
 - Startbereich ohne App-Store-Abzeichen, damit nicht zwei Knopfformen nebeneinander stehen.

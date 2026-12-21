@@ -75,6 +75,17 @@ for (const [key, v] of Object.entries(app.groessen)) add(kebab(key), `${v}px`, '
 for (const [key, s] of Object.entries(app.schatten)) {
   add(`shadow-${key}`, `0 ${s.y}px ${s.blur}px rgb(0 0 0 / ${s.deckkraft})`, 'Schatten');
 }
+// Spielkarte aus dem Rechner (CardChip): Maße wie auf den Fotos (iPhone Pro Max)
+{
+  const k = app.spielkarte;
+  const rank = Math.round(k.hoehe * 0.38 * 10) / 10;
+  add('card-width', `${k.breite.iPhone17ProMax}px`, 'Spielkarte');
+  add('card-height', `${k.hoehe}px`, 'Spielkarte');
+  add('card-gap', `${k.abstand}px`, 'Spielkarte');
+  add('card-rank-size', `${rank}px`, 'Spielkarte');
+  add('card-suit-size', `${Math.round(rank * 0.84 * 10) / 10}px`, 'Spielkarte');
+  add('card-font', 'ui-rounded, "SF Pro Rounded", var(--font)', 'Spielkarte');
+}
 
 export const palette = solid;
 export const allowedHex = new Set(Object.values(solid).map(normaliseHex));

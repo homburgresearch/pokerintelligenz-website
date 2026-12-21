@@ -1,8 +1,7 @@
 /* ---------- Startseite ---------- */
 .hero {
   position: relative;
-  padding-top: clamp(72px, 9vw, 160px);
-  padding-bottom: clamp(80px, 8vw, 140px);
+  padding-block: var(--section-l) var(--section-m);
   text-align: center;
   overflow: hidden;
   background:
@@ -124,40 +123,45 @@
 .eq-hand {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--card-gap);
 }
-/* Spielkarte wie CardChip in der App: weiß, Wert und Farbzeichen nebeneinander,
-   Wert 0,38 der Höhe in gerundeter Schrift, Farbzeichen 0,84 davon. */
+/* Spielkarte wie CardChip in der App: Maße aus design/app (--card-*), 64 × 72, Ecke 14,
+   weiß, Schatten „lifted“, Rang 27,4 in gerundeter Schrift, Zeichen 84 % davon.
+   Das Farbzeichen ist ein SVG: Größe und Lage sind so gesetzt, dass es auf dem Foto
+   aus der App deckungsgleich liegt (gemessen). Größer nur proportional mit --scale. */
 .pc {
-  --h: 80px;
-  width: calc(var(--h) * 0.884);
-  height: var(--h);
+  --scale: 1;
+  width: calc(var(--card-width) * var(--scale));
+  height: calc(var(--card-height) * var(--scale));
   background: var(--text);
   border-radius: var(--radius-element);
+  box-shadow: var(--shadow-lifted);
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: baseline;
   justify-content: center;
-  gap: 0.08em;
-  font-family: ui-rounded, var(--font);
-  font-size: calc(var(--h) * 0.38);
+  gap: 0.11em;
+  padding: 2px 0 0 calc(var(--card-suit-size) * 0.03 * var(--scale));
+  box-sizing: border-box;
+  font-family: var(--card-font);
+  font-size: calc(var(--card-rank-size) * var(--scale));
   font-weight: 600;
   line-height: 1;
   flex: none;
 }
-.pc span {
-  transform: translateX(0.03em);
-}
 .pc.ten {
-  gap: 0.03em;
+  gap: 0.05em;
 }
 .pc.ten span {
   letter-spacing: -0.12em;
-  margin-right: 0.12em;
+  margin-right: 0.04em;
 }
 .pc svg {
-  width: 0.84em;
-  height: 0.84em;
-  transform: translateX(0.03em);
+  width: 0.78em;
+  height: 0.78em;
+  margin-bottom: 0;
+  transform: translateY(0.1em);
 }
 .eq-name {
   margin-left: 8px;
@@ -224,9 +228,6 @@
   .eq-grid-wrap {
     flex: none;
   }
-  .pc {
-    --h: 64px;
-  }
   .eq-top {
     display: flex;
     align-items: flex-end;
@@ -259,7 +260,7 @@
 }
 
 .statement {
-  padding-block: clamp(120px, 16vw, 260px);
+  padding-block: var(--section-l);
 }
 .statement p {
   max-width: 22ch;
@@ -273,7 +274,7 @@
 }
 
 .flow {
-  padding-block: 40px 120px;
+  padding-block: var(--section-s) var(--section-m);
 }
 .flow-grid {
   margin-top: 80px;
@@ -381,7 +382,7 @@
 }
 
 .bignum {
-  padding-block: 80px 200px;
+  padding-block: var(--section-m) var(--section-l);
   text-align: center;
 }
 .bignum p:first-child {
@@ -396,7 +397,7 @@
 }
 
 .tools {
-  padding-block: 40px 160px;
+  padding-block: var(--section-s) var(--section-m);
 }
 .tools-head {
   display: flex;
@@ -489,7 +490,7 @@
 }
 
 .solver {
-  padding-block: clamp(80px, 10vw, 140px);
+  padding-block: var(--section-m);
 }
 .solver-grid {
   display: flex;
@@ -556,12 +557,9 @@
 .board {
   margin-top: 16px;
   display: flex;
-  gap: 8px;
+  gap: var(--card-gap);
   flex-wrap: wrap;
   align-items: center;
-}
-.board .pc {
-  --h: 56px;
 }
 .board span.small {
   margin-left: 8px;
@@ -648,7 +646,7 @@ thead .row {
 }
 
 .bento {
-  padding-block: clamp(100px, 10vw, 160px);
+  padding-block: var(--section-m);
 }
 .bento-grid {
   margin-top: 72px;
@@ -774,7 +772,7 @@ thead .row {
 }
 
 .pro {
-  padding-block: 60px clamp(100px, 10vw, 160px);
+  padding-block: var(--section-s) var(--section-m);
 }
 .pro-head {
   text-align: center;
@@ -834,7 +832,7 @@ thead .row {
 }
 
 .faq {
-  padding-block: 40px clamp(100px, 10vw, 160px);
+  padding-block: var(--section-s) var(--section-m);
 }
 .faq-grid {
   display: flex;
@@ -851,7 +849,7 @@ thead .row {
 
 .final {
   position: relative;
-  padding-block: clamp(140px, 14vw, 200px) clamp(152px, 15vw, 220px);
+  padding-block: var(--section-l);
   text-align: center;
   overflow: hidden;
 }

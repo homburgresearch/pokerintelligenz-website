@@ -87,6 +87,18 @@ for (const file of sources) {
   }
 }
 
+// 5. Abstände zwischen Abschnitten nur in drei Stufen: var(--section-s|m|l) aus design/web.json.
+//    Ein eigener clamp() für padding-block, -top oder -bottom ist nicht erlaubt.
+for (const file of walk('src/assets/css/parts', ['.css'])) {
+  const text = readFileSync(file, 'utf8');
+  for (const m of text.matchAll(/(padding-(?:block|top|bottom))\s*:\s*([^;]*clamp\([^;]*);/g)) {
+    const line = text.slice(0, m.index).split('\n').length;
+    errors.push(
+      `${file}:${line} ${m[1]} mit eigenem clamp(), Stufe var(--section-s|m|l) verwenden`,
+    );
+  }
+}
+
 if (errors.length) {
   console.error(errors.join('\n'));
   console.error(`\n${errors.length} Verstöße gegen die Design-Liste.`);

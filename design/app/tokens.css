@@ -92,6 +92,50 @@
 
   /* Schrift: die Systemschrift von Apple (SF Pro), sonst die des Geräts */
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+
+  /* Spielkarten im Rechner (Maße wie auf dem iPhone 17 Pro Max, also wie auf den Fotos) */
+  --card-width: 64px;            /* 8 : 9 zur Höhe */
+  --card-height: 72px;
+  --card-gap: 8px;               /* Abstand zwischen den Karten einer Reihe */
+  --card-radius: 14px;
+  --card-face: #FFFFFF;          /* bleibt auch im Dunkelmodus weiß */
+  --card-border: rgba(0, 0, 0, 0.12);   /* 0,5 px */
+  --card-shadow: 0 2px 4px rgba(0, 0, 0, 0.10);
+  --card-font: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+  --card-rank-size: 27.4px;      /* 72 × 0,38, Halbfett */
+  --card-suit-size: 23px;        /* 84 % des Rangs */
+  --card-ink-black: #000000;     /* ♠ ♣ */
+  --card-ink-red: #E0201A;       /* ♥ ♦ */
+  --card-ink-blue: #006BE0;      /* ♦ mit „Vier Farben“ */
+  --card-ink-green: #15852E;     /* ♣ mit „Vier Farben“ */
+  --card-active-border: #006BE0; /* 2 px: Feld wird gerade eingegeben */
+}
+
+/* Fertige Spielkarte, z. B. <div class="pi-card pi-red"><span class="pi-rank">A</span>&thinsp;<span class="pi-suit">♥</span></div> */
+.pi-card {
+  width: var(--card-width);
+  height: var(--card-height);
+  border-radius: var(--card-radius);
+  background: var(--card-face);
+  border: 0.5px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  font-family: var(--card-font);
+  font-weight: 600;
+  color: var(--card-ink-black);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: calc(var(--card-suit-size) * 0.03); /* Zeichen hat rechts mehr Luft */
+  box-sizing: border-box;
+}
+.pi-card .pi-rank { font-size: var(--card-rank-size); }
+.pi-card .pi-suit { font-size: var(--card-suit-size); }
+.pi-card.pi-red { color: var(--card-ink-red); }
+/* Leeres Feld („Turn“, „River“) */
+.pi-card.pi-empty {
+  background: rgba(118, 118, 128, 0.12);
+  border: 0; box-shadow: none;
+  color: #636366; font-family: var(--font); font-size: 13px; font-weight: 500;
 }
 
 @media (prefers-contrast: more) {

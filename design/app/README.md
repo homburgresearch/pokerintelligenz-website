@@ -92,3 +92,24 @@ Nur diese drei; Inhalt liegt sonst flach auf seiner Karte.
 
 SF Pro, die Systemschrift von Apple. Im Browser über `-apple-system, BlinkMacSystemFont`; auf
 anderen Geräten fällt sie auf die Systemschrift des Geräts zurück.
+
+## Spielkarten im Rechner
+
+Maße wie auf dem iPhone 17 Pro Max, also wie auf den Fotos. Fertige Klasse in `tokens.css`:
+`.pi-card` (mit `.pi-red` für Herz und Karo, `.pi-empty` für ein leeres Feld).
+
+| Wert | Maß |
+|---|---|
+| Größe | 64 × 72 px (8 : 9), Abstand 8 px |
+| Ecke | 14 px |
+| Fläche | #FFFFFF, auch im Dunkelmodus |
+| Rand | 0,5 px, Schwarz 12 % |
+| Schatten | lifted: `0 2px 4px rgba(0,0,0,0.10)` |
+| Rang | SF Pro Rounded, Halbfett, 27,4 px |
+| Farbzeichen | 23 px (84 % des Rangs), schmales Leerzeichen davor |
+| Farben | ♠ ♣ #000000 · ♥ ♦ #E0201A (vier Farben: ♦ #006BE0, ♣ #15852E) |
+| Leeres Feld | rgba(118,118,128,0.12), Text 13 px Medium #636366 |
+| Aktives Feld | weiß, 2 px Rand #006BE0 |
+
+In der App hängt die Breite vom Bildschirm ab: (Bildschirmbreite − 88 − 4 × 8) / 5. Das ergibt
+64 px beim Pro Max, 56,4 px beim 17 Pro und 51 px beim SE. Die Höhe bleibt immer 72 px.

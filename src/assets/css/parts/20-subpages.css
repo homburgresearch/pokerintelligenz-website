@@ -1,6 +1,6 @@
 /* ---------- Unterseiten ---------- */
 .page-head {
-  padding-block: clamp(72px, 10vw, 180px) clamp(48px, 5vw, 80px);
+  padding-block: var(--section-l) var(--section-s);
 }
 .page-head h1 {
   margin-top: 20px;
@@ -46,7 +46,7 @@
   color: var(--text-secondary);
 }
 .sec {
-  padding-bottom: clamp(96px, 10vw, 140px);
+  padding-bottom: var(--section-m);
 }
 .sec-h2 {
   font-size: clamp(36px, 4.6vw, 88px);
