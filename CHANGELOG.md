@@ -28,6 +28,7 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 - Preis „Kostenlos“ als 0,00 € / €0.00.
 - Navigation ohne App-Store-Knopf. Die Sprachwahl DE/EN ist 40 px hoch, schwarz, mit feinem grauem Rand und Rundung „small“.
 - Alle Abstände im 4er-Raster der App, automatisch geprüft. Die Matrix hat wie in der App 2 px zwischen den Zellen.
+- Startbereich mit iPhone: Text links, Rechner im iPhone rechts mit leichtem blauem Schein, immer ganz sichtbar. Auf iPhone und iPad steht das Foto unter dem Text. Die Matrix folgt direkt darunter.
 - Neuer Text im Startbereich: „Dein Bauchgefühl blufft. Die Zahlen in deiner Hosentasche nicht. Notier jede Hand und prüf sie gegen GTO.“ Ein Satz pro Zeile, die Pointe in Weiß.
 - Vorlesbare Karten und Hände: „AKs, Ass König suited“, „Paar Asse“, „Herz-Ass“ statt nur „AKs“ oder „A“ (Deutsch und Englisch). Der sichtbare Text bleibt für Sprachsteuerung vorne im Namen.
 - Abstände zwischen Abschnitten in drei festen Stufen (klein, normal, groß) statt zwölf Einzelwerten. Die Startseite ist ruhiger und rund 900 px kürzer. Die Prüfung meldet eigene Werte.

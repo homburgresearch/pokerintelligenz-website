@@ -70,6 +70,7 @@
     "h1b": "Calculated.",
     "leadA": "Your gut bluffs. The numbers in your pocket don't.",
     "leadB": "Log every hand and check it against GTO.",
+    "heroAlt": "Calculator with ace-king of hearts and 76.3 % winning chance",
     "how": "How it works",
     "matrix": {
       "label": "All 169 starting hands, coloured by winning chance",

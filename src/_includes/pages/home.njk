@@ -17,11 +17,18 @@
 {%- endmacro -%}
 
 <header id="top" class="hero w">
-  <p class="badge"><b>{{ h.badgeNew }}</b>{{ h.badge }}</p>
-  <h1 class="display">{{ h.h1a }}<br><span class="sh">{{ h.h1b }}</span></h1>
-  <p class="lead"><span class="lead-a">{%- for part in h.leadA.split(". ") %}<span>{{ part }}{% if not loop.last %}.{% endif %}</span>{% if not loop.last %} {% endif %}{% endfor -%}</span> <span class="lead-b">{{ h.leadB }}</span></p>
-  <div class="cta-row">
-    <a class="btn-ghost" href="#flow">{{ h.how }} <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a>
+  <div class="hero-top">
+    <div class="hero-copy">
+      <p class="badge"><b>{{ h.badgeNew }}</b>{{ h.badge }}</p>
+      <h1 class="display">{{ h.h1a }}<br><span class="sh">{{ h.h1b }}</span></h1>
+      <p class="lead"><span class="lead-a">{%- for part in h.leadA.split(". ") %}<span>{{ part }}{% if not loop.last %}.{% endif %}</span>{% if not loop.last %} {% endif %}{% endfor -%}</span> <span class="lead-b">{{ h.leadB }}</span></p>
+      <div class="cta-row">
+        <a class="btn-ghost" href="#flow">{{ h.how }} <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a>
+      </div>
+    </div>
+    <div class="hero-phone">
+      {% screenshot "rechner", h.heroAlt, lang, "hero-img", true %}
+    </div>
   </div>
 
   <div class="eq rv">
