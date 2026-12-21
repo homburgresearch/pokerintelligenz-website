@@ -12,7 +12,7 @@
   color: var(--text);
   border: 1px solid var(--gray);
   border-radius: var(--radius-element);
-  padding: 8px 22px 8px 16px;
+  padding: 8px 24px 8px 16px;
   min-height: 56px;
 }
 .store:hover {
@@ -59,7 +59,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 0 26px;
+  padding: 0 24px;
   min-height: 56px;
   border-radius: var(--radius-capsule);
   font-size: 18px;
@@ -105,7 +105,7 @@
   width: 20px;
   height: 20px;
   flex: none;
-  margin-top: 3px;
+  margin-top: 4px;
 }
 
 details {
@@ -118,7 +118,7 @@ summary {
   justify-content: space-between;
   align-items: center;
   gap: 24px;
-  padding: 26px 0;
+  padding: 24px 0;
   min-height: 44px;
   font-size: clamp(19px, 1.6vw, 25px);
   font-weight: 600;
@@ -138,7 +138,7 @@ details[open] summary svg {
   transform: rotate(45deg);
 }
 details p {
-  margin: 0 0 26px;
+  margin: 0 0 24px;
   max-width: 62ch;
   font-size: 17px;
   line-height: 1.6;

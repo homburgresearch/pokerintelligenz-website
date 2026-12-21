@@ -66,6 +66,27 @@ for (const [file, name] of used) {
     errors.push(`${file}: var(--${name}) ist nirgends festgelegt`);
 }
 
+// 4. Abstände im Raster der App: Vielfache von 4 (Space in Theme.swift), dazu 2 zwischen Titel und Untertitel.
+//    Gilt für padding, margin, gap und scroll-padding/-margin in CSS und in style="…" der Vorlagen.
+//    Werte in em, %, vw und vh wachsen mit Schrift oder Fenster und sind ausgenommen.
+const spacingProps =
+  /(?:^|[\s;{"'])((?:padding|margin|gap|row-gap|column-gap|scroll-padding|scroll-margin)(?:-[a-z-]+)?)\s*:\s*([^;}"'\n]+)/g;
+const onGrid = (px) => px === 0 || px === 2 || px % 4 === 0;
+let spacingCount = 0;
+for (const file of sources) {
+  const text = readFileSync(file, 'utf8');
+  for (const m of text.matchAll(spacingProps)) {
+    for (const v of m[2].matchAll(/(-?\d*\.?\d+)px/g)) {
+      spacingCount++;
+      const px = Math.abs(Number(v[1]));
+      if (!onGrid(px)) {
+        const line = text.slice(0, m.index).split('\n').length + (m[0].startsWith('\n') ? 1 : 0);
+        errors.push(`${file}:${line} Abstand ${m[1]}: ${v[0]} liegt nicht im 4er-Raster der App`);
+      }
+    }
+  }
+}
+
 if (errors.length) {
   console.error(errors.join('\n'));
   console.error(`\n${errors.length} Verstöße gegen die Design-Liste.`);
@@ -73,5 +94,5 @@ if (errors.length) {
 }
 const count = (g) => variables.filter(([, , group]) => group === g).length;
 console.log(
-  `Design OK: nur Werte der App (${Object.keys(palette).length} deckende Farben, ${count('Rundungen')} Rundungen, ${count('Schatten')} Schatten) und ${Object.keys(web.ergaenzungen).length} begründete Ergänzungen.`,
+  `Design OK: nur Werte der App (${Object.keys(palette).length} deckende Farben, ${count('Rundungen')} Rundungen, ${count('Schatten')} Schatten, ${spacingCount} Abstände im 4er-Raster) und ${Object.keys(web.ergaenzungen).length} begründete Ergänzungen.`,
 );

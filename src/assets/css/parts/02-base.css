@@ -65,7 +65,7 @@ button {
   z-index: 50;
   background: var(--text);
   color: var(--page);
-  padding: 10px 16px;
+  padding: 12px 16px;
   border-radius: var(--radius-element);
   font-weight: 600;
 }

@@ -16,13 +16,13 @@
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   font-size: 15px;
   font-weight: 500;
   color: var(--text-secondary);
   background: var(--fill);
   border: 1px solid var(--separator);
-  padding: 7px 16px 7px 8px;
+  padding: 8px 16px 8px 8px;
   border-radius: var(--radius-capsule);
 }
 .badge b {
@@ -30,7 +30,7 @@
   font-weight: 700;
   color: var(--page);
   background: var(--green);
-  padding: 3px 9px;
+  padding: 4px 8px;
   border-radius: var(--radius-capsule);
   letter-spacing: 0.02em;
 }
@@ -44,7 +44,7 @@
 .cta-row {
   margin-top: 40px;
   display: flex;
-  gap: 14px;
+  gap: 16px;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
@@ -70,7 +70,7 @@
 .eq-grid {
   display: grid;
   grid-template-columns: repeat(13, minmax(0, 1fr));
-  gap: 3px;
+  gap: 2px;
 }
 .cell {
   aspect-ratio: 1;
@@ -119,12 +119,12 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 24px;
 }
 .eq-hand {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
 }
 /* Spielkarte wie CardChip in der App: weiß, Wert und Farbzeichen nebeneinander,
    Wert 0,38 der Höhe in gerundeter Schrift, Farbzeichen 0,84 davon. */
@@ -160,7 +160,7 @@
   transform: translateX(0.03em);
 }
 .eq-name {
-  margin-left: 6px;
+  margin-left: 8px;
   font-size: clamp(36px, 3.4vw, 60px);
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -218,8 +218,8 @@
   }
   .eq-read {
     order: -1;
-    gap: 14px;
-    padding: 8px 6px 0;
+    gap: 16px;
+    padding: 8px 8px 0;
   }
   .eq-grid-wrap {
     flex: none;
@@ -238,7 +238,7 @@
     font-size: 56px;
   }
   .eq .bar {
-    margin-top: 10px;
+    margin-top: 12px;
   }
   .stats b {
     font-size: 22px;
@@ -299,7 +299,7 @@
   opacity: 1;
 }
 .step h3 {
-  margin-top: 14px;
+  margin-top: 16px;
   font-size: clamp(32px, 3.6vw, 57px);
   line-height: 1.05;
   letter-spacing: -0.035em;
@@ -438,7 +438,7 @@
 .gal {
   margin-top: 56px;
   display: flex;
-  gap: clamp(14px, 1.6vw, 24px);
+  gap: clamp(16px, 1.6vw, 24px);
   overflow-x: auto;
   padding-block: 8px 24px;
   scroll-snap-type: x mandatory;
@@ -465,7 +465,7 @@
   white-space: pre-line;
 }
 .tool p.body {
-  margin-top: 14px;
+  margin-top: 16px;
   font-size: 16px;
 }
 .tool img {
@@ -533,7 +533,7 @@
   flex: 1 1 480px;
   min-width: 0;
   max-width: 720px;
-  padding: clamp(22px, 3vw, 48px);
+  padding: clamp(20px, 3vw, 48px);
 }
 .gto-head {
   display: flex;
@@ -550,7 +550,7 @@
   font-weight: 600;
   color: var(--green);
   background: var(--green-tint);
-  padding: 6px 12px;
+  padding: 8px 12px;
   border-radius: var(--radius-capsule);
 }
 .board {
@@ -602,7 +602,7 @@
 }
 thead .row {
   border-top: 0;
-  padding: 10px 0;
+  padding: 12px 0;
   font-size: 13px;
   color: var(--text-secondary);
 }
@@ -633,17 +633,17 @@ thead .row {
   color: var(--text-secondary);
   background: var(--fill);
   border-radius: var(--radius-container);
-  padding: 14px 16px;
+  padding: 16px 16px;
 }
 @media (max-width: 480px) {
   .row {
     font-size: 16px;
-    gap: 10px;
+    gap: 12px;
     grid-template-columns: minmax(0, 1fr) auto 57px;
   }
   .board .small {
     flex-basis: 100%;
-    margin: 6px 0 0 !important;
+    margin: 8px 0 0 !important;
   }
 }
 
@@ -654,7 +654,7 @@ thead .row {
   margin-top: 72px;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(14px, 1.6vw, 24px);
+  gap: clamp(16px, 1.6vw, 24px);
 }
 .bento-grid > .b-dark {
   grid-column: span 4;
@@ -725,7 +725,7 @@ thead .row {
 }
 .b-suits .suits {
   display: flex;
-  gap: 14px;
+  gap: 16px;
 }
 .b-suits .suits svg {
   width: 56px;
@@ -785,7 +785,7 @@ thead .row {
   font-weight: 600;
   color: var(--indigo);
   border: 1px solid var(--indigo-light);
-  padding: 7px 16px;
+  padding: 8px 16px;
   border-radius: var(--radius-capsule);
 }
 .pro-head h2 {
@@ -796,7 +796,7 @@ thead .row {
   max-width: 1400px;
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(14px, 1.6vw, 24px);
+  gap: clamp(16px, 1.6vw, 24px);
 }
 .plan {
   flex: 1 1 380px;
@@ -812,7 +812,7 @@ thead .row {
   font-weight: 600;
 }
 .price {
-  margin-top: 14px;
+  margin-top: 16px;
   font-size: clamp(52px, 5vw, 88px);
   font-weight: 700;
   letter-spacing: -0.045em;
@@ -829,7 +829,7 @@ thead .row {
   margin-top: 32px;
 }
 .plan .sub {
-  margin-top: 10px;
+  margin-top: 12px;
   font-size: 16px;
 }
 
@@ -851,7 +851,7 @@ thead .row {
 
 .final {
   position: relative;
-  padding-block: clamp(140px, 14vw, 200px) clamp(150px, 15vw, 220px);
+  padding-block: clamp(140px, 14vw, 200px) clamp(152px, 15vw, 220px);
   text-align: center;
   overflow: hidden;
 }

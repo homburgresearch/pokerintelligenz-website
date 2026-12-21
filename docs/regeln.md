@@ -54,6 +54,7 @@ Daraus entstehen beim Bauen die CSS-Variablen. Ansehen unter `/design.html` (int
 - `var(--gray)` nur für Grafik, nie für Schrift.
 - Rundungen nur `var(--radius-container)` 22, `element` 14, `small` 8, `cell` 4, `capsule`.
 - Schatten nur `var(--shadow-key)`, `lifted`, `floating`. Fokusringe (`0 0 0 2px …`) sind erlaubt.
+- Abstände (`padding`, `margin`, `gap`, `scroll-padding`, `scroll-margin`) in px nur im 4er-Raster der App: 4, 8, 12, 16, 20, 24, 32 und weitere Vielfache von 4. Dazu 2 (`hairline`) zwischen Titel und Untertitel und in der Matrix. Werte in em, %, vw und vh sind ausgenommen. `npm run lint:design` prüft das auch in `style="…"` der Vorlagen.
 - Bei „Kontrast erhöhen“ schaltet die Seite automatisch auf die Kontrastwerte der App.
 - Im CSS keine Hex-Werte, kein `rgb()`, keine Farbnamen. In Vorlagen, SVG und JavaScript nur Hex-Werte aus der App.
 - Was die App nicht kennt, steht mit Grund in `design/web.json` unter `ergaenzungen`. Ergänzungen so wenig wie möglich.

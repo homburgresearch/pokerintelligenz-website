@@ -10,7 +10,7 @@
 
 .tokens li {
   display: grid;
-  gap: 6px;
+  gap: 8px;
   font-size: 15px;
 }
 
