@@ -62,7 +62,7 @@
     }
   },
   "home": {
-    "title": "Poker Intelligence – Texas Hold'em with real maths",
+    "title": "Poker Intelligence – Texas Hold'em with real math",
     "description": "Log your hands, see the real numbers and check every decision against GTO. Calculator, trainer and solver for iPhone. No account, no ads.",
     "badgeNew": "New",
     "badge": "Progress by area",
@@ -73,7 +73,7 @@
     "heroAlt": "Calculator with ace-king of hearts and 76.3 % winning chance",
     "how": "How it works",
     "matrix": {
-      "label": "All 169 starting hands, coloured by winning chance",
+      "label": "All 169 starting hands, colored by winning chance",
       "percentWord": "percent",
       "hand": "Starting hand",
       "caption": "Winning chance against a random hand",
@@ -92,11 +92,11 @@
     ],
     "flow": {
       "h2a": "You played.",
-      "h2b": "Now we do the maths.",
+      "h2b": "Now we do the math.",
       "steps": [
         {
           "label": "01 · Sessions",
-          "title": "Log the hand before you talk yourself into it.",
+          "title": "Log the hand before you rewrite history.",
           "text": "The full hand or just “KK all-in on the flop”. Fill in the rest later. Buy-in and cash-out included.",
           "image": "sessions",
           "alt": "A session with three logged hands"
@@ -104,7 +104,7 @@
         {
           "label": "02 · Review",
           "title": "Check it against GTO. Down to the big blind.",
-          "text": "In supported spots the solver puts your action next to the best one. The difference is shown in big blinds.",
+          "text": "In supported spots, the solver puts your action next to the best one. The difference is shown in big blinds.",
           "image": "solver",
           "alt": "Solver showing check at 92.9 % as the GTO strategy on the river"
         },
@@ -119,7 +119,7 @@
     },
     "bignumLabel": "Hand evaluator",
     "bignum": "2,598,960",
-    "bignumText": "Five-card hands. Every single one evaluated. From the flop on your equity is exact. No estimate.",
+    "bignumText": "Five-card hands. Every single one evaluated. From the flop on, your equity is exact. No estimate.",
     "tools": {
       "h2a": "Five tools.",
       "h2b": "Zero excuses.",
@@ -151,7 +151,7 @@
         {
           "label": "Progress",
           "title": "See exactly where\nyou lose.",
-          "text": "Your ego says you play well. Your progress shows where you don't.",
+          "text": "Your ego says you play well. Your stats prove it wrong.",
           "image": "lernstand",
           "alt": "Progress by position with 81 % correct over 130 hands"
         },
@@ -167,7 +167,7 @@
     "solver": {
       "eyebrow": "GTO solver",
       "h2": "What was your call really worth?",
-      "lead": "Most players never find out. You do. For flop, turn and river the solver shows how often each action is played and what it earns in big blinds. Accuracy included.",
+      "lead": "Most players never find out. You will. For flop, turn and river the solver shows how often each action is played and what it earns in big blinds. Accuracy included.",
       "kpis": [
         { "value": "0.9 %", "label": "Exploitability, measured" },
         { "value": "~5 s", "label": "for a turn solution" },
@@ -188,17 +188,17 @@
       "note": "Three actions. Almost equal value. The solver tells you so honestly instead of just showing frequencies."
     },
     "bento": {
-      "h2a": "Built for players",
-      "h2b": "who mean it.",
+      "h2a": "Built for",
+      "h2b": "serious players.",
       "dark": {
         "eyebrow": "Dark mode",
         "title": "Light or dark. Always readable.",
-        "text": "Every colour with measured contrast. Even with “Increase Contrast”.",
+        "text": "Every color with measured contrast. Even with “Increase Contrast”.",
         "alt": "Calculator with ace-king of hearts in dark mode and light mode"
       },
       "suits": {
-        "title": "Four-colour deck.",
-        "text": "Mixed up diamonds and clubs in dim light? Never again. If you want."
+        "title": "Four-color deck.",
+        "text": "Ever misread diamonds for clubs in a dim cardroom? Never again. Just flip the switch."
       },
       "small": [
         {
@@ -288,7 +288,7 @@
     "title": "Support · Poker Intelligence",
     "description": "Support for Poker Intelligence: answers about the calculator, trainer and solver, and how to contact us.",
     "eyebrow": "Support",
-    "h1": "Ask away. We love the maths.",
+    "h1": "Ask away. We love the math.",
     "lead": "Answers to the most common questions about the calculator, trainer and solver. Missing something? Write to us via the App Store.",
     "contactLabel": "Contact",
     "contactTitle": "Questions, bugs or ideas?",
@@ -434,6 +434,6 @@
   },
   "design": {
     "title": "Design tokens · Poker Intelligence",
-    "description": "All permitted colours and corner radii of the website."
+    "description": "All permitted colors and corner radii of the website."
   }
 }

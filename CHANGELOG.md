@@ -29,6 +29,7 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 - Navigation ohne App-Store-Knopf. Die Sprachwahl DE/EN ist 40 px hoch, schwarz, mit feinem grauem Rand und Rundung „small“.
 - Alle Abstände im 4er-Raster der App, automatisch geprüft. Die Matrix hat wie in der App 2 px zwischen den Zellen.
 - Startbereich mit iPhone: Text links, Rechner im iPhone rechts mit leichtem blauem Schein, immer ganz sichtbar. Auf iPhone und iPad steht das Foto unter dem Text. Die Matrix folgt direkt darunter.
+- Englische Seite auf US-Englisch (math, color) und idiomatischer: „Log the hand before you rewrite history.“, „Built for serious players.“, „You will.“, Cardroom-Zeile beim Vier-Farben-Deck.
 - Kommas in Nebensätzen ergänzt, „Zahlen raten nicht.“ unter der Matrix statt einer zweiten „lügt nicht“-Zeile.
 - Kleine Texte geschärft (Matrix, Rechenkern, Ablauf, Werkzeuge, Solver, Eigenschaften, Preis), kürzer und bissiger, auf Deutsch und Englisch. Überschriften unverändert.
 - App-Store-Button direkt im Startbereich neben „So funktioniert's“, auf dem iPhone ohne Scrollen erreichbar.
