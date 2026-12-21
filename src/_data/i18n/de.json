@@ -80,8 +80,8 @@
       "rank": "Rang von 169",
       "combos": "von 1.326 Kombinationen",
       "prob": "Chance, sie zu bekommen",
-      "hint": "Fahre über die Matrix oder tippe eine Hand an.",
-      "note": "Werte aus 40.000 simulierten Boards je Hand."
+      "hint": "Fahr über eine Hand oder tipp sie an. Die Zahl lügt nicht.",
+      "note": "Jede Zahl aus 40.000 simulierten Boards."
     },
     "statementLabel": "Grundidee",
     "statement": [
@@ -97,21 +97,21 @@
         {
           "label": "01 · Sessions",
           "title": "Notier die Hand, bevor du sie dir schönredest.",
-          "text": "Karten, Board oder nur „K‑K, am Flop all-in“. Fehlende Angaben ergänzt du später im selben Eintrag, Buy-in und Auszahlung inklusive.",
+          "text": "Volle Hand oder nur „K‑K am Flop all-in“. Den Rest ergänzt du später. Buy-in und Auszahlung inklusive.",
           "image": "sessions",
           "alt": "Session mit drei notierten Händen"
         },
         {
           "label": "02 · Analyse",
           "title": "Gegen GTO prüfen. Auf den Big Blind genau.",
-          "text": "Für unterstützte Entscheidungen zeigt der Solver, wie deine Aktion gegen die beste berechnete Option abschneidet, in Big Blinds.",
+          "text": "Bei unterstützten Spots legt der Solver deine Aktion neben die beste. Die Differenz steht in Big Blinds.",
           "image": "solver",
           "alt": "Solver zeigt am River Check mit 92,9 % als GTO-Strategie"
         },
         {
           "label": "03 · Training",
           "title": "Kein Fehler zweimal.",
-          "text": "Schwierige Situationen spielst du im Trainer erneut. Falsche Antworten kommen zur Wiederholung zurück, bis sie sitzen.",
+          "text": "Schwierige Spots spielst du im Trainer nach. Was du falsch machst kommt wieder. Bis es sitzt.",
           "image": "trainer",
           "alt": "Trainer fragt ob du mit Dame-Bube in Herz 120 callst"
         }
@@ -119,7 +119,7 @@
     },
     "bignumLabel": "Rechenkern",
     "bignum": "2.598.960",
-    "bignumText": "Fünf-Karten-Hände. Alle bewertet, keine geschätzt. Darum ist die Equity ab dem Flop exakt.",
+    "bignumText": "Fünf-Karten-Hände. Jede einzelne bewertet. Ab dem Flop ist deine Equity exakt. Keine Schätzung.",
     "tools": {
       "h2a": "Fünf Werkzeuge.",
       "h2b": "Null Ausreden.",
@@ -130,35 +130,35 @@
         {
           "label": "Sessions",
           "title": "Deine Hände\nlügen nicht.",
-          "text": "Karten, Board oder nur eine Notiz. Fehlendes ergänzt du später.",
+          "text": "Karten, Board oder nur eine Notiz. Der Rest kommt später.",
           "image": "sessions",
           "alt": "Session mit drei notierten Händen und fehlendem Board"
         },
         {
           "label": "Rechner",
           "title": "Rechnen\nstatt raten.",
-          "text": "Gegen einen oder mehrere Gegner, mit eingegrenzten Ranges.",
+          "text": "Gegen einen Gegner oder den ganzen Tisch. Mit Ranges statt Wunschdenken.",
           "image": "rechner",
           "alt": "Rechner mit Ass-König in Herz und 76,3 % Gewinnchance"
         },
         {
           "label": "Trainer",
           "title": "Fünf Minuten.\nJeden Tag. Punkt.",
-          "text": "Die Tagesrunde: 20 Hände, jede mit Erklärung.",
+          "text": "20 Hände am Tag. Jede mit Erklärung.",
           "image": "trainer",
           "alt": "Trainer mit Pot-Odds-Aufgabe und Tagesrunde"
         },
         {
           "label": "Fortschritt",
           "title": "Sieh genau, wo\ndu verlierst.",
-          "text": "Lernstand je Bereich und welche Situationen du üben solltest.",
+          "text": "Dein Ego sagt du spielst gut. Dein Lernstand zeigt wo nicht.",
           "image": "lernstand",
           "alt": "Fortschritt je Position mit 81 % richtig aus 130 Händen"
         },
         {
           "label": "Solver",
           "title": "Die Wahrheit\nin Big Blinds.",
-          "text": "Strategie, EV und Genauigkeit für Flop, Turn und River.",
+          "text": "Check oder Bet. Mit EV und offen gezeigter Genauigkeit.",
           "image": "solver",
           "alt": "GTO-Solver mit Strategie für Check und Bet"
         }
@@ -167,7 +167,7 @@
     "solver": {
       "eyebrow": "GTO-Solver",
       "h2": "Was war dein Call wirklich wert?",
-      "lead": "Die meisten Spieler wissen es nie. Du schon: Für Flop, Turn und River zeigt der Solver, wie oft die Strategie jede Aktion wählt und was sie in Big Blinds bringt. Mit offen gezeigter Genauigkeit.",
+      "lead": "Die meisten Spieler erfahren es nie. Du schon. Für Flop, Turn und River zeigt der Solver wie oft jede Aktion gespielt wird und was sie in Big Blinds bringt. Genauigkeit inklusive.",
       "kpis": [
         { "value": "0,9 %", "label": "Exploitability, gemessen" },
         { "value": "~5 s", "label": "für eine Turn-Lösung" },
@@ -185,7 +185,7 @@
         { "name": "Bet 33 %", "ev": "+1,97 BB", "freq": "34,6 %" },
         { "name": "Bet 75 %", "ev": "+1,97 BB", "freq": "52,2 %" }
       ],
-      "note": "Alle drei Aktionen sind fast gleich viel wert. Der Solver sagt dir das, statt nur eine Häufigkeit zu zeigen."
+      "note": "Drei Aktionen. Fast gleich viel wert. Der Solver sagt dir das ehrlich statt nur Häufigkeiten zu zeigen."
     },
     "bento": {
       "h2a": "Gebaut für Spieler,",
@@ -193,28 +193,28 @@
       "dark": {
         "eyebrow": "Dunkelmodus",
         "title": "Hell oder dunkel. Immer lesbar.",
-        "text": "Jede Farbe mit gemessenem Kontrast, auch mit „Kontrast erhöhen“.",
+        "text": "Jede Farbe mit gemessenem Kontrast. Auch bei „Kontrast erhöhen“.",
         "alt": "Rechner mit Ass-König in Herz im dunklen und im hellen Modus"
       },
       "suits": {
         "title": "Vier Kartenfarben.",
-        "text": "Karo und Kreuz auf einen Blick unterscheiden, auf Wunsch."
+        "text": "Karo und Kreuz im Halbdunkel verwechselt? Nie wieder. Auf Wunsch."
       },
       "small": [
         {
           "big": "Aa",
           "title": "VoiceOver und große Schrift.",
-          "text": "Getestet bis zur größten Stufe."
+          "text": "Getestet bis zur größten Stufe. Niemand bleibt draußen."
         },
         {
           "big": "0 Netz",
           "title": "Funktioniert offline.",
-          "text": "Rechner, Trainer und Sessions ohne Verbindung."
+          "text": "Kein Empfang im Casino? Egal. Rechner, Trainer und Sessions laufen ohne Netz."
         },
         {
           "big": "0 Konto",
           "title": "Keine Werbung. Kein Tracking.",
-          "text": "Deine Hände bleiben auf deinem iPhone."
+          "text": "Deine Leaks gehören dir. Deine Hände bleiben auf deinem iPhone."
         }
       ]
     },
@@ -226,7 +226,7 @@
         "name": "Kostenlos",
         "price": "0,00 €",
         "per": "",
-        "sub": "Für immer, ohne Konto.",
+        "sub": "Für immer. Ohne Konto.",
         "items": [
           "Rechner mit exakter Equity",
           "Trainer und Tagesrunde",

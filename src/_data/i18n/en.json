@@ -80,8 +80,8 @@
       "rank": "Rank of 169",
       "combos": "of 1,326 combinations",
       "prob": "Chance of being dealt it",
-      "hint": "Hover over the matrix or tap a hand.",
-      "note": "Values from 40,000 simulated boards per hand."
+      "hint": "Hover over a hand or tap it. The number doesn't lie.",
+      "note": "Every number from 40,000 simulated boards."
     },
     "statementLabel": "The idea",
     "statement": [
@@ -97,21 +97,21 @@
         {
           "label": "01 · Sessions",
           "title": "Log the hand before you talk yourself into it.",
-          "text": "Cards, board or just “KK, all-in on the flop”. Fill in the rest later in the same entry, buy-in and cash-out included.",
+          "text": "The full hand or just “KK all-in on the flop”. Fill in the rest later. Buy-in and cash-out included.",
           "image": "sessions",
           "alt": "A session with three logged hands"
         },
         {
           "label": "02 · Review",
           "title": "Check it against GTO. Down to the big blind.",
-          "text": "For supported decisions the solver shows how your action compares with the best calculated option, in big blinds.",
+          "text": "In supported spots the solver puts your action next to the best one. The difference is shown in big blinds.",
           "image": "solver",
           "alt": "Solver showing check at 92.9 % as the GTO strategy on the river"
         },
         {
           "label": "03 · Training",
           "title": "Never the same mistake twice.",
-          "text": "Replay tough spots in the trainer. Wrong answers come back for review until they stick.",
+          "text": "Replay tough spots in the trainer. What you get wrong comes back. Until it sticks.",
           "image": "trainer",
           "alt": "Trainer asking whether you call 120 with queen-jack of hearts"
         }
@@ -119,7 +119,7 @@
     },
     "bignumLabel": "Hand evaluator",
     "bignum": "2,598,960",
-    "bignumText": "Five-card hands. All evaluated, none estimated. That is why equity from the flop on is exact.",
+    "bignumText": "Five-card hands. Every single one evaluated. From the flop on your equity is exact. No estimate.",
     "tools": {
       "h2a": "Five tools.",
       "h2b": "Zero excuses.",
@@ -130,35 +130,35 @@
         {
           "label": "Sessions",
           "title": "Your hands\ndon't lie.",
-          "text": "Cards, board or just a note. Fill in the rest later.",
+          "text": "Cards, board or just a note. The rest comes later.",
           "image": "sessions",
           "alt": "A session with three logged hands and one missing board"
         },
         {
           "label": "Calculator",
           "title": "Calculate,\ndon't guess.",
-          "text": "Against one or more opponents, with narrowed ranges.",
+          "text": "Against one opponent or the whole table. Ranges instead of wishful thinking.",
           "image": "rechner",
           "alt": "Calculator with ace-king of hearts and 76.3 % winning chance"
         },
         {
           "label": "Trainer",
           "title": "Five minutes.\nEvery day. Period.",
-          "text": "The daily round: 20 hands, each with an explanation.",
+          "text": "20 hands a day. Each one explained.",
           "image": "trainer",
           "alt": "Trainer with a pot odds exercise and the daily round"
         },
         {
           "label": "Progress",
           "title": "See exactly where\nyou lose.",
-          "text": "Progress by area and which spots you should practise.",
+          "text": "Your ego says you play well. Your progress shows where you don't.",
           "image": "lernstand",
           "alt": "Progress by position with 81 % correct over 130 hands"
         },
         {
           "label": "Solver",
           "title": "The truth\nin big blinds.",
-          "text": "Strategy, EV and accuracy for flop, turn and river.",
+          "text": "Check or bet. With EV and openly shown accuracy.",
           "image": "solver",
           "alt": "GTO solver with a strategy for check and bet"
         }
@@ -167,7 +167,7 @@
     "solver": {
       "eyebrow": "GTO solver",
       "h2": "What was your call really worth?",
-      "lead": "Most players never find out. You will: for flop, turn and river the solver shows how often the strategy picks each action and what it earns in big blinds. With its accuracy shown openly.",
+      "lead": "Most players never find out. You do. For flop, turn and river the solver shows how often each action is played and what it earns in big blinds. Accuracy included.",
       "kpis": [
         { "value": "0.9 %", "label": "Exploitability, measured" },
         { "value": "~5 s", "label": "for a turn solution" },
@@ -185,7 +185,7 @@
         { "name": "Bet 33 %", "ev": "+1.97 BB", "freq": "34.6 %" },
         { "name": "Bet 75 %", "ev": "+1.97 BB", "freq": "52.2 %" }
       ],
-      "note": "All three actions are worth almost the same. The solver tells you so instead of just showing a frequency."
+      "note": "Three actions. Almost equal value. The solver tells you so honestly instead of just showing frequencies."
     },
     "bento": {
       "h2a": "Built for players",
@@ -193,28 +193,28 @@
       "dark": {
         "eyebrow": "Dark mode",
         "title": "Light or dark. Always readable.",
-        "text": "Every colour with measured contrast, even with “Increase Contrast”.",
+        "text": "Every colour with measured contrast. Even with “Increase Contrast”.",
         "alt": "Calculator with ace-king of hearts in dark mode and light mode"
       },
       "suits": {
         "title": "Four-colour deck.",
-        "text": "Tell diamonds from clubs at a glance, if you like."
+        "text": "Mixed up diamonds and clubs in dim light? Never again. If you want."
       },
       "small": [
         {
           "big": "Aa",
           "title": "VoiceOver and large text.",
-          "text": "Tested up to the largest size."
+          "text": "Tested up to the largest size. Nobody gets left out."
         },
         {
           "big": "Offline",
           "title": "Works without a connection.",
-          "text": "Calculator, trainer and sessions work anywhere."
+          "text": "No signal in the casino? Doesn't matter. Calculator, trainer and sessions run offline."
         },
         {
           "big": "No login",
           "title": "No ads. No tracking.",
-          "text": "Your hands stay on your iPhone."
+          "text": "Your leaks are yours. Your hands stay on your iPhone."
         }
       ]
     },
@@ -226,7 +226,7 @@
         "name": "Free",
         "price": "€0.00",
         "per": "",
-        "sub": "Free forever, no account.",
+        "sub": "Forever. No account.",
         "items": [
           "Calculator with exact equity",
           "Trainer and daily round",
