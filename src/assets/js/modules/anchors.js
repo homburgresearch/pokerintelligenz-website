@@ -57,47 +57,108 @@ function scrollToId(id, smooth) {
 }
 
 // Wer selbst scrollt, hält eine laufende Sprung-Animation an: Finger auf dem Bildschirm
-// oder Tasten. Bewusst nicht „wheel“: Ein Mac-Trackpad meldet schon beim Auflegen der
-// Finger und noch Sekunden nach einem Wisch kleine Scroll-Ereignisse. Der Sprung brach
-// dann sofort ab, die Adresse zeigte #tools, die Seite blieb stehen.
-for (const type of ['touchstart', 'keydown']) {
-  window.addEventListener(
-    type,
-    () => {
-      running++;
-      log(`${type}: laufender Sprung gestoppt`);
-    },
-    { passive: true },
-  );
+// oder eine Scroll-Taste. Bewusst nicht „wheel“: Ein Mac-Trackpad meldet schon beim
+// Auflegen der Finger und noch Sekunden nach einem Wisch kleine Scroll-Ereignisse.
+// Und nicht jede Taste: Cmd, Shift usw. (etwa für einen Screenshot) stoppen nichts.
+const SCROLL_KEYS = new Set([
+  'ArrowUp',
+  'ArrowDown',
+  'PageUp',
+  'PageDown',
+  'Home',
+  'End',
+  ' ',
+  'Spacebar',
+]);
+window.addEventListener(
+  'touchstart',
+  () => {
+    running++;
+    log('touchstart: laufender Sprung gestoppt');
+  },
+  { passive: true },
+);
+window.addEventListener('keydown', (event) => {
+  if (!SCROLL_KEYS.has(event.key)) return;
+  running++;
+  log(`Taste ${event.key}: laufender Sprung gestoppt`);
+});
+
+// Link zu einem Abschnitt derselben Seite, sonst null
+function sectionLink(node) {
+  const link = node instanceof Element ? node.closest('a[href*="#"]') : null;
+  if (!link) return null;
+  const url = new URL(link.href, window.location.href);
+  if (url.origin !== window.location.origin || url.pathname !== window.location.pathname)
+    return null;
+  return url.hash ? link : null;
 }
 
 export function initAnchors() {
-  // In der Erfassungsphase, also bevor andere Skripte den Klick bekommen: Werkzeuge im
-  // Browser, die auf Text unter dem Mauszeiger reagieren, schlucken sonst den Klick auf
-  // das Wort (darunter ging es, auf dem Wort nicht). Bewusst ohne Prüfung auf
-  // defaultPrevented, aus demselben Grund.
+  let lastFollowed = { link: null, time: 0 };
+
+  const follow = (link, how) => {
+    // Drücken-Loslassen und der Klick danach melden denselben Sprung: nur einmal ausführen
+    const now = performance.now();
+    if (lastFollowed.link === link && now - lastFollowed.time < 600) return true;
+    const hash = new URL(link.href, window.location.href).hash;
+    const id = decodeURIComponent(hash.slice(1));
+    log(`Sprung über ${how}`);
+    if (!scrollToId(id, true)) return false;
+    lastFollowed = { link, time: now };
+    if (window.location.hash !== hash) history.pushState(null, '', hash);
+    // Für Tastatur und VoiceOver: Fokus an das Ziel, ohne erneut zu springen
+    const target = document.getElementById(id);
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    return true;
+  };
+
+  const plain = (event) =>
+    event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+
+  // Klick (auch Tastatur und VoiceOver). In der Erfassungsphase und ohne Prüfung auf
+  // defaultPrevented, damit andere Skripte im Browser den Sprung nicht verhindern.
   window.addEventListener(
     'click',
     (event) => {
-      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
-        return;
-      const link = event.target.closest('a[href*="#"]');
-      if (!link) return;
-      const url = new URL(link.href, window.location.href);
-      if (
-        url.origin !== window.location.origin ||
-        url.pathname !== window.location.pathname ||
-        !url.hash
-      )
-        return;
-      const id = decodeURIComponent(url.hash.slice(1));
-      if (!scrollToId(id, true)) return;
-      event.preventDefault();
-      if (window.location.hash !== url.hash) history.pushState(null, '', url.hash);
-      // Für Tastatur und VoiceOver: Fokus an das Ziel, ohne erneut zu springen
-      const target = document.getElementById(id);
-      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-      target.focus({ preventScroll: true });
+      if (!plain(event)) return;
+      const link = sectionLink(event.target);
+      if (link && follow(link, 'click')) event.preventDefault();
+    },
+    true,
+  );
+
+  // Maus und Trackpad: Bewegt sich der Zeiger zwischen Drücken und Loslassen minimal,
+  // macht Chrome aus dem Klick ein „Link ziehen“, und es kommt kein click. Auf dem Mac
+  // passiert das mit dem Trackpad leicht (auf dem Wort ging es nicht, darunter schon).
+  // Deshalb: Links zu Abschnitten lassen sich nicht ziehen, und das Loslassen über
+  // demselben Link löst den Sprung selbst aus.
+  let pressed = null;
+  const press = (event) => {
+    if (event.type === 'mousedown' && pressed) return; // pointerdown war schneller
+    const mouse = event.pointerType === undefined || event.pointerType === 'mouse';
+    pressed = mouse && plain(event) ? sectionLink(event.target) : null;
+  };
+  const release = (event) => {
+    const link = pressed;
+    pressed = null;
+    if (link && sectionLink(event.target) === link) follow(link, event.type);
+  };
+  window.addEventListener('pointerdown', press, true);
+  window.addEventListener('mousedown', press, true);
+  window.addEventListener('pointerup', release, true);
+  window.addEventListener('mouseup', release, true);
+  for (const link of document.querySelectorAll('a[href*="#"]')) {
+    if (sectionLink(link)) link.draggable = false;
+  }
+  window.addEventListener(
+    'dragstart',
+    (event) => {
+      if (sectionLink(event.target)) {
+        event.preventDefault();
+        log('Ziehen eines Links verhindert');
+      }
     },
     true,
   );

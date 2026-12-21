@@ -29,6 +29,7 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 - Navigation ohne App-Store-Knopf. Die Sprachwahl DE/EN ist 40 px hoch, schwarz, mit feinem grauem Rand und Rundung „small“.
 - Alle Abstände im 4er-Raster der App, automatisch geprüft. Die Matrix hat wie in der App 2 px zwischen den Zellen.
 - Startbereich mit iPhone: Text links, Rechner im iPhone rechts mit leichtem blauem Schein, immer ganz sichtbar. Auf iPhone und iPad steht das Foto unter dem Text. Die Matrix folgt direkt darunter.
+- Header-Links auf dem Mac (eigentliche Ursache): Bewegte sich der Zeiger beim Klicken minimal, machte Chrome daraus „Link ziehen“ statt eines Klicks. Links zu Abschnitten lassen sich nicht mehr ziehen, und das Loslassen über dem Link löst den Sprung aus. Cmd, Shift usw. brechen keinen Sprung mehr ab.
 - Messanzeige für die Fehlersuche: Mit `?debug` in der Adresse zeigt die Seite unten rechts Version, Klicks und Sprünge. Normale Besucher sehen nichts.
 - Header-Links mit Mac-Trackpad: Der Sprung brach durch kleine Trackpad-Ereignisse sofort ab (Adresse #tools, Seite blieb stehen). Behoben.
 - Header-Links im Chrome-Vollbild: Chromes eigenes weiches Scrollen ist abgeschaltet, weil es mit den Scroll-Animationen hängen bleiben kann. Jeder Sprung läuft über die Seite selbst, auch wenn eine Erweiterung den Link öffnet. Header-Links reagieren jetzt auch, wenn ein Browser-Werkzeug den Klick auf das Wort abfängt (darunter ging es, auf dem Wort nicht).

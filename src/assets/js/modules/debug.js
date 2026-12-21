@@ -36,7 +36,15 @@ export function initDebug() {
     const link = el?.closest('a');
     return link ? `Link „${link.textContent.trim()}“` : (el?.tagName.toLowerCase() ?? '?');
   };
-  for (const type of ['pointerdown', 'mousedown', 'click']) {
+  for (const type of [
+    'pointerdown',
+    'mousedown',
+    'pointerup',
+    'mouseup',
+    'pointercancel',
+    'dragstart',
+    'click',
+  ]) {
     window.addEventListener(
       type,
       (e) => add(`${type} auf ${describe(e)} (${Math.round(e.clientX)}|${Math.round(e.clientY)})`),

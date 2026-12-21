@@ -172,4 +172,44 @@ test.describe('Sprünge zu Abschnitten', () => {
       )
       .toBeLessThanOrEqual(2);
   });
+
+  test('Sprung klappt, wenn sich der Zeiger beim Klicken minimal bewegt (Trackpad)', async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== 'laptop', 'einmal genügt');
+    await page.goto('en/');
+    const box = await page.locator('.nav-links a[href$="#tools"]').boundingBox();
+    // Auf das Wort drücken, ein paar Pixel ziehen, loslassen: Chrome macht daraus sonst
+    // „Link ziehen“ statt eines Klicks
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2 + 6, box.y + box.height / 2 + 2, { steps: 4 });
+    await page.mouse.up();
+    await expect(page).toHaveURL(/#tools$/);
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const nav = document.querySelector('.nav').getBoundingClientRect().bottom;
+          return Math.abs(document.getElementById('tools').getBoundingClientRect().top - nav - 16);
+        }),
+      )
+      .toBeLessThanOrEqual(2);
+  });
+
+  test('Cmd oder Shift stoppen einen laufenden Sprung nicht', async ({ page }, info) => {
+    test.skip(info.project.name !== 'laptop', 'einmal genügt');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('en/');
+    await page.locator('.nav-links a[href$="#tools"]').click();
+    await page.keyboard.press('Shift');
+    await page.keyboard.press('Meta');
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const nav = document.querySelector('.nav').getBoundingClientRect().bottom;
+          return Math.abs(document.getElementById('tools').getBoundingClientRect().top - nav - 16);
+        }),
+      )
+      .toBeLessThanOrEqual(2);
+  });
 });
