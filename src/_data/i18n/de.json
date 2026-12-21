@@ -80,8 +80,8 @@
       "rank": "Rang von 169",
       "combos": "von 1.326 Kombinationen",
       "prob": "Chance, sie zu bekommen",
-      "hint": "Fahr über eine Hand oder tipp sie an. Die Zahl lügt nicht.",
-      "note": "Jede Zahl aus 40.000 simulierten Boards."
+      "hint": "Fahr über eine Hand oder tipp sie an. Zahlen raten nicht.",
+      "note": "Jeder Wert aus 40.000 simulierten Boards."
     },
     "statementLabel": "Grundidee",
     "statement": [
@@ -111,7 +111,7 @@
         {
           "label": "03 · Training",
           "title": "Kein Fehler zweimal.",
-          "text": "Schwierige Spots spielst du im Trainer nach. Was du falsch machst kommt wieder. Bis es sitzt.",
+          "text": "Schwierige Spots spielst du im Trainer nach. Was du falsch machst, kommt wieder. Bis es sitzt.",
           "image": "trainer",
           "alt": "Trainer fragt ob du mit Dame-Bube in Herz 120 callst"
         }
@@ -151,7 +151,7 @@
         {
           "label": "Fortschritt",
           "title": "Sieh genau, wo\ndu verlierst.",
-          "text": "Dein Ego sagt du spielst gut. Dein Lernstand zeigt wo nicht.",
+          "text": "Dein Ego sagt, du spielst gut. Dein Lernstand zeigt, wo nicht.",
           "image": "lernstand",
           "alt": "Fortschritt je Position mit 81 % richtig aus 130 Händen"
         },
@@ -167,7 +167,7 @@
     "solver": {
       "eyebrow": "GTO-Solver",
       "h2": "Was war dein Call wirklich wert?",
-      "lead": "Die meisten Spieler erfahren es nie. Du schon. Für Flop, Turn und River zeigt der Solver wie oft jede Aktion gespielt wird und was sie in Big Blinds bringt. Genauigkeit inklusive.",
+      "lead": "Die meisten Spieler erfahren es nie. Du schon. Für Flop, Turn und River zeigt der Solver, wie oft jede Aktion gespielt wird und was sie in Big Blinds bringt. Genauigkeit inklusive.",
       "kpis": [
         { "value": "0,9 %", "label": "Exploitability, gemessen" },
         { "value": "~5 s", "label": "für eine Turn-Lösung" },

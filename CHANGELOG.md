@@ -29,6 +29,7 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 - Navigation ohne App-Store-Knopf. Die Sprachwahl DE/EN ist 40 px hoch, schwarz, mit feinem grauem Rand und Rundung „small“.
 - Alle Abstände im 4er-Raster der App, automatisch geprüft. Die Matrix hat wie in der App 2 px zwischen den Zellen.
 - Startbereich mit iPhone: Text links, Rechner im iPhone rechts mit leichtem blauem Schein, immer ganz sichtbar. Auf iPhone und iPad steht das Foto unter dem Text. Die Matrix folgt direkt darunter.
+- Kommas in Nebensätzen ergänzt, „Zahlen raten nicht.“ unter der Matrix statt einer zweiten „lügt nicht“-Zeile.
 - Kleine Texte geschärft (Matrix, Rechenkern, Ablauf, Werkzeuge, Solver, Eigenschaften, Preis), kürzer und bissiger, auf Deutsch und Englisch. Überschriften unverändert.
 - App-Store-Button direkt im Startbereich neben „So funktioniert's“, auf dem iPhone ohne Scrollen erreichbar.
 - Wiederholungen entschärft: „Hoffen ist kein Plan.“ statt erneut „Bauchgefühl“, Schritt 02 heißt „Gegen GTO prüfen. Auf den Big Blind genau.“ (EN gleichzeitig).

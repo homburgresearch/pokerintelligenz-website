@@ -80,8 +80,8 @@
       "rank": "Rank of 169",
       "combos": "of 1,326 combinations",
       "prob": "Chance of being dealt it",
-      "hint": "Hover over a hand or tap it. The number doesn't lie.",
-      "note": "Every number from 40,000 simulated boards."
+      "hint": "Hover over a hand or tap it. Numbers don't guess.",
+      "note": "Every value from 40,000 simulated boards."
     },
     "statementLabel": "The idea",
     "statement": [
