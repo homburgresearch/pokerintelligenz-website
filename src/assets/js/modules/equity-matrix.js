@@ -72,23 +72,27 @@ export function initMatrix() {
   let resume = null;
   let touched = false;
   let pointerInside = false;
+  let visible = !('IntersectionObserver' in window);
   const stop = () => {
     clearInterval(timer);
     timer = null;
   };
   const start = () => {
     stop();
-    if (reducedMotion.matches || touched) return;
+    if (reducedMotion.matches || touched || !visible) return;
     timer = setInterval(() => {
       step = (step + 1) % TOUR.length;
       pick(TOUR[step]);
     }, TOUR_INTERVAL);
   };
   // Nach eigener Bedienung läuft die Tour erst nach einer Pause weiter, und nie, solange
-  // die Maus oder der Tastaturfokus noch in der Matrix ist.
+  // die Maus oder der Tastaturfokus noch in der Matrix ist. Ein angetippter Knopf behält
+  // in manchen Browsern den Fokus; das zählt nicht, nur sichtbarer Tastaturfokus.
+  const keyboardInside = () =>
+    grid.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
   const resumeLater = () => {
     clearTimeout(resume);
-    if (pointerInside || grid.contains(document.activeElement)) return;
+    if (pointerInside || keyboardInside()) return;
     resume = setTimeout(() => {
       touched = false;
       const i = TOUR.indexOf(current);
@@ -124,7 +128,11 @@ export function initMatrix() {
   pick('AKs');
   // Die Tour läuft nur, solange die Matrix sichtbar ist.
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop())).observe(grid);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) start();
+      else stop();
+    }).observe(grid);
   } else {
     start();
   }

@@ -14,7 +14,9 @@
     {%- if noindex %}
     <meta name="robots" content="noindex">
     {%- endif %}
+    {%- if not noindex %}
     <link rel="canonical" href="{{ site.url }}{{ site.pages[page_key][lang] if site.pages[page_key] else page.url }}">
+    {%- endif %}
     {%- if site.pages[page_key] %}
     {%- for l in site.languages %}
     <link rel="alternate" hreflang="{{ l }}" href="{{ site.url }}{{ site.pages[page_key][l] }}">
@@ -26,7 +28,12 @@
     <meta property="og:locale" content="{{ t.locale | replace('-', '_') }}">
     <meta property="og:title" content="{{ pageText.title }}">
     <meta property="og:description" content="{{ pageText.description }}">
+    {%- if site.pages[page_key] %}
+    <meta property="og:url" content="{{ site.url }}{{ site.pages[page_key][lang] }}">
+    {%- endif %}
     <meta property="og:image" content="{{ site.url }}/images/social/og-{{ lang }}.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/images/brand/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="icon" href="/images/brand/app-icon-192.png" type="image/png" sizes="192x192">

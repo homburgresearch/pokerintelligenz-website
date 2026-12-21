@@ -20,7 +20,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addWatchTarget('src/assets/css/');
   eleventyConfig.addWatchTarget('src/images/');
 
-  // Aufnahme als <picture> in WebP, zwei Breiten.
+  // Aufnahme als <img> mit srcset in WebP, zwei Breiten.
   // Ohne Angabe der Variante gilt die aus design/web.json (hell oder dunkel).
   // Gibt es das Bild in der Sprache der Seite nicht, wird das deutsche genommen.
   eleventyConfig.addAsyncShortcode(
@@ -47,6 +47,8 @@ export default function (eleventyConfig) {
         loading: eager ? 'eager' : 'lazy',
         decoding: 'async',
       };
+      // eager = "high": wichtigstes Bild oben, lädt vor allem anderen
+      if (eager === 'high') attributes.fetchpriority = 'high';
       if (className) attributes.class = className;
       return Image.generateHTML(meta, attributes);
     },

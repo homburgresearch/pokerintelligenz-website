@@ -58,22 +58,7 @@
   align-items: center;
   gap: 12px;
 }
-.chip .chip-l {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-.chip span.chip-s {
-  border: 1px solid var(--separator);
-  border-radius: var(--radius-small);
-  padding: 4px 8px;
-  font-size: 12px;
-  font-weight: 600;
-}
-/* Sprachwahl in derselben Form wie das App-Store-Abzeichen daneben:
-   40 px hoch, schwarz, feiner grauer Rand, Rundung „small“ */
+/* Sprachwahl: 40 px hoch, schwarz, feiner grauer Rand, Rundung „small“ */
 .seg {
   display: flex;
   gap: 2px;
@@ -198,15 +183,6 @@
     transition:
       opacity 0.25s,
       transform 0.3s var(--ease);
-  }
-  .nav.has-menu .nav-links .chip .chip-s {
-    display: none;
-  }
-  .nav.has-menu .nav-links .chip .chip-l {
-    position: static;
-    width: auto;
-    height: auto;
-    clip-path: none;
   }
 }
 @media (max-width: 600px) {

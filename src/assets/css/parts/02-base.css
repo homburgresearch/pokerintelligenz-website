@@ -22,6 +22,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  overflow-wrap: break-word;
   -webkit-tap-highlight-color: transparent;
 }
 img,
@@ -75,9 +76,6 @@ button {
 }
 .muted {
   color: var(--raised);
-}
-.nb {
-  white-space: nowrap;
 }
 .sr {
   position: absolute;

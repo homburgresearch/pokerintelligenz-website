@@ -5,6 +5,9 @@ name: Veröffentlichen
 on:
   push:
     branches: [main]
+  # Am 1. Januar neu bauen, damit das Jahr im Footer (© …) stimmt
+  schedule:
+    - cron: '17 3 1 1 *'
   workflow_dispatch:
 
 permissions:

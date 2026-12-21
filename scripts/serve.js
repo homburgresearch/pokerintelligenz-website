@@ -22,7 +22,7 @@ const TYPES = {
 async function resolveFile(urlPath) {
   if (!urlPath.startsWith(PREFIX)) return null;
   let file = path.join(ROOT, decodeURIComponent(urlPath.slice(PREFIX.length)));
-  if (!file.startsWith(ROOT)) return null;
+  if (file !== ROOT && !file.startsWith(ROOT + path.sep)) return null;
   try {
     if ((await stat(file)).isDirectory()) file = path.join(file, 'index.html');
     await stat(file);
