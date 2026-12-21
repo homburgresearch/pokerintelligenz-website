@@ -43,8 +43,11 @@ function scrollToId(id, smooth) {
   return true;
 }
 
-// Wer selbst scrollt, hält eine laufende Sprung-Animation an
-for (const type of ['wheel', 'touchstart', 'keydown']) {
+// Wer selbst scrollt, hält eine laufende Sprung-Animation an: Finger auf dem Bildschirm
+// oder Tasten. Bewusst nicht „wheel“: Ein Mac-Trackpad meldet schon beim Auflegen der
+// Finger und noch Sekunden nach einem Wisch kleine Scroll-Ereignisse. Der Sprung brach
+// dann sofort ab, die Adresse zeigte #tools, die Seite blieb stehen.
+for (const type of ['touchstart', 'keydown']) {
   window.addEventListener(type, () => running++, { passive: true });
 }
 

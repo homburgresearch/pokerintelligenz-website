@@ -149,4 +149,27 @@ test.describe('Sprünge zu Abschnitten', () => {
       )
       .toBeLessThanOrEqual(2);
   });
+
+  test('Trackpad-Nachlauf bricht den Sprung nicht ab', async ({ page }, info) => {
+    test.skip(info.project.name !== 'laptop', 'einmal genügt');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('en/');
+    await page.locator('.nav-links a[href$="#flow"]').click();
+    await page.waitForTimeout(1500);
+    await page.locator('.nav-links a[href$="#tools"]').click();
+    // Kleine Scroll-Ereignisse direkt nach dem Klick, wie ein Mac-Trackpad sie schickt
+    for (let i = 0; i < 5; i++) {
+      await page.mouse.wheel(0, 0.5);
+      await page.waitForTimeout(30);
+    }
+    await expect(page).toHaveURL(/#tools$/);
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const nav = document.querySelector('.nav').getBoundingClientRect().bottom;
+          return Math.abs(document.getElementById('tools').getBoundingClientRect().top - nav - 16);
+        }),
+      )
+      .toBeLessThanOrEqual(2);
+  });
 });

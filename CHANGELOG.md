@@ -29,6 +29,7 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 - Navigation ohne App-Store-Knopf. Die Sprachwahl DE/EN ist 40 px hoch, schwarz, mit feinem grauem Rand und Rundung „small“.
 - Alle Abstände im 4er-Raster der App, automatisch geprüft. Die Matrix hat wie in der App 2 px zwischen den Zellen.
 - Startbereich mit iPhone: Text links, Rechner im iPhone rechts mit leichtem blauem Schein, immer ganz sichtbar. Auf iPhone und iPad steht das Foto unter dem Text. Die Matrix folgt direkt darunter.
+- Header-Links mit Mac-Trackpad: Der Sprung brach durch kleine Trackpad-Ereignisse sofort ab (Adresse #tools, Seite blieb stehen). Behoben.
 - Header-Links im Chrome-Vollbild: Chromes eigenes weiches Scrollen ist abgeschaltet, weil es mit den Scroll-Animationen hängen bleiben kann. Jeder Sprung läuft über die Seite selbst, auch wenn eine Erweiterung den Link öffnet. Header-Links reagieren jetzt auch, wenn ein Browser-Werkzeug den Klick auf das Wort abfängt (darunter ging es, auf dem Wort nicht).
 - Englisch: „Study cards“ statt „Learning cards“, wie in der App. Badge oben wird als „Neu Lernstand je Bereich“ mit Leerzeichen vorgelesen.
 - Punkt am Ende der Überschriften mit Farbverlauf („Berechnet.“, „rechnen.“) wurde auf dem Mac rechts abgeschnitten. Behoben.
