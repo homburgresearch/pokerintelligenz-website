@@ -28,7 +28,9 @@ export function initMatrix() {
   const setCard = (card, rank, red) => {
     const color = red ? '#E0201A' : '#000000';
     card.style.color = color;
-    card.querySelector('span').textContent = rank;
+    // Wie in der App: Die Zehn steht als 10 auf der Karte, enger gesetzt.
+    card.querySelector('span').textContent = rank === 'T' ? '10' : rank;
+    card.classList.toggle('ten', rank === 'T');
     card.querySelector('svg').setAttribute('fill', color);
     card.querySelector('path').setAttribute('d', red ? heart : spade);
   };

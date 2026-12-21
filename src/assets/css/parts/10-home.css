@@ -126,24 +126,38 @@
   align-items: center;
   gap: 14px;
 }
+/* Spielkarte wie CardChip in der App: weiß, Wert und Farbzeichen nebeneinander,
+   Wert 0,38 der Höhe in gerundeter Schrift, Farbzeichen 0,84 davon. */
 .pc {
-  width: 57px;
-  height: 88px;
+  --h: 80px;
+  width: calc(var(--h) * 0.884);
+  height: var(--h);
   background: var(--text);
   border-radius: var(--radius-element);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  font-size: 30px;
-  font-weight: 700;
+  gap: 0.08em;
+  font-family: ui-rounded, var(--font);
+  font-size: calc(var(--h) * 0.38);
+  font-weight: 600;
   line-height: 1;
   flex: none;
 }
+.pc span {
+  transform: translateX(0.03em);
+}
+.pc.ten {
+  gap: 0.03em;
+}
+.pc.ten span {
+  letter-spacing: -0.12em;
+  margin-right: 0.12em;
+}
 .pc svg {
-  width: 22px;
-  height: 22px;
+  width: 0.84em;
+  height: 0.84em;
+  transform: translateX(0.03em);
 }
 .eq-name {
   margin-left: 6px;
@@ -211,14 +225,7 @@
     flex: none;
   }
   .pc {
-    width: 48px;
-    height: 66px;
-    font-size: 22px;
-    border-radius: var(--radius-small);
-  }
-  .pc svg {
-    width: 17px;
-    height: 17px;
+    --h: 64px;
   }
   .eq-top {
     display: flex;
@@ -554,15 +561,7 @@
   align-items: center;
 }
 .board .pc {
-  width: 48px;
-  height: 57px;
-  font-size: 20px;
-  border-radius: var(--radius-element);
-  gap: 2px;
-}
-.board .pc svg {
-  width: 16px;
-  height: 16px;
+  --h: 56px;
 }
 .board span.small {
   margin-left: 8px;
