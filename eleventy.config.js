@@ -36,7 +36,9 @@ export default function (eleventyConfig) {
         formats: ['webp'],
         outputDir: '_site/images/screenshots/',
         urlPath: '/images/screenshots/',
-        filenameFormat: (id, src, width, format) => `${lang}-${name}-${width}.${format}`,
+        // Der Hash im Namen ändert sich mit dem Bild, damit Browser kein altes Bild behalten.
+        filenameFormat: (id, src, width, format) =>
+          `${lang}-${name}-${id.slice(0, 8)}-${width}.${format}`,
         sharpWebpOptions: { quality: 82 },
       });
       const attributes = {

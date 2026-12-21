@@ -58,21 +58,6 @@
   align-items: center;
   gap: 12px;
 }
-/* Offizielles App-Store-Abzeichen von Apple, unverändert, in der Mindesthöhe von 40 px */
-.nav-store {
-  display: block;
-  flex: none;
-  border-radius: var(--radius-small);
-  transition: opacity 0.2s;
-}
-.nav-store img {
-  display: block;
-  height: 40px;
-  width: auto;
-}
-.nav-store:hover {
-  opacity: 0.8;
-}
 .chip .chip-l {
   position: absolute;
   width: 1px;
@@ -233,11 +218,6 @@
   }
   .nav.has-menu .nav-links .lang-alt {
     display: flex;
-  }
-}
-@media (max-width: 440px) {
-  .nav .nav-store {
-    display: none;
   }
 }
 @media (max-width: 360px) {

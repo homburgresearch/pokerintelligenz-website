@@ -35,87 +35,171 @@
     "sha256": "5bfd5099d1a90108d22b6e8e1c842fc2ef2ba625f6f4ebb906cfd474f1c4b178"
   },
   "screenshots/de/lernstand-dunkel.png": {
-    "datum": "2026-12-20",
+    "datum": "2026-12-21",
     "original": "4-lernstand-dunkel.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
-    "sha256": "84e31d99e068674e9f0f80ca110ff1f79e4c12014ffc861ef47cd4f701ad4415"
+    "sha256": "2ccfe13b73f075e54916d1cfc63fded07167473207026737f8de1a134739d7fb"
   },
   "screenshots/de/lernstand-hell.png": {
-    "datum": "2026-12-20",
+    "datum": "2026-12-21",
     "original": "4-lernstand-hell.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
-    "sha256": "31fa06e1203aa0afa90a17829b219851e942f2233aa3d9e5d92e82ca4f4e7012"
+    "sha256": "d651a84266587b8ed789ffc8c1ec31466dd9c289dbdb347ba1c3213d019dc63c"
   },
   "screenshots/de/lerntisch-dunkel.png": {
-    "datum": "2026-12-20",
+    "datum": "2026-12-21",
     "original": "6-lerntisch-dunkel.png",
     "originalMass": "3420×1872",
     "mass": "1710×936",
-    "sha256": "1391b4582c9ed6f9d313cbcab535d0e97b26bbdf257cb5896a62eb8e6c1a7b14"
+    "sha256": "97342fd35ee309f2102e6c9fc7e18c27cc67a538840e902454d6c3b540af2f80"
   },
   "screenshots/de/lerntisch-hell.png": {
-    "datum": "2026-12-20",
+    "datum": "2026-12-21",
     "original": "6-lerntisch-hell.png",
     "originalMass": "3420×1872",
     "mass": "1710×936",
-    "sha256": "c774293d47be3686e20f1535b8f4a98b41f2a966673b6cf9b433e2b5525386e8"
+    "sha256": "b82e1ef9a731b558023ed068d35772bef2ac57ce1df9df4270cca9d38def0abe"
   },
   "screenshots/de/rechner-dunkel.png": {
-    "datum": "2026-12-20",
+    "datum": "2026-12-21",
     "original": "1-rechner-dunkel.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
-    "sha256": "6f84c5598215411f8ddb7c2f17c9495c155b7412503f0a4b168ff91982cda98e"
+    "sha256": "cab580b333578b6000bc4729dff9553a1ce3ecb644151daafb285838190472f5"
   },
   "screenshots/de/rechner-hell.png": {
-    "datum": "2026-12-20",
+    "datum": "2026-12-21",
     "original": "1-rechner-hell.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
-    "sha256": "5b29901c0d63280f23375528adc589c16f623a2998705b3667a22856ef9b61c2"
+    "sha256": "82730282577cdb4e7c98f899f8fb4813515c8c03f70f5e79e41d2aecb5c7a152"
   },
   "screenshots/de/sessions-dunkel.png": {
-    "datum": "2026-12-20",
+    "datum": "2026-12-21",
     "original": "5-sessions-dunkel.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
-    "sha256": "e62b05a017da7559544882b55b9077a81d82f0ac1ccd4e0ad243e7a0af886b6b"
+    "sha256": "a5cdf169c96da36d8fc486a768004297dd35c3d423e4633c457f2191f9a1a937"
   },
   "screenshots/de/sessions-hell.png": {
-    "datum": "2026-12-20",
+    "datum": "2026-12-21",
     "original": "5-sessions-hell.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
-    "sha256": "6cc332050eb3cddbe03abb7ef8f89f129913f00be216406531875f0de35979c6"
+    "sha256": "c9b7779f70df976f928754131f0403c74b478a53e39d247a90443e25330df11c"
   },
   "screenshots/de/solver-dunkel.png": {
-    "datum": "2026-12-20",
+    "datum": "2026-12-21",
     "original": "2-solver-dunkel.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
     "sha256": "c5d56209eef42d529f24e114061a039b9ec2abf0ff1ed3bf334bddc6ec73bf2b"
   },
   "screenshots/de/solver-hell.png": {
-    "datum": "2026-12-20",
+    "datum": "2026-12-21",
     "original": "2-solver-hell.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
     "sha256": "4d9bb42a2a9028060b07eac1177f07f59369f8cf05376dcb8e1eab215d5d7f94"
   },
   "screenshots/de/trainer-dunkel.png": {
-    "datum": "2026-12-20",
+    "datum": "2026-12-21",
     "original": "3-trainer-dunkel.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
     "sha256": "5492a1bc0172446aee0f9aecb0a9b8f1f4ce55b7a75ce3af1346a5d4ba147e63"
   },
   "screenshots/de/trainer-hell.png": {
-    "datum": "2026-12-20",
+    "datum": "2026-12-21",
     "original": "3-trainer-hell.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
     "sha256": "5ce77739bfc2e9f45f64422fc0318bae8939c6125768d262b0ebbae97f9a4943"
+  },
+  "screenshots/en/lernstand-dunkel.png": {
+    "datum": "2026-12-21",
+    "original": "4-lernstand-dunkel.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "85a03c38cdd656d42a7238a3969d7482f65598c488b6ccb776c3220cda0bef2b"
+  },
+  "screenshots/en/lernstand-hell.png": {
+    "datum": "2026-12-21",
+    "original": "4-lernstand-hell.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "28f529b31dac2599a18ffd53f3707a6db6cb7333ac8596000f4c188c2465a182"
+  },
+  "screenshots/en/lerntisch-dunkel.png": {
+    "datum": "2026-12-21",
+    "original": "6-lerntisch-dunkel.png",
+    "originalMass": "3420×1872",
+    "mass": "1710×936",
+    "sha256": "08d731224e47dc8be92bcc6ac4170e8188a58eaff391627836c26106b084e7cf"
+  },
+  "screenshots/en/lerntisch-hell.png": {
+    "datum": "2026-12-21",
+    "original": "6-lerntisch-hell.png",
+    "originalMass": "3420×1872",
+    "mass": "1710×936",
+    "sha256": "ce61e5785de21b68eda8a070d63e3f55b1522df18f4ac3fbe96d855d9894217f"
+  },
+  "screenshots/en/rechner-dunkel.png": {
+    "datum": "2026-12-21",
+    "original": "1-rechner-dunkel.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "1d14699c30c7f04a07801284963ae1e1d615431ace7d6da75637ad6a24ecca46"
+  },
+  "screenshots/en/rechner-hell.png": {
+    "datum": "2026-12-21",
+    "original": "1-rechner-hell.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "f9ecc7d9b2a7d7cd700d6356e3266b8d8c5332f331da6aefd3e85d65c5fa4a13"
+  },
+  "screenshots/en/sessions-dunkel.png": {
+    "datum": "2026-12-21",
+    "original": "5-sessions-dunkel.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "885bcd951b4e0992f77151e8c525b4cc5a880c7562e0d439aa433b363c8d0e33"
+  },
+  "screenshots/en/sessions-hell.png": {
+    "datum": "2026-12-21",
+    "original": "5-sessions-hell.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "a39a3a1e0f62b935554984b0f34b440c8aba6326b9eec01d0557d034d1e2126f"
+  },
+  "screenshots/en/solver-dunkel.png": {
+    "datum": "2026-12-21",
+    "original": "2-solver-dunkel.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "5b9796e0f01b0dd0508159aa43d0090e9a65479c5ab56380022ce904c0d0a8a6"
+  },
+  "screenshots/en/solver-hell.png": {
+    "datum": "2026-12-21",
+    "original": "2-solver-hell.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "23172674387e70cecfa9de8f586105859e06c24a99924559da5e0455c1e3add0"
+  },
+  "screenshots/en/trainer-dunkel.png": {
+    "datum": "2026-12-21",
+    "original": "3-trainer-dunkel.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "681bee7ff846d1e0a151082318899904b0fa2006d551f715a0cd975af8cc9324"
+  },
+  "screenshots/en/trainer-hell.png": {
+    "datum": "2026-12-21",
+    "original": "3-trainer-hell.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "17d8f9be51287242ff8aaf548df75e8bd5166920cdaa3750b529fe77f0b85ce3"
   }
 }

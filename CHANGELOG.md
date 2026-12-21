@@ -26,12 +26,14 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 - Die Seite zeigt die dunklen Aufnahmen aus der App, passend zum schwarzen Hintergrund.
 - Kachel „Hell oder dunkel“ wechselt sanft zwischen dunkler und heller Aufnahme (nicht bei „Bewegung reduzieren“).
 - Preis „Kostenlos“ als 0,00 € / €0.00.
-- Navigation: Statt „Laden“/„Get“ steht das offizielle App-Store-Abzeichen (40 px). Die Sprachwahl DE/EN hat dieselbe Form: 40 px hoch, schwarz, feiner grauer Rand, Rundung „small“.
-- Startbereich ohne App-Store-Abzeichen, damit nicht zwei Knopfformen nebeneinander stehen. „Laden“ in der Navigation führt zum Abschnitt mit dem Abzeichen am Seitenende.
+- Navigation ohne App-Store-Knopf. Die Sprachwahl DE/EN ist 40 px hoch, schwarz, mit feinem grauem Rand und Rundung „small“.
+- Neue Aufnahmen vom 2026-12-21: Rechner, Lernstand, Sessions und Lerntisch auf Deutsch, alle zwölf auf Englisch. Die englische Seite zeigt jetzt englische Bilder.
+- Startbereich ohne App-Store-Abzeichen, damit nicht zwei Knopfformen nebeneinander stehen.
 
 ### Behoben
 
-- Die Sprachwahl DE/EN springt beim Umschalten nicht mehr zur Seite: Der Knopf „Laden“/„Get“ hat eine feste Breite.
+- Die Sprachwahl DE/EN springt beim Umschalten nicht mehr zur Seite.
+- Bilddateien tragen einen Hash im Namen. Ein neues Bild bekommt eine neue Adresse, Browser zeigen kein altes mehr.
 - Safari zeigt nach einem Menüsprung keine blaue Fokuslinie mehr über dem Abschnitt.
 - Menüsprünge laufen über eine eigene Scroll-Animation statt über das weiche Scrollen des Browsers, das in manchen Fällen hängen blieb. Jeder Sprung landet gleich unter der Navigation, auch von Unterseiten.
 - Navigation auf allen Seiten gleich: Ablauf, Werkzeuge, Solver, Pro, Hilfe. Fußzeile ergänzt um Werkzeuge.
