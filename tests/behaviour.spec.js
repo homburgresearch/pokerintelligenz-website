@@ -93,3 +93,60 @@ test.describe('Matrix-Tour', () => {
     await expect(page.locator('#h-name')).toHaveText('KK');
   });
 });
+
+test.describe('Sprünge zu Abschnitten', () => {
+  test('Chromes weiches Scrollen ist aus (hängt mit den Scroll-Animationen)', async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== 'laptop', 'einmal genügt');
+    await page.goto('');
+    expect(
+      await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior),
+    ).toBe('auto');
+  });
+
+  test('Sprung über die Adresse landet unter der Navigation', async ({ page }, info) => {
+    test.skip(info.project.name !== 'laptop', 'einmal genügt');
+    await page.goto('en/');
+    for (const id of ['flow', 'tools', 'solver', 'pro']) {
+      await page.evaluate((target) => {
+        window.location.hash = target;
+      }, id);
+      await expect
+        .poll(() =>
+          page.evaluate((target) => {
+            const nav = document.querySelector('.nav').getBoundingClientRect().bottom;
+            // Abstand zum Ziel 16 px, auf ±2 px genau (Rundung bei Bruchteilen von Pixeln)
+            return Math.abs(document.getElementById(target).getBoundingClientRect().top - nav - 16);
+          }, id),
+        )
+        .toBeLessThanOrEqual(2);
+    }
+  });
+
+  test('Sprung klappt, auch wenn ein fremdes Skript den Klick abfängt', async ({ page }, info) => {
+    test.skip(info.project.name !== 'laptop', 'einmal genügt');
+    await page.goto('en/');
+    // Wie manche Browser-Erweiterungen: Klick auf Text abfangen und verwerfen
+    await page.evaluate(() =>
+      document.addEventListener(
+        'click',
+        (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+        },
+        true,
+      ),
+    );
+    await page.locator('.nav-links a[href$="#tools"]').click();
+    await expect(page).toHaveURL(/#tools$/);
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const nav = document.querySelector('.nav').getBoundingClientRect().bottom;
+          return Math.abs(document.getElementById('tools').getBoundingClientRect().top - nav - 16);
+        }),
+      )
+      .toBeLessThanOrEqual(2);
+  });
+});

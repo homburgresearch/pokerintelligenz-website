@@ -49,34 +49,35 @@ for (const type of ['wheel', 'touchstart', 'keydown']) {
 }
 
 export function initAnchors() {
-  document.addEventListener('click', (event) => {
-    if (
-      event.defaultPrevented ||
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey
-    )
-      return;
-    const link = event.target.closest('a[href*="#"]');
-    if (!link) return;
-    const url = new URL(link.href, window.location.href);
-    if (
-      url.origin !== window.location.origin ||
-      url.pathname !== window.location.pathname ||
-      !url.hash
-    )
-      return;
-    const id = decodeURIComponent(url.hash.slice(1));
-    if (!scrollToId(id, true)) return;
-    event.preventDefault();
-    if (window.location.hash !== url.hash) history.pushState(null, '', url.hash);
-    // Für Tastatur und VoiceOver: Fokus an das Ziel, ohne erneut zu springen
-    const target = document.getElementById(id);
-    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-    target.focus({ preventScroll: true });
-  });
+  // In der Erfassungsphase, also bevor andere Skripte den Klick bekommen: Werkzeuge im
+  // Browser, die auf Text unter dem Mauszeiger reagieren, schlucken sonst den Klick auf
+  // das Wort (darunter ging es, auf dem Wort nicht). Bewusst ohne Prüfung auf
+  // defaultPrevented, aus demselben Grund.
+  window.addEventListener(
+    'click',
+    (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      const link = event.target.closest('a[href*="#"]');
+      if (!link) return;
+      const url = new URL(link.href, window.location.href);
+      if (
+        url.origin !== window.location.origin ||
+        url.pathname !== window.location.pathname ||
+        !url.hash
+      )
+        return;
+      const id = decodeURIComponent(url.hash.slice(1));
+      if (!scrollToId(id, true)) return;
+      event.preventDefault();
+      if (window.location.hash !== url.hash) history.pushState(null, '', url.hash);
+      // Für Tastatur und VoiceOver: Fokus an das Ziel, ohne erneut zu springen
+      const target = document.getElementById(id);
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    },
+    true,
+  );
 
   // Kommt man von einer Unterseite mit #abschnitt, nach dem Laden genau ausrichten
   const fromHash = () => {
@@ -87,6 +88,8 @@ export function initAnchors() {
     if (document.readyState === 'complete') fromHash();
     else window.addEventListener('load', fromHash, { once: true });
   }
+  // Zurück/Vor und Sprünge, die nicht über einen Klick auf der Seite kommen
+  // (Adresszeile, Erweiterungen, die Links selbst öffnen) melden sich als popstate.
   window.addEventListener('popstate', () => {
     const id = decodeURIComponent(window.location.hash.slice(1));
     if (id) scrollToId(id, true);
