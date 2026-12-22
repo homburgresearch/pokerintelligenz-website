@@ -88,7 +88,7 @@
     <div class="phone-stage" aria-hidden="true">
       <div class="glow"></div>
       <div class="phone">
-        {%- asyncEach s in h.flow.steps %}{% screenshot s.image, "", lang, "", false, "540px" %}{% endeach -%}
+        {%- asyncEach s in h.flow.steps %}{% screenshot s.image, "", lang %}{% endeach -%}
       </div>
     </div>
   </div>
