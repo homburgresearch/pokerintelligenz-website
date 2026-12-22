@@ -388,8 +388,7 @@
   list-style: none;
 }
 .step {
-  /* so hoch wie die Bühne: Text und Handy liegen in jedem Schritt auf einer Mitte */
-  min-height: calc(100svh - 57px);
+  min-height: 620px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -457,6 +456,35 @@
 .phone img.on {
   opacity: 1;
   transform: none;
+}
+/* Text und Handy stehen fest nebeneinander, alle Schritte liegen übereinander. Beim
+   Scrollen blendet modules/story.js beide gemeinsam um. Ohne JavaScript und auf sehr
+   niedrigen Fenstern laufen die Schritte normal untereinander. */
+@media (min-width: 901px) and (min-height: 480px) {
+  .pinned {
+    margin-top: 24px;
+    min-height: calc(100svh - 57px + 165svh);
+  }
+  .pinned .steps {
+    position: sticky;
+    top: 57px;
+    height: calc(100svh - 57px);
+    display: grid;
+  }
+  .pinned .step {
+    grid-area: 1 / 1;
+    min-height: 0;
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.35s ease,
+      transform 0.7s var(--ease);
+  }
+  .pinned .step.on {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.15s;
+  }
 }
 @media (max-width: 900px) {
   .flow-grid {
