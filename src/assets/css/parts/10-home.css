@@ -949,25 +949,83 @@ thead .row {
 }
 .plans {
   margin: clamp(56px, 4vw, 72px) 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: clamp(16px, 1.6vw, 24px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(48px, 7vw, 128px);
 }
 .plan {
-  flex: 1 1 380px;
-  min-width: 0;
-  padding: var(--card-pad-l);
+  container-type: inline-size;
 }
-.plan-pro {
-  background: linear-gradient(160deg, var(--indigo-tint), transparent 60%), var(--background);
-  border-color: var(--indigo-light);
+/* Board aus fünf Spielkarten über die ganze Spalte. --u ist ein Punkt der App-Karte:
+   5 Karten zu 64, 2 Lücken zu 8 im Flop und 2 Lücken zu 12 zwischen den Straßen = 360.
+   So wachsen alle Maße der Karte mit demselben Faktor. */
+.streets {
+  --u: calc(100cqw / 360);
+  display: flex;
+  gap: calc(12 * var(--u));
 }
-.plan > p:first-child {
-  font-size: 22px;
+.street-cards {
+  display: flex;
+  gap: calc(8 * var(--u));
+}
+.streets .pc {
+  width: calc(64 * var(--u));
+  height: calc(72 * var(--u));
+  padding: calc(2 * var(--u)) 0 0 calc(0.7 * var(--u));
+  /* Ecke 14 der App-Karte, mit demselben Faktor wie Breite und Höhe */
+  /* stylelint-disable-next-line declaration-property-value-allowed-list */
+  border-radius: calc(14 * var(--u));
+  font-size: calc(27.4 * var(--u));
+}
+.streets .pc svg {
+  fill: currentColor;
+}
+.is-off .pc {
+  background: var(--background);
+  border: 1px solid var(--separator);
+  box-shadow: none;
+}
+.street > span {
+  display: block;
+  margin-top: 20px;
+  font-size: 15px;
   font-weight: 600;
 }
+.street > span::before {
+  content: '';
+  display: block;
+  height: 4px;
+  margin-bottom: 12px;
+  background: var(--green);
+}
+.street.is-off > span {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+.street.is-off > span::before {
+  background: var(--separator);
+}
+.plan-pro .street > span::before {
+  background: var(--blue);
+}
+.plan-pro .street:nth-child(2) > span::before {
+  background: linear-gradient(90deg, var(--blue), var(--indigo));
+}
+.plan-pro .street:nth-child(3) > span::before {
+  background: var(--indigo);
+}
+.plan h3 {
+  margin-top: clamp(36px, 3vw, 48px);
+  font-size: 20px;
+  font-weight: 600;
+}
+.plan-pro h3 {
+  color: var(--indigo-hc);
+}
 .price {
-  margin-top: 16px;
+  margin-top: 12px;
+  /* Die Ziffern bringen links etwas Luft mit: ausgleichen, damit sie bündig stehen */
+  text-indent: -0.03em;
   font-size: clamp(52px, 5vw, 88px);
   font-weight: 700;
   letter-spacing: -0.045em;
@@ -980,12 +1038,23 @@ thead .row {
   color: var(--text-secondary);
   letter-spacing: 0;
 }
-.plan .check {
-  margin-top: 32px;
+.plan-text {
+  margin-top: 20px;
+  max-width: 38ch;
+  font-size: clamp(17px, 1.1vw, 19px);
+  line-height: 1.5;
+  color: var(--text-secondary);
 }
-.plan .sub {
-  margin-top: 12px;
-  font-size: 16px;
+.plan-text b {
+  display: block;
+  color: var(--text);
+  font-weight: 600;
+}
+@media (max-width: 800px) {
+  .plans {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 72px;
+  }
 }
 
 .faq {

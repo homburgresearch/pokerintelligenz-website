@@ -221,32 +221,22 @@
     "pro": {
       "tag": "From version 1.1",
       "h2a": "Getting better costs nothing.",
-      "h2b": "Pro takes you to the flop.",
+      "h2b": "Pro takes you to the flop.",
       "free": {
         "name": "Free",
         "price": "€0.00",
         "per": "",
-        "sub": "Forever. No account.",
-        "items": [
-          "Calculator with exact equity",
-          "Trainer and daily round",
-          "Log hands in sessions",
-          "Study cards and ranges",
-          "Solver on turn and river"
-        ]
+        "lead": "Solves turn and river.",
+        "text": "Plus calculator, trainer with daily round, sessions, study cards and ranges. Forever. No account."
       },
       "plus": {
         "name": "Pro",
         "price": "€9.99",
         "per": "per month",
-        "sub": "First week free.",
-        "items": [
-          "Everything in Free",
-          "Solver on the flop",
-          "Solve your own hands from sessions",
-          "Cancel anytime in the App Store"
-        ]
-      }
+        "lead": "Solves the flop, too.",
+        "text": "And your own hands from sessions. First week free. Cancel anytime in the App Store."
+      },
+      "streets": ["Flop", "Turn", "River"]
     },
     "faq": {
       "h2a": "Questions?",

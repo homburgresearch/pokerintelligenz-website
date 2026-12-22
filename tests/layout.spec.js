@@ -169,3 +169,46 @@ test('Hilfe: Überschrift mit einem Satz je Zeile', async ({ page: tab }, info) 
       expect(lines, `${path} bei ${width} px`).toBe(2);
     }
 });
+
+test('Kostenlos und Pro: Boards und Texte bündig, Karten im Maß der App', async ({
+  page: tab,
+}, info) => {
+  test.skip(info.project.name !== 'desktop', 'einmal genügt');
+  for (const path of ['', 'en/'])
+    for (const width of [320, 390, 768, 820, 1280, 1792, 2560]) {
+      await tab.setViewportSize({ width, height: 1000 });
+      await tab.goto(path);
+      const plans = await tab.locator('.plan').evaluateAll((list) =>
+        list.map((plan) => {
+          const box = (element) => {
+            // Lage ohne Bewegung: Versatz im Dokument statt sichtbarer Lage
+            let [x, y] = [0, 0];
+            for (let e = element; e; e = e.offsetParent)
+              [x, y] = [x + e.offsetLeft, y + e.offsetTop];
+            return { x, y, w: element.offsetWidth, h: element.offsetHeight };
+          };
+          return {
+            box: box(plan),
+            cards: [...plan.querySelectorAll('.pc')].map(box),
+            texts: [...plan.querySelectorAll('h3, .price, .plan-text')].map(box),
+            wide: plan.scrollWidth - plan.clientWidth,
+          };
+        }),
+      );
+      const where = `${path || 'start'} bei ${width} px`;
+      for (const { box, cards, texts, wide } of plans) {
+        expect(cards, where).toHaveLength(5);
+        expect(wide, where).toBeLessThanOrEqual(1);
+        const last = cards[4];
+        expect(Math.abs(cards[0].x - box.x), where).toBeLessThanOrEqual(1);
+        expect(Math.abs(last.x + last.w - box.x - box.w), where).toBeLessThanOrEqual(2);
+        for (const text of texts) expect(Math.abs(text.x - box.x), where).toBeLessThanOrEqual(1);
+        for (const card of cards) {
+          expect(card.y, where).toBe(cards[0].y);
+          expect(Math.abs(card.w / card.h - 64 / 72), where).toBeLessThan(0.02);
+        }
+      }
+      if (width > 800)
+        plans[0].texts.forEach((text, i) => expect(text.y, where).toBe(plans[1].texts[i].y));
+    }
+});

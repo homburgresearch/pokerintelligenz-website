@@ -178,11 +178,20 @@
   <div class="plans">
     {%- for plan in [h.pro.free, h.pro.plus] %}
     {%- set isPro = loop.index == 2 %}
-    <div class="plan card rv{% if isPro %} plan-pro{% endif %}">
-      <p{% if isPro %} style="color:#ADABFF"{% endif %}>{{ plan.name }}</p>
+    <div class="plan{% if isPro %} plan-pro{% endif %} rv">
+      {#- Dasselbe Board zweimal: Dunkle Karten löst der Solver erst mit Pro. Schmuck, der Text darunter sagt es auch. #}
+      <div class="streets" aria-hidden="true">
+        {%- for street in [[["Q", "h"], ["J", "h"], ["2", "s"]], [["10", "h"]], [["8", "d"]]] %}
+        {%- set isOff = loop.first and not isPro %}
+        <div class="street{% if isOff %} is-off{% endif %}">
+          <div class="street-cards">{% for c in street %}{{ icons.card(c[0], c[1], "#636366" if isOff else ("#000000" if c[1] == "s" else "#E0201A")) }}{% endfor %}</div>
+          <span>{{ h.pro.streets[loop.index0] }}</span>
+        </div>
+        {%- endfor %}
+      </div>
+      <h3>{{ plan.name }}</h3>
       <p class="price">{{ plan.price }}{% if plan.per %} <small>{{ plan.per }}</small>{% endif %}</p>
-      <p class="sub{% if not isPro %} small{% endif %}"{% if isPro %} style="color:#ADABFF"{% endif %}>{{ plan.sub }}</p>
-      <ul class="check">{% for x in plan.items %}<li>{{ icons.check("#8E8CFF" if isPro else "#98989D") }}{{ x }}</li>{% endfor %}</ul>
+      <p class="plan-text"><b>{{ plan.lead }}</b> {{ plan.text }}</p>
     </div>
     {%- endfor %}
   </div>

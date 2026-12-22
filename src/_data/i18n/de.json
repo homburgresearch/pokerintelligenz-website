@@ -221,32 +221,22 @@
     "pro": {
       "tag": "Ab Version 1.1",
       "h2a": "Besser werden kostet nichts.",
-      "h2b": "Pro geht bis zum Flop.",
+      "h2b": "Pro geht bis zum Flop.",
       "free": {
         "name": "Kostenlos",
         "price": "0,00 €",
         "per": "",
-        "sub": "Für immer. Ohne Konto.",
-        "items": [
-          "Rechner mit exakter Equity",
-          "Trainer und Tagesrunde",
-          "Hände notieren in Sessions",
-          "Lernkarten und Ranges",
-          "Solver am Turn und River"
-        ]
+        "lead": "Löst Turn und River.",
+        "text": "Dazu Rechner, Trainer mit Tagesrunde, Sessions, Lernkarten und Ranges. Für immer. Ohne Konto."
       },
       "plus": {
         "name": "Pro",
         "price": "9,99 €",
         "per": "pro Monat",
-        "sub": "Erste Woche gratis.",
-        "items": [
-          "Alles aus Kostenlos",
-          "Solver am Flop",
-          "Eigene Hände aus Sessions lösen",
-          "Kündbar jederzeit im App Store"
-        ]
-      }
+        "lead": "Löst auch den Flop.",
+        "text": "Und deine eigenen Hände aus Sessions. Erste Woche gratis. Jederzeit kündbar im App Store."
+      },
+      "streets": ["Flop", "Turn", "River"]
     },
     "faq": {
       "h2a": "Fragen?",
