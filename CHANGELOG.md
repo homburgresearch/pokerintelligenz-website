@@ -29,6 +29,7 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 - Navigation ohne App-Store-Knopf. Die Sprachwahl DE/EN ist 40 px hoch, schwarz, mit feinem grauem Rand und Rundung „small“.
 - Alle Abstände im 4er-Raster der App, automatisch geprüft. Die Matrix hat wie in der App 2 px zwischen den Zellen.
 - Startbereich mit iPhone: Text links, Rechner im iPhone rechts mit leichtem blauem Schein, immer ganz sichtbar. Auf iPhone und iPad steht das Foto unter dem Text. Die Matrix folgt direkt darunter.
+- Hilfe (DE und EN): Die Antwort zur Nutzung am Tisch ist dieselbe wie auf der Startseite.
 - Hilfe (DE und EN): Der Fortschritt lässt sich direkt in der App zurücksetzen, die App muss dafür nicht gelöscht werden.
 - Englische Hilfe, Datenschutz und Impressum: durchgehend US-Englisch (Datum, „data center“, Prozent ohne Abstand), Begriffe wie in der App („study cards“, „equity“), im Datenschutz fehlende Angaben aus dem Deutschen ergänzt. Stand 22. Dezember 2026.
 - Große Bildschirme: Der Inhalt wird höchstens 1600 px breit und bleibt bündig mit dem Logo. Matrix-Felder und Abstände wachsen nicht mehr endlos mit.
