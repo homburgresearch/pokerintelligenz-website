@@ -325,16 +325,8 @@
   color: var(--text-secondary);
 }
 .tip li {
-  display: flex;
-  gap: 12px;
-  align-items: center;
   border-top: 1px solid var(--separator);
   padding-top: 12px;
-}
-.tip svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
 }
 .acc {
   padding: var(--card-pad-l);

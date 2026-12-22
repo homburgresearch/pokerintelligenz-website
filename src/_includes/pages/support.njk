@@ -26,9 +26,9 @@
         <noscript><p class="small">{{ f.noscript }}</p></noscript>
       </form>
     <div class="tip">
-      <p class="eyebrow" style="color:var(--orange)">{{ s.tipLabel }}</p>
+      <p class="eyebrow" style="color:var(--text-secondary)">{{ s.tipLabel }}</p>
       <p>{{ s.tipTitle }}</p>
-      <ul>{% for x in s.tipItems %}<li>{{ icons.check("#FF9F0A") }}{{ x }}</li>{% endfor %}</ul>
+      <ul>{% for x in s.tipItems %}<li>{{ x }}</li>{% endfor %}</ul>
     </div>
   </div>
 </section>
