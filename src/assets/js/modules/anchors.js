@@ -131,34 +131,43 @@ export function initAnchors() {
 
   // Maus und Trackpad: Bewegt sich der Zeiger zwischen Drücken und Loslassen minimal,
   // macht Chrome aus dem Klick ein „Link ziehen“, und es kommt kein click. Auf dem Mac
-  // passiert das mit dem Trackpad leicht (auf dem Wort ging es nicht, darunter schon).
-  // Deshalb: Links zu Abschnitten lassen sich nicht ziehen, und das Loslassen über
-  // demselben Link löst den Sprung selbst aus.
+  // passiert das mit dem Trackpad leicht. Deshalb gilt für alle Links, auch zu anderen
+  // Seiten (Hilfe, DE/EN, App Store): Sie lassen sich nicht ziehen, und das Loslassen
+  // über demselben Link zählt als Klick, falls Chrome selbst keinen meldet.
+  const linkAt = (node) => (node instanceof Element ? node.closest('a[href]') : null);
   let pressed = null;
+  let missingClick = 0;
   const press = (event) => {
     if (event.type === 'mousedown' && pressed) return; // pointerdown war schneller
     const mouse = event.pointerType === undefined || event.pointerType === 'mouse';
-    pressed = mouse && plain(event) ? sectionLink(event.target) : null;
+    pressed = mouse && plain(event) ? linkAt(event.target) : null;
   };
   const release = (event) => {
     const link = pressed;
     pressed = null;
-    if (link && sectionLink(event.target) === link) follow(link, event.type);
+    if (!link || linkAt(event.target) !== link) return;
+    if (sectionLink(link)) {
+      follow(link, event.type);
+      return;
+    }
+    clearTimeout(missingClick);
+    missingClick = setTimeout(() => {
+      log('Kein click von Chrome, Link wird selbst geöffnet');
+      link.click();
+    }, 80);
   };
   window.addEventListener('pointerdown', press, true);
   window.addEventListener('mousedown', press, true);
   window.addEventListener('pointerup', release, true);
   window.addEventListener('mouseup', release, true);
-  for (const link of document.querySelectorAll('a[href*="#"]')) {
-    if (sectionLink(link)) link.draggable = false;
-  }
+  window.addEventListener('click', () => clearTimeout(missingClick), true);
+  for (const link of document.querySelectorAll('a[href]')) link.draggable = false;
   window.addEventListener(
     'dragstart',
     (event) => {
-      if (sectionLink(event.target)) {
-        event.preventDefault();
-        log('Ziehen eines Links verhindert');
-      }
+      if (!linkAt(event.target)) return;
+      event.preventDefault();
+      log('Ziehen eines Links verhindert');
     },
     true,
   );

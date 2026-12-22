@@ -213,3 +213,41 @@ test.describe('Sprünge zu Abschnitten', () => {
       .toBeLessThanOrEqual(2);
   });
 });
+
+test.describe('Links zu anderen Seiten, wenn der Zeiger beim Klicken wackelt', () => {
+  const cases = [
+    ['Support', 'en/', '.nav-links a[href$="support.html"]', /\/en\/support\.html$/],
+    ['Sprache DE', 'en/', '.seg a[hreflang="de"]', /pokerintelligenz-website\/$/],
+    ['Tools von der Hilfe aus', 'en/support.html', '.nav-links a[href$="#tools"]', /\/en\/#tools$/],
+    ['Logo', 'en/support.html', '.brand', /\/en\/$/],
+    ['Datenschutz im Footer', 'en/', '.foot a[href$="privacy.html"]', /\/en\/privacy\.html$/],
+  ];
+  for (const [name, from, selector, target] of cases) {
+    test(name, async ({ page }, info) => {
+      test.skip(info.project.name !== 'laptop', 'einmal genügt');
+      await page.goto(from);
+      const link = page.locator(selector);
+      await link.scrollIntoViewIfNeeded();
+      const box = await link.boundingBox();
+      const x = box.x + box.width / 2;
+      const y = box.y + box.height / 2;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x + 6, y + 2, { steps: 4 });
+      await page.mouse.up();
+      await expect(page).toHaveURL(target);
+    });
+  }
+
+  test('fehlt der click ganz, öffnet das Loslassen den Link', async ({ page }, info) => {
+    test.skip(info.project.name !== 'laptop', 'einmal genügt');
+    await page.goto('en/');
+    // Nur Drücken und Loslassen melden, wie in der Messung am Mac, ohne click
+    await page.locator('.nav-links a[href$="support.html"]').evaluate((link) => {
+      const options = { bubbles: true, button: 0, pointerType: 'mouse' };
+      link.dispatchEvent(new PointerEvent('pointerdown', options));
+      link.dispatchEvent(new PointerEvent('pointerup', options));
+    });
+    await expect(page).toHaveURL(/\/en\/support\.html$/);
+  });
+});
