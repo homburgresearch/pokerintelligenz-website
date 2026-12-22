@@ -407,25 +407,22 @@
     "flowTitle": "Was wohin geht.",
     "flow": [
       {
-        "via": "Start",
         "label": "Dein iPhone",
         "color": "blue",
         "big": "Alles",
         "text": "Einstellungen und Hände bleiben auf dem Gerät. Wir sehen nichts davon."
       },
       {
-        "via": "→ nur beim Solver über HTTPS",
         "label": "Server in Europa",
         "color": "indigo",
         "big": "≤ 1 h",
-        "text": "Die Situation wird berechnet. Kennung und IP sind nach spätestens einer Stunde gelöscht."
+        "text": "Der Solver berechnet die Situation. Kennung und IP sind nach spätestens einer Stunde gelöscht."
       },
       {
-        "via": "→ gespeichert wird nur das",
         "label": "Die Lösung",
         "color": "green",
         "big": "Anonym",
-        "text": "Ohne deine Karten. Ohne Kennung. Ohne IP."
+        "text": "Nur sie wird gespeichert. Ohne deine Karten. Ohne Kennung. Ohne IP."
       }
     ],
     "fullTitle": "Datenschutzerklärung",

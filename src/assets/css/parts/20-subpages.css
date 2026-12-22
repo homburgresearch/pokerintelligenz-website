@@ -81,13 +81,7 @@
   background: var(--c);
   box-shadow: 0 0 0 5px var(--page);
 }
-.station .via {
-  font-size: 13px;
-  color: var(--text-secondary);
-  letter-spacing: 0.02em;
-}
 .station .lbl {
-  margin-top: 12px;
   font-size: 15px;
   font-weight: 600;
   color: var(--c);

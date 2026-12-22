@@ -18,7 +18,7 @@
   <h2 id="flow-title" class="sec-h2 rv">{{ p.flowTitle }}</h2>
   <div class="stations">
     {%- for f in p.flow %}
-    <div class="station rv" style="--c:var(--{{ f.color }})"><p class="via">{{ f.via }}</p><p class="lbl">{{ f.label }}</p><p class="big">{{ f.big }}</p><p class="body">{{ f.text }}</p></div>
+    <div class="station rv" style="--c:var(--{{ f.color }})"><p class="lbl">{{ f.label }}</p><p class="big">{{ f.big }}</p><p class="body">{{ f.text }}</p></div>
     {%- endfor %}
   </div>
 </section>

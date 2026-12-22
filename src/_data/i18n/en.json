@@ -397,25 +397,22 @@
     "flowTitle": "What goes where.",
     "flow": [
       {
-        "via": "Start",
         "label": "Your iPhone",
         "color": "blue",
         "big": "Everything",
         "text": "Settings and hands stay on your device. We see none of it."
       },
       {
-        "via": "→ solver only, over HTTPS",
         "label": "Server in Europe",
         "color": "indigo",
         "big": "≤ 1 h",
-        "text": "The spot gets solved. Identifier and IP are deleted within an hour."
+        "text": "The solver works out the spot. Identifier and IP are deleted within an hour."
       },
       {
-        "via": "→ only this is stored",
         "label": "The solution",
         "color": "green",
         "big": "Anonymous",
-        "text": "Without your cards. No identifier. No IP."
+        "text": "It’s the only thing stored. Without your cards. No identifier. No IP."
       }
     ],
     "fullTitle": "Privacy Policy",

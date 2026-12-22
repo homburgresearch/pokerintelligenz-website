@@ -32,6 +32,7 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 - Kostenlos und Pro als zwei Boards statt zwei Kacheln: Links leuchten Turn und River, rechts auch der Flop. Neue Überschrift „Mit Pro wird der Flop kein Flop.“
 - Kleine Texte geschärft: Solver braucht Netz und Server, EV ausgeschrieben, Farbskala der Matrix beschriftet.
 - Ein Name in allen Sprachen: Auch auf Englisch heißt die App „Poker Intelligenz“.
+- Datenschutz: „Was wohin geht.“ ohne die graue Zeile über den Stationen.
 - Hilfe: Liste neben dem Formular ohne Haken und ohne Orange.
 - Hilfe: Überschrift mit einem Satz je Zeile. Die Formular-Kachel ist sofort voll sichtbar.
 - Unterseiten auf dem iPhone: mehr Luft zwischen Kopftext und erster Kachel. Startseite: Abstand unter den Werkzeugen angeglichen.
