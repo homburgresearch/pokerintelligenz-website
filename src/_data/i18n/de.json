@@ -356,7 +356,7 @@
           },
           {
             "q": "Wie setze ich meinen Fortschritt zurück?",
-            "a": "Der Fortschritt liegt nur auf deinem iPhone. Löschen und Neuinstallieren der App setzt alles zurück."
+            "a": "Tippe im Trainer auf „Fortschritt“ und ganz unten auf „Fortschritt zurücksetzen“. Das löscht Statistik, Wiederholungen und Tagesrunde. Deine Sessions bleiben."
           }
         ]
       },
@@ -378,7 +378,7 @@
     "eyebrow": "Datenschutz",
     "h1a": "Deine Hände gehören dir.",
     "h1b": "Nicht uns.",
-    "updated": "Stand: 20. Dezember 2026 · gilt für die iPhone-App „Poker Intelligenz“",
+    "updated": "Stand: 22. Dezember 2026 · gilt für die iPhone-App „Poker Intelligenz“",
     "shortLabel": "Kurz gesagt",
     "short": [
       { "big": "0", "color": "text", "text": "Kein Konto. Keine Werbung. Kein Tracking." },

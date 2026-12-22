@@ -13,7 +13,7 @@ export function initMatrix() {
 
   const equity = JSON.parse(grid.dataset.eq);
   const order = Object.keys(equity).sort((a, b) => equity[b] - equity[a]);
-  const { spade, heart, decimal = ',' } = grid.dataset;
+  const { spade, heart, decimal = ',', percent = ' %' } = grid.dataset;
   // Vorlesbarer Name der Hand („Ass König suited“), Wörter aus i18n common.cards
   const names = JSON.parse(grid.dataset.cards || 'null');
   const spokenHand = (hand) => {
@@ -60,11 +60,11 @@ export function initMatrix() {
     setCard(out.c2, hand[1], !suited);
     out.name.textContent = hand;
     if (out.spoken) out.spoken.textContent = spokenHand(hand);
-    out.eq.textContent = `${format(value, 1)} %`;
+    out.eq.textContent = `${format(value, 1)}${percent}`;
     out.bar.style.width = `${value}%`;
     out.rank.textContent = String(order.indexOf(hand) + 1);
     out.combos.textContent = String(combos);
-    out.prob.textContent = `${format((combos / TOTAL_COMBOS) * 100, 2)} %`;
+    out.prob.textContent = `${format((combos / TOTAL_COMBOS) * 100, 2)}${percent}`;
   };
 
   let step = 0;

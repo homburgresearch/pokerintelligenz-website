@@ -48,7 +48,7 @@ test('Matrix zeigt die gewählte Hand', async ({ page }, info) => {
   await expect(page.locator('#h-eq')).toHaveText('85,3 %');
   await page.goto('en/');
   await page.locator('.cell[data-h="72o"]').click();
-  await expect(page.locator('#h-eq')).toHaveText('34.5 %');
+  await expect(page.locator('#h-eq')).toHaveText('34.5%');
 });
 
 test.describe('Matrix-Tour', () => {

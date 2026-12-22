@@ -8,6 +8,8 @@
 {%- set actionColor = ["#4DA3FF", "#8E8CFF", "#FF9F0A"] -%}
 {%- set smallColor = ["#FFFFFF", "#FF9F0A", "#32D74B"] -%}
 {%- set dec = "," if lang == "de" else "." -%}
+{#- Deutsch „30 %“ mit Abstand, Englisch „30%“ ohne, wie in der App -#}
+{%- set pct = " %" if lang == "de" else "%" -%}
 {%- set cn = t.common.cards -%}
 {#- Vorlesbare Namen: „Herz-Ass“, „Ass König suited“, „Paar Asse“ -#}
 {%- macro cardName(r, s) -%}{{ cn.card | replace("{rank}", cn.ranks[r]) | replace("{suit}", cn.suits[s]) }}{%- endmacro -%}
@@ -38,18 +40,18 @@
 
   <div class="eq rv">
     <div class="eq-grid-wrap">
-      <div class="eq-grid" role="group" aria-label="{{ h.matrix.label }}" data-eq='{{ matrix.equity | json }}' data-spade="{{ spade }}" data-heart="{{ heart }}" data-decimal="{{ dec }}" data-cards='{{ cn | dump }}'>
+      <div class="eq-grid" role="group" aria-label="{{ h.matrix.label }}" data-eq='{{ matrix.equity | json }}' data-spade="{{ spade }}" data-heart="{{ heart }}" data-decimal="{{ dec }}" data-percent="{{ pct }}" data-cards='{{ cn | dump }}'>
         {%- for c in matrix.cells -%}
         <button type="button" class="cell" data-h="{{ c.name }}" aria-pressed="false" aria-label="{{ c.name }}, {{ handName(c.name) }}, {{ c.value | string | replace('.', dec) }} {{ h.matrix.percentWord }}" style="background:{{ c.background }};color:{{ c.color }};animation-delay:{{ c.delay }}ms">{{ c.name }}</button>
         {%- endfor -%}
       </div>
-      <div class="eq-scale num" aria-hidden="true"><span>30 %</span><i></i><span>86 %</span></div>
+      <div class="eq-scale num" aria-hidden="true"><span>30{{ pct }}</span><i></i><span>86{{ pct }}</span></div>
     </div>
     <div class="eq-read">
       <p class="eyebrow" style="color:var(--indigo)">{{ h.matrix.hand }}</p>
       <div class="eq-top">
         <div class="eq-hand">{{ icons.card("A", "s", "#000000", "c1") }}{{ icons.card("K", "s", "#000000", "c2") }}<span class="eq-name" id="h-name" aria-hidden="true">AKs</span><span class="sr" id="h-spoken">{{ handName("AKs") }}</span></div>
-        <div><p class="eq-val num" id="h-eq">67{{ dec }}3 %</p></div>
+        <div><p class="eq-val num" id="h-eq">67{{ dec }}3{{ pct }}</p></div>
       </div>
       <div>
         <p class="body" style="margin-top:0">{{ h.matrix.caption }}</p>
@@ -58,7 +60,7 @@
       <div class="stats num">
         <div><b id="h-rank">8</b><span>{{ h.matrix.rank }}</span></div>
         <div><b id="h-combos">4</b><span>{{ h.matrix.combos }}</span></div>
-        <div><b id="h-prob">0{{ dec }}30 %</b><span>{{ h.matrix.prob }}</span></div>
+        <div><b id="h-prob">0{{ dec }}30{{ pct }}</b><span>{{ h.matrix.prob }}</span></div>
       </div>
       <p class="small"><span class="eq-hint">{{ h.matrix.hint }} </span>{{ h.matrix.note }}</p>
     </div>

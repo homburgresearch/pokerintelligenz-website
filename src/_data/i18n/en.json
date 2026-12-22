@@ -1,6 +1,6 @@
 {
   "lang": "en",
-  "locale": "en-GB",
+  "locale": "en-US",
   "appName": "Poker Intelligence",
   "common": {
     "skip": "Skip to content",
@@ -70,7 +70,7 @@
     "h1b": "Calculated.",
     "leadA": "Your gut bluffs. The numbers in your pocket don't.",
     "leadB": "Log every hand and check it against GTO.",
-    "heroAlt": "Calculator with ace-king of hearts and 76.3 % winning chance",
+    "heroAlt": "Calculator with ace-king of hearts and 76.3% equity",
     "how": "How it works",
     "matrix": {
       "label": "All 169 starting hands, colored by winning chance",
@@ -106,7 +106,7 @@
           "title": "Check it against GTO. Down to the big blind.",
           "text": "In supported spots, the solver puts your action next to the best one. The difference is shown in big blinds.",
           "image": "solver",
-          "alt": "Solver showing check at 92.9 % as the GTO strategy on the river"
+          "alt": "Solver showing check at 92.9% as the GTO strategy on the river"
         },
         {
           "label": "03 · Training",
@@ -139,7 +139,7 @@
           "title": "Calculate,\ndon't guess.",
           "text": "Against one opponent or the whole table. Ranges instead of wishful thinking.",
           "image": "rechner",
-          "alt": "Calculator with ace-king of hearts and 76.3 % winning chance"
+          "alt": "Calculator with ace-king of hearts and 76.3% equity"
         },
         {
           "label": "Trainer",
@@ -153,7 +153,7 @@
           "title": "See exactly where\nyou lose.",
           "text": "Your ego says you play well. Your stats prove it wrong.",
           "image": "lernstand",
-          "alt": "Progress by position with 81 % correct over 130 hands"
+          "alt": "Progress by position with 81% correct over 130 hands"
         },
         {
           "label": "Solver",
@@ -169,7 +169,7 @@
       "h2": "What was your call really worth?",
       "lead": "Most players never find out. You will. For flop, turn and river the solver shows how often each action is played and what it earns in big blinds. Accuracy included.",
       "kpis": [
-        { "value": "0.9 %", "label": "Exploitability, measured" },
+        { "value": "0.9%", "label": "Exploitability, measured" },
         { "value": "~5 s", "label": "for a turn solution" },
         { "value": "3", "label": "Streets: flop, turn, river" }
       ],
@@ -181,9 +181,9 @@
       "colEv": "EV",
       "colFreq": "Frequency",
       "actions": [
-        { "name": "Check", "ev": "+1.96 BB", "freq": "13.2 %" },
-        { "name": "Bet 33 %", "ev": "+1.97 BB", "freq": "34.6 %" },
-        { "name": "Bet 75 %", "ev": "+1.97 BB", "freq": "52.2 %" }
+        { "name": "Check", "ev": "+1.96 BB", "freq": "13.2%" },
+        { "name": "Bet 33%", "ev": "+1.97 BB", "freq": "34.6%" },
+        { "name": "Bet 75%", "ev": "+1.97 BB", "freq": "52.2%" }
       ],
       "note": "Three actions. Almost equal value. The solver tells you so honestly instead of just showing frequencies."
     },
@@ -289,13 +289,13 @@
     "description": "Support for Poker Intelligence: answers about the calculator, trainer and solver, and how to contact us.",
     "eyebrow": "Support",
     "h1": "Ask away. We love the math.",
-    "lead": "Answers to the most common questions about the calculator, trainer and solver. Missing something? Write to us via the App Store.",
+    "lead": "Answers to the most common questions about the calculator, trainer and solver. Missing something? Write to us through the App Store.",
     "contactLabel": "Contact",
     "contactTitle": "Questions, bugs or ideas?",
-    "contactText": "Open Poker Intelligence in the App Store and tap “App Support”. The more precisely you describe the situation, the better we can help.",
+    "contactText": "Open Poker Intelligence in the App Store and tap “App Support.” The more precisely you describe the spot, the better we can help.",
     "contactButton": "Go to the App Store",
     "tipLabel": "Help us help you faster",
-    "tipTitle": "For a calculation, please include:",
+    "tipTitle": "If it’s about a calculation, include:",
     "tipItems": [
       "Your cards and the board",
       "The positions at the table",
@@ -303,18 +303,18 @@
     ],
     "accEyebrow": "Solver accuracy",
     "accTitle": "How close to perfect?",
-    "accText": "Accuracy is how far a solution is at most from the perfect strategy, in percent of the pot. Smaller is more accurate.",
-    "accNote": "Spots solved before come back at once.",
+    "accText": "Accuracy is the most a solution can be off from the perfect strategy, as a percentage of the pot. Smaller is better.",
+    "accNote": "Spots that were solved before come back instantly.",
     "streets": [
       {
         "name": "River",
         "time": "usually seconds",
-        "value": "0.1 %",
+        "value": "0.1%",
         "width": 10,
         "color": "green"
       },
-      { "name": "Turn", "time": "usually seconds", "value": "0.3 %", "width": 30, "color": "blue" },
-      { "name": "Flop", "time": "up to 5 minutes", "value": "1 %", "width": 100, "color": "indigo" }
+      { "name": "Turn", "time": "usually seconds", "value": "0.3%", "width": 30, "color": "blue" },
+      { "name": "Flop", "time": "up to 5 minutes", "value": "1%", "width": 100, "color": "indigo" }
     ],
     "faqTitle": "Common questions",
     "groups": [
@@ -324,15 +324,15 @@
         "items": [
           {
             "q": "Why does the solver take so long on the flop?",
-            "a": "On the flop it works through every possible turn and river card, which takes up to five minutes. Turn and river usually take seconds. Spots solved before come back at once."
+            "a": "On the flop it works through every possible turn and river card. That takes up to five minutes. Turn and river usually take seconds. Spots that were solved before come back instantly."
           },
           {
             "q": "What does “accuracy” mean?",
-            "a": "How far the solution is at most from the perfect strategy, in percent of the pot: 0.1 % on the river, 0.3 % on the turn, 1 % on the flop."
+            "a": "The most a solution can be off from the perfect strategy, as a percentage of the pot. The solver works down to 0.1% on the river, 0.3% on the turn and 1% on the flop."
           },
           {
             "q": "Which spots can the solver handle?",
-            "a": "Heads up in pots raised once and called before the flop. 3-bet pots and multiway pots will follow."
+            "a": "Heads-up spots in pots raised once and called before the flop. 3-bet pots and multiway pots will follow. Every answer lists its assumptions."
           }
         ]
       },
@@ -346,11 +346,11 @@
           },
           {
             "q": "Is the calculator’s recommendation a solver solution?",
-            "a": "No. It is a rule of thumb based on winning chance and pot odds."
+            "a": "No. It is a rule of thumb based on equity and pot odds."
           },
           {
             "q": "How do I reset my progress?",
-            "a": "Your progress is stored only on your iPhone. Deleting and reinstalling the app resets everything."
+            "a": "In the trainer, tap “Progress” and scroll down to “Reset Progress.” This deletes your stats, reviews and daily round. Your sessions stay."
           }
         ]
       },
@@ -372,7 +372,7 @@
     "eyebrow": "Privacy Policy",
     "h1a": "Your hands are yours.",
     "h1b": "Not ours.",
-    "updated": "Last updated: 20 December 2026 · applies to the iPhone app “Poker Intelligence”",
+    "updated": "Last updated: December 22, 2026 · applies to the iPhone app “Poker Intelligence”",
     "shortLabel": "In short",
     "short": [
       { "big": "0", "color": "text", "text": "No account. No ads. No tracking." },
@@ -394,7 +394,7 @@
         "text": "Settings and hands stay on your device. We see none of it."
       },
       {
-        "via": "→ solver only over HTTPS",
+        "via": "→ solver only, over HTTPS",
         "label": "Server in Europe",
         "color": "indigo",
         "big": "≤ 1 h",
@@ -405,7 +405,7 @@
         "label": "The solution",
         "color": "green",
         "big": "Anonymous",
-        "text": "No cards. No identifier. No IP."
+        "text": "Without your cards. No identifier. No IP."
       }
     ],
     "fullTitle": "Privacy Policy",
@@ -419,8 +419,8 @@
     "basis": "Information under § 5 of the German Digital Services Act (DDG)",
     "provider": "Provider",
     "contact": "Contact",
-    "contactMain": "Fastest via the App Store.",
-    "contactHow": "Open Poker Intelligence in the App Store and tap “App Support”.",
+    "contactMain": "The fastest way is through the App Store.",
+    "contactHow": "Open Poker Intelligence in the App Store and tap “App Support.”",
     "contactButton": "Go to the App Store",
     "responsible": "Responsible for the content",
     "sameAddress": "Address as given."
