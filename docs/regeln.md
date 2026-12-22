@@ -67,6 +67,7 @@ Daraus entstehen beim Bauen die CSS-Variablen. Ansehen unter `/design.html` (int
 - `de.json` und `en.json` haben genau dieselben Schlüssel und gleich lange Listen.
 - Zahlen müssen übereinstimmen: Preise, Prozente, Zeiten. „9,99 €“ und „€9.99“ gelten als gleich.
 - Ein Text darf nicht in einer Sprache leer sein.
+- Die App heißt überall „Poker Intelligenz“. Der Name wird nie übersetzt.
 - Ein englischer Text, der wörtlich dem deutschen gleicht, ergibt einen Hinweis. Ausnahme sind Pokerbegriffe und Marken.
 - Die Datenschutzerklärung hat in beiden Sprachen gleich viele Abschnitte.
 - Der Git-Hook lehnt einen Commit ab, der nur eine Sprache ändert. Wird nur eine fehlende Übersetzung nachgezogen, geht das bewusst mit `NUR_EINE_SPRACHE=1 git commit …`. Die inhaltliche Prüfung läuft trotzdem.

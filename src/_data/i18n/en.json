@@ -1,7 +1,7 @@
 {
   "lang": "en",
   "locale": "en-US",
-  "appName": "Poker Intelligence",
+  "appName": "Poker Intelligenz",
   "common": {
     "skip": "Skip to content",
     "cards": {
@@ -62,8 +62,9 @@
     }
   },
   "home": {
-    "title": "Poker Intelligence – Texas Hold'em with real math",
+    "title": "Poker Intelligenz – Texas Hold'em with real math",
     "description": "Log your hands, see the real numbers and check every decision against GTO. Calculator, trainer and solver for iPhone. No account, no ads.",
+    "socialText": "Learn Texas Hold'em with real math. No account, no ads.",
     "badgeNew": "New",
     "badge": "Progress by area",
     "h1a": "Poker.",
@@ -244,7 +245,7 @@
       "h2b": "Answers.",
       "items": [
         {
-          "q": "What does Poker Intelligence cost?",
+          "q": "What does Poker Intelligenz cost?",
           "a": "The app is free. From version 1.1 there is Pro for €9.99 a month, with a free week to try it. Pro covers what costs server time: solving the flop and solving hands from your sessions."
         },
         {
@@ -261,7 +262,7 @@
         },
         {
           "q": "Can I use the app at the table?",
-          "a": "Poker Intelligence is meant for training and for reviewing hands after you play. Follow your casino’s or poker site’s rules on assistance during a hand."
+          "a": "Poker Intelligenz is meant for training and for reviewing hands after you play. Follow your casino’s or poker site’s rules on assistance during a hand."
         },
         {
           "q": "Which devices are supported?",
@@ -276,8 +277,8 @@
     }
   },
   "support": {
-    "title": "Support · Poker Intelligence",
-    "description": "Support for Poker Intelligence: answers about the calculator, trainer and solver, and how to contact us.",
+    "title": "Support · Poker Intelligenz",
+    "description": "Support for Poker Intelligenz: answers about the calculator, trainer and solver, and how to contact us.",
     "eyebrow": "Support",
     "h1a": "Ask away.",
     "h1b": "We love the math.",
@@ -369,19 +370,19 @@
         "items": [
           {
             "q": "Can I use the app at the table?",
-            "a": "Poker Intelligence is meant for training and for reviewing hands after you play. Follow your casino’s or poker site’s rules on assistance during a hand."
+            "a": "Poker Intelligenz is meant for training and for reviewing hands after you play. Follow your casino’s or poker site’s rules on assistance during a hand."
           }
         ]
       }
     ]
   },
   "privacy": {
-    "title": "Privacy Policy · Poker Intelligence",
-    "description": "Privacy policy of the iPhone app Poker Intelligence. No account, no ads, no tracking.",
+    "title": "Privacy Policy · Poker Intelligenz",
+    "description": "Privacy policy of the iPhone app Poker Intelligenz. No account, no ads, no tracking.",
     "eyebrow": "Privacy Policy",
     "h1a": "Your hands are yours.",
     "h1b": "Not ours.",
-    "updated": "Last updated: December 22, 2026 · applies to the iPhone app “Poker Intelligence”",
+    "updated": "Last updated: December 22, 2026 · applies to the iPhone app “Poker Intelligenz”",
     "shortLabel": "In short",
     "short": [
       { "big": "0", "color": "text", "text": "No account. No ads. No tracking." },
@@ -421,8 +422,8 @@
     "toc": "Contents"
   },
   "imprint": {
-    "title": "Legal notice · Poker Intelligence",
-    "description": "Legal notice (Impressum) of Poker Intelligence, provided by Homburg GmbH, under § 5 of the German Digital Services Act.",
+    "title": "Legal notice · Poker Intelligenz",
+    "description": "Legal notice (Impressum) of Poker Intelligenz, provided by Homburg GmbH, under § 5 of the German Digital Services Act.",
     "eyebrow": "Legal",
     "h1": "Legal notice",
     "basis": "Information under § 5 of the German Digital Services Act (DDG)",
@@ -444,14 +445,14 @@
     "disputeText": "We do not take part in dispute resolution proceedings before a consumer arbitration board."
   },
   "notFound": {
-    "title": "Page not found · Poker Intelligence",
+    "title": "Page not found · Poker Intelligenz",
     "eyebrow": "404",
     "h1": "This hand was never dealt.",
     "text": "The page has moved or never existed.",
     "button": "Go to the home page"
   },
   "design": {
-    "title": "Design tokens · Poker Intelligence",
+    "title": "Design tokens · Poker Intelligenz",
     "description": "All permitted colors and corner radii of the website."
   }
 }

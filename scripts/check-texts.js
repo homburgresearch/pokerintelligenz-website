@@ -12,7 +12,7 @@ const data = Object.fromEntries(
 
 // Wörter, die in beiden Sprachen gleich sind (Marken und Pokerbegriffe)
 const SAME_WORDS = new Set(
-  'poker intelligenz intelligence pro plus gto app store iphone ipad ev solver sessions session training trainer check bet call fold raise river turn flop preflop start aa h s'.split(
+  'poker intelligenz pro plus gto app store iphone ipad ev solver sessions session training trainer check bet call fold raise river turn flop preflop start aa h s r suited offsuit'.split(
     ' ',
   ),
 );
@@ -81,6 +81,12 @@ if (new Set(legal.map(([, n]) => n)).size > 1) {
 }
 
 if (hints.length) console.warn('Hinweise:\n  ' + hints.join('\n  '));
+// Der Name der App wird nie übersetzt
+for (const lang of ['de', 'en']) {
+  if (/poker\s*intelligence/i.test(readFileSync(`src/_data/i18n/${lang}.json`, 'utf8')))
+    errors.push(`${lang}.json: Die App heißt in jeder Sprache „Poker Intelligenz“`);
+}
+
 if (errors.length) {
   console.error(errors.join('\n'));
   console.error(`\n${errors.length} Abweichungen zwischen Deutsch und Englisch.`);

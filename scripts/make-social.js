@@ -21,7 +21,7 @@ for (const lang of ['de', 'en']) {
   await page.setContent(`<!doctype html><html><body style="margin:0;width:1200px;height:630px;box-sizing:border-box;padding:0 90px;display:flex;flex-direction:column;justify-content:center;background:${palette.page};color:${palette.text};font-family:${font}">
 <div style="display:flex;align-items:center;gap:18px;font-size:30px;font-weight:600"><img src="data:image/png;base64,${icon}" width="56" height="56" alt="">${escape(t.appName)}</div>
 <div style="margin-top:40px;font-size:150px;line-height:.92;font-weight:800;letter-spacing:-.055em">${escape(t.home.h1a)}<br><span style="background:linear-gradient(90deg,${palette.indigo},${palette.blue});-webkit-background-clip:text;color:transparent">${escape(t.home.h1b)}</span></div>
-<div style="margin-top:36px;font-size:28px;color:${palette['text-secondary']}">${escape(t.common.tagline)}</div>
+<div style="margin-top:36px;font-size:28px;color:${palette['text-secondary']}">${escape(t.home.socialText)}</div>
 </body></html>`);
   const png = await page.screenshot();
   await sharp(png).jpeg({ quality: 86, mozjpeg: true }).toFile(`src/images/social/og-${lang}.jpg`);
