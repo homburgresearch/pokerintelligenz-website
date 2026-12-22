@@ -746,6 +746,7 @@ thead .row {
   margin-top: 72px;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: auto auto auto 1fr;
   gap: clamp(16px, 1.6vw, 24px);
 }
 .bento-grid > .b-dark {
@@ -823,13 +824,34 @@ thead .row {
   width: 56px;
   height: 56px;
 }
+/* Großes Wort, Überschrift und Text liegen in gemeinsamen Zeilen (Subgrid): So stehen sie
+   in jeder Kachel einer Reihe auf einer Höhe, auch wenn ein Text länger ist. */
 .b-small {
-  height: 340px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  grid-row: span 3;
+  display: grid;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+.b-small > div {
+  display: contents;
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  .bento-grid {
+    grid-template-rows: auto repeat(2, auto auto 1fr);
+  }
+  .b-suits {
+    grid-row: span 3;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .b-suits > div:last-child {
+    display: contents;
+  }
 }
 .b-small > p {
+  margin-bottom: 80px;
   font-size: clamp(57px, 5.4vw, 84px);
   line-height: 1;
   font-weight: 700;
@@ -847,6 +869,7 @@ thead .row {
 }
 @media (max-width: 700px) {
   .bento-grid {
+    grid-template-rows: none;
     margin-top: 48px;
   }
   .b-dark {
@@ -858,11 +881,16 @@ thead .row {
     width: 62%;
     margin-inline: auto;
   }
-  .b-suits,
-  .b-small {
-    height: auto;
+  .b-suits {
     min-height: 0;
     gap: 48px;
+  }
+  .b-small {
+    grid-row: auto;
+    grid-template-rows: none;
+  }
+  .b-small > p {
+    margin-bottom: 48px;
   }
 }
 

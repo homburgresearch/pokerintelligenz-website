@@ -29,6 +29,7 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 - Navigation ohne App-Store-Knopf. Die Sprachwahl DE/EN ist 40 px hoch, schwarz, mit feinem grauem Rand und Rundung „small“.
 - Alle Abstände im 4er-Raster der App, automatisch geprüft. Die Matrix hat wie in der App 2 px zwischen den Zellen.
 - Startbereich mit iPhone: Text links, Rechner im iPhone rechts mit leichtem blauem Schein, immer ganz sichtbar. Auf iPhone und iPad steht das Foto unter dem Text. Die Matrix folgt direkt darunter.
+- Kacheln einer Reihe: Überschriften und Texte stehen auf einer Höhe (Startseite und Datenschutz).
 - Kacheln: nur noch zwei Innenabstände (groß 56 px, klein 40 px) statt acht. Kontaktformular und Hinweise stehen in einer Kachel ohne leere Flächen.
 - Impressum: USt-ID direkt hinter dem Doppelpunkt, Kacheln auf jedem breiten Bildschirm als 2×2.
 - Impressum der Homburg GmbH mit Vertretung, Register, USt-ID und Hinweis zur Streitbeilegung (DE und EN); Verantwortliche im Datenschutz ist ebenfalls die GmbH. Kontakt per E-Mail (Pflicht nach § 5 DDG, im Quelltext nur in Teilen), WhatsApp und Formular; WhatsApp ist im Datenschutz erklärt.

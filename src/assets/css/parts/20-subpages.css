@@ -24,7 +24,6 @@
   padding: var(--card-pad);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: 28px;
   min-height: 200px;
 }

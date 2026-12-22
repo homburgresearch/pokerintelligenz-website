@@ -75,3 +75,33 @@ test('Kacheln: zwei Innenabstände, Texte großer Kacheln bündig', async ({ pag
   expect(await left('.contact h2')).toBe(await left('.acc h2'));
   expect(Math.abs((await left('.contact-form')) - (await left('.acc-bars')))).toBeLessThan(1);
 });
+
+test('Kacheln einer Reihe: Überschriften und Texte auf einer Höhe', async ({ page: tab }, info) => {
+  test.skip(info.project.name !== 'desktop', 'einmal genügt');
+  for (const width of [820, 1024, 1280, 1440, 1792, 2560]) {
+    await tab.setViewportSize({ width, height: 1000 });
+    for (const [path, card, parts] of [
+      ['', '.b-suits, .b-small', ['h3', '.body']],
+      ['en/', '.b-suits, .b-small', ['h3', '.body']],
+      ['datenschutz.html', '.tile', ['p:last-child']],
+      ['en/privacy.html', '.tile', ['p:last-child']],
+    ]) {
+      await tab.goto(path);
+      const uneven = await tab.locator(card).evaluateAll((cards, names) => {
+        const rows = new Map();
+        const bad = [];
+        for (const c of cards)
+          for (const name of names) {
+            const key = `${c.offsetTop} ${name}`;
+            const own = Math.round(
+              c.querySelector(name).getBoundingClientRect().top - c.getBoundingClientRect().top,
+            );
+            if (rows.has(key) && Math.abs(rows.get(key) - own) > 1) bad.push([key, own]);
+            else rows.set(key, own);
+          }
+        return bad;
+      }, parts);
+      expect(uneven, `${path || 'start'} bei ${width} px`).toEqual([]);
+    }
+  }
+});
