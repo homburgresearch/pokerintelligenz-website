@@ -267,8 +267,8 @@
 }
 .contact-form a {
   display: inline-block;
-  margin-block: -12px;
-  padding-block: 12px;
+  margin-block: -16px;
+  padding-block: 16px;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
