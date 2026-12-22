@@ -91,6 +91,7 @@ test('Impressum zeigt alle Pflichtangaben', async ({ page }) => {
     }
     await expect(main).toContainText('DE286090716');
     await expect(main).toContainText('WhatsApp: @homburg');
-    await expect(main).not.toContainText('gmail');
+    // Pflicht nach § 5 DDG: E-Mail-Adresse, im Browser lesbar und anklickbar
+    await expect(main.locator('a[href^="mailto:"]')).toHaveText(/^\S+@\S+\.com$/);
   }
 });

@@ -12,10 +12,11 @@ export default {
   // Unverändert in src/images/brand/app-store-badge-de.svg und -en.svg.
   officialStoreBadge: true,
 
-  // Pflichtangaben im Impressum
-  company: { vatId: 'DE286090716', whatsapp: '@homburg' },
+  // Pflichtangaben im Impressum. Die E-Mail ist nach § 5 DDG Pflicht. Sie steht in zwei Teilen und
+  // nie als ganze Adresse im Quelltext, damit Spam-Sammler sie nicht finden; modules/mail.js setzt
+  // sie im Browser zusammen.
+  company: { vatId: 'DE286090716', whatsapp: '@homburg', mail: ['pokerintelligenz', 'gmail.com'] },
 
-  // Bewusst keine E-Mail-Adresse auf der Seite (Spam).
   // Das Kontaktformular auf der Hilfe-Seite schickt
   // an diesen Dienst (App-Repo, deploy/kontakt/), nur er kennt das Postfach.
   contactUrl: 'https://5-222-63-23.sslip.io/kontakt',
