@@ -105,3 +105,26 @@ test('Kacheln einer Reihe: Überschriften und Texte auf einer Höhe', async ({ p
     }
   }
 });
+
+test('Solver-Tabelle und Starthand-Werte brechen nicht mitten im Wort um', async ({
+  page: tab,
+}, info) => {
+  test.skip(info.project.name !== 'iphone-se', 'einmal genügt');
+  for (const width of [320, 375, 390, 430]) {
+    await tab.setViewportSize({ width, height: 800 });
+    for (const path of ['', 'en/']) {
+      await tab.goto(path);
+      const broken = await tab.locator('.rows th, .rows td, .stats span').evaluateAll((cells) =>
+        cells
+          .filter((cell) => {
+            const lines = Math.round(
+              cell.getBoundingClientRect().height / parseFloat(getComputedStyle(cell).lineHeight),
+            );
+            return (cell.matches('th, td') && lines > 1) || cell.scrollWidth > cell.clientWidth + 1;
+          })
+          .map((cell) => cell.textContent),
+      );
+      expect(broken, `${path || 'start'} bei ${width} px`).toEqual([]);
+    }
+  }
+});

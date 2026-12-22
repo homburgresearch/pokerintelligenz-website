@@ -242,8 +242,11 @@ test.describe('Links zu anderen Seiten, wenn der Zeiger beim Klicken wackelt', (
   test('fehlt der click ganz, öffnet das Loslassen den Link', async ({ page }, info) => {
     test.skip(info.project.name !== 'laptop', 'einmal genügt');
     await page.goto('en/');
+    const support = page.locator('.nav-links a[href$="support.html"]');
+    // Die Module laden nach der Seite: warten, bis anchors.js die Links übernommen hat
+    await expect(support).toHaveAttribute('draggable', 'false');
     // Nur Drücken und Loslassen melden, wie in der Messung am Mac, ohne click
-    await page.locator('.nav-links a[href$="support.html"]').evaluate((link) => {
+    await support.evaluate((link) => {
       const options = { bubbles: true, button: 0, pointerType: 'mouse' };
       link.dispatchEvent(new PointerEvent('pointerdown', options));
       link.dispatchEvent(new PointerEvent('pointerup', options));

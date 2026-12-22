@@ -20,19 +20,19 @@ export default function (eleventyConfig) {
   eleventyConfig.addWatchTarget('src/assets/css/');
   eleventyConfig.addWatchTarget('src/images/');
 
-  // Aufnahme als <img> mit srcset in WebP, zwei Breiten.
+  // Aufnahme als <img> mit srcset in WebP, drei Breiten (die größte ist die Aufnahme selbst).
   // Ohne Angabe der Variante gilt die aus design/web.json (hell oder dunkel).
   // Gibt es das Bild in der Sprache der Seite nicht, wird das deutsche genommen.
   eleventyConfig.addAsyncShortcode(
     'screenshot',
-    async function (key, alt, lang = 'de', className = '', eager = false) {
+    async function (key, alt, lang = 'de', className = '', eager = false, sizes = '') {
       const hasVariant = web.screenshots.varianten.some((v) => key.endsWith(`-${v}`));
       const name = hasVariant ? key : `${key}-${web.screenshots.variante}`;
       let file = path.join(SCREENSHOT_DIR, lang, `${name}.png`);
       if (!existsSync(file)) file = path.join(SCREENSHOT_DIR, 'de', `${name}.png`);
       if (!existsSync(file)) throw new Error(`Bild fehlt: ${file}`);
       const meta = await Image(file, {
-        widths: [400, 800],
+        widths: [400, 800, 'auto'],
         formats: ['webp'],
         outputDir: '_site/images/screenshots/',
         urlPath: '/images/screenshots/',
@@ -43,7 +43,7 @@ export default function (eleventyConfig) {
       });
       const attributes = {
         alt: alt || '',
-        sizes: '(max-width: 600px) 72vw, 340px',
+        sizes: sizes || '(max-width: 600px) 72vw, 340px',
         loading: eager ? 'eager' : 'lazy',
         decoding: 'async',
       };
