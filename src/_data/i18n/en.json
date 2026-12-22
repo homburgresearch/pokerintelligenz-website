@@ -38,8 +38,8 @@
       "suits": { "s": "spades", "h": "hearts", "d": "diamonds", "c": "clubs" },
       "card": "{rank} of {suit}",
       "pair": "Pair of {plural}",
-      "suited": "{r1} {r2} suited",
-      "offsuit": "{r1} {r2} offsuit"
+      "suited": "{r1}-{r2} suited",
+      "offsuit": "{r1}-{r2} offsuit"
     },
     "menu": "Menu",
     "mainNav": "Main navigation",
@@ -210,7 +210,7 @@
         {
           "big": "Offline",
           "title": "Works without a connection.",
-          "text": "No signal in the casino? Doesn't matter. Calculator, trainer and sessions run offline. Only the solver needs a connection."
+          "text": "No signal in the casino? Doesn't matter. Calculator, trainer and sessions keep running. Only the solver has to be online."
         },
         {
           "big": "No login",
