@@ -2,12 +2,12 @@
 {%- set s = t.support -%}
 <header class="page-head w">
   <p class="eyebrow" style="color:var(--blue);font-size:17px">{{ s.eyebrow }}</p>
-  <h1 class="title-xl" style="max-width:14ch">{{ s.h1 }}</h1>
+  <h1 class="title-xl title-lines">{{ s.h1a }}<br>{{ s.h1b }}</h1>
   <p class="lead">{{ s.lead }}</p>
 </header>
 
 <section id="{{ "kontakt" if lang == "de" else "contact" }}" class="sec w" aria-label="{{ s.contactLabel }}">
-  <div class="card contact rv">
+  <div class="card contact">
     <div class="contact-info">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#4DA3FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
       <h2>{{ s.contactTitle }}</h2>

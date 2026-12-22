@@ -5,6 +5,10 @@
 .page-head h1 {
   margin-top: 20px;
 }
+/* Ein Satz je Zeile: auf schmalen Handys so groß, dass die zweite Zeile ganz hineinpasst */
+.page-head .title-lines {
+  font-size: min(10vw, clamp(44px, 8vw, 160px));
+}
 .page-head .lead {
   margin-top: 32px;
   max-width: 40ch;

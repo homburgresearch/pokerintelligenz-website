@@ -155,3 +155,17 @@ test('Startseite: gleicher Abstand zwischen den Abschnitten', async ({ page: tab
     expect(Math.abs(hero[0] - hero[1]), `Startbereich bei ${width} px`).toBeLessThanOrEqual(1);
   }
 });
+
+test('Hilfe: Überschrift mit einem Satz je Zeile', async ({ page: tab }, info) => {
+  test.skip(info.project.name !== 'desktop', 'einmal genügt');
+  for (const path of ['support.html', 'en/support.html'])
+    for (const width of [320, 375, 390, 820, 1280, 1792, 2560]) {
+      await tab.setViewportSize({ width, height: 900 });
+      await tab.goto(path);
+      const lines = await tab.locator('h1').evaluate((title) => {
+        const height = parseFloat(getComputedStyle(title).lineHeight);
+        return Math.round(title.getBoundingClientRect().height / height);
+      });
+      expect(lines, `${path} bei ${width} px`).toBe(2);
+    }
+});
