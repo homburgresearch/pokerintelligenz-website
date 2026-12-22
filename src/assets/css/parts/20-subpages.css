@@ -421,6 +421,18 @@
   line-height: 1.6;
   color: var(--text-secondary);
 }
+.imp-sub {
+  margin-bottom: -12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.imp .val a {
+  display: inline-block;
+  margin-block: -8px;
+  padding-block: 8px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .imp .btn {
   margin-top: auto;
   align-self: flex-start;

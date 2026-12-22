@@ -430,17 +430,26 @@
   },
   "imprint": {
     "title": "Legal notice · Poker Intelligence",
-    "description": "Legal notice (Impressum) of Poker Intelligence under § 5 of the German Digital Services Act.",
+    "description": "Legal notice (Impressum) of Poker Intelligence, provided by Homburg GmbH, under § 5 of the German Digital Services Act.",
     "eyebrow": "Legal",
     "h1": "Legal notice",
     "basis": "Information under § 5 of the German Digital Services Act (DDG)",
     "provider": "Provider",
+    "representedBy": "Represented by",
+    "director": "Managing Director: Norbert Homburg",
     "contact": "Contact",
-    "contactMain": "The fastest way is the contact form.",
-    "contactHow": "You’ll find it on the support page. We reply by email.",
+    "email": "Email",
     "contactButton": "Go to the contact form",
-    "responsible": "Responsible for the content",
-    "sameAddress": "Address as given."
+    "register": "Company register",
+    "registerItems": [
+      "Registered office: Berlin",
+      "Register court: Local Court (Amtsgericht) Charlottenburg",
+      "Registration number: HRB 144042 B"
+    ],
+    "vat": "VAT ID",
+    "vatText": "VAT identification number under § 27a of the German VAT Act (UStG):",
+    "dispute": "Consumer dispute resolution",
+    "disputeText": "We do not take part in dispute resolution proceedings before a consumer arbitration board."
   },
   "notFound": {
     "title": "Page not found · Poker Intelligence",

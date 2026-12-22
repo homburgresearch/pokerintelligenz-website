@@ -15,6 +15,7 @@ const modules = [
   ['story', 'initStory'],
   ['gallery', 'initGallery'],
   ['contact', 'initContact'],
+  ['mail', 'initMail'],
 ];
 // Messanzeige nur mit ?debug in der Adresse
 if (/[?&]debug\b/.test(window.location.search)) modules.unshift(['debug', 'initDebug']);

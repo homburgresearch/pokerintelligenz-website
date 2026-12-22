@@ -440,17 +440,26 @@
   },
   "imprint": {
     "title": "Impressum · Poker Intelligenz",
-    "description": "Impressum von Poker Intelligenz nach § 5 Digitale-Dienste-Gesetz.",
+    "description": "Impressum von Poker Intelligenz, einem Angebot der Homburg GmbH, nach § 5 Digitale-Dienste-Gesetz.",
     "eyebrow": "Rechtliches",
     "h1": "Impressum",
     "basis": "Angaben gemäß § 5 Digitale-Dienste-Gesetz",
     "provider": "Anbieter",
+    "representedBy": "Vertreten durch",
+    "director": "Geschäftsführer: Norbert Homburg",
     "contact": "Kontakt",
-    "contactMain": "Am schnellsten über das Kontaktformular.",
-    "contactHow": "Du findest es auf der Hilfe-Seite. Wir antworten per E-Mail.",
+    "email": "E-Mail",
     "contactButton": "Zum Kontaktformular",
-    "responsible": "Verantwortlich für den Inhalt",
-    "sameAddress": "Anschrift wie nebenstehend."
+    "register": "Registereintrag",
+    "registerItems": [
+      "Sitz der Gesellschaft: Berlin",
+      "Registergericht: Amtsgericht Charlottenburg",
+      "Registernummer: HRB 144042 B"
+    ],
+    "vat": "Umsatzsteuer-ID",
+    "vatText": "Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG:",
+    "dispute": "Verbraucherstreitbeilegung",
+    "disputeText": "Wir nehmen an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle nicht teil."
   },
   "notFound": {
     "title": "Seite nicht gefunden · Poker Intelligenz",

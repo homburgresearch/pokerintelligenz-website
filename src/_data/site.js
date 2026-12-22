@@ -12,7 +12,11 @@ export default {
   // Unverändert in src/images/brand/app-store-badge-de.svg und -en.svg.
   officialStoreBadge: true,
 
-  // Bewusst keine E-Mail-Adresse auf der Seite. Das Kontaktformular auf der Hilfe-Seite schickt
+  // Pflichtangaben im Impressum. Die E-Mail steht bewusst in zwei Teilen und nie als Adresse im
+  // Quelltext, damit Spam-Sammler sie nicht finden; modules/mail.js setzt sie im Browser zusammen.
+  company: { vatId: 'DE286090716', whatsapp: '@homburg', mail: ['pokerintelligenz', 'gmail.com'] },
+
+  // Das Kontaktformular auf der Hilfe-Seite schickt
   // an diesen Dienst (App-Repo, deploy/kontakt/), nur er kennt das Postfach.
   contactUrl: 'https://5-222-63-23.sslip.io/kontakt',
   year: new Date().getFullYear(),

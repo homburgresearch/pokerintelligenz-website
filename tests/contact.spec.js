@@ -76,8 +76,20 @@ test('Bei einem Fehler bleibt der Text stehen, eine abgelaufene Aufgabe wird ern
   await expect(status).toContainText('in einer Stunde', { timeout: 15000 });
 });
 
-test('Die Seiten nennen keine E-Mail-Adresse', async ({ request }) => {
+test('Im Quelltext steht keine E-Mail-Adresse', async ({ request }) => {
   for (const path of ['support.html', 'impressum.html', 'datenschutz.html', 'en/support.html']) {
     expect(await (await request.get(path)).text()).not.toMatch(/mailto:|[\w.]+@[\w-]+\.\w{2,}/);
+  }
+});
+
+test('Impressum zeigt alle Pflichtangaben', async ({ page }) => {
+  for (const path of ['impressum.html', 'en/legal-notice.html']) {
+    await page.goto(path);
+    const main = page.locator('main');
+    for (const text of ['Homburg GmbH', 'Dodeshausweg 19', 'Norbert Homburg', 'HRB 144042 B']) {
+      await expect(main).toContainText(text);
+    }
+    await expect(main).toContainText('DE286090716');
+    await expect(main.locator('a[href^="mailto:"]')).toHaveText(/^\S+@\S+\.com$/);
   }
 });

@@ -5,22 +5,28 @@
   <p class="small" style="font-size:17px">{{ i.basis }}</p>
 </header>
 
-<section class="sec w" aria-labelledby="provider-title">
+<section class="sec w" aria-label="{{ i.h1 }}">
   <div class="tiles">
     <div class="card imp rv">
-      <h2 id="provider-title" class="eyebrow" style="color:var(--blue)">{{ i.provider }}</h2>
+      <h2 class="eyebrow" style="color:var(--blue)">{{ i.provider }}</h2>
       {% include "legal/address.njk" %}
+      <h3 class="imp-sub">{{ i.representedBy }}</h3>
+      <p class="val">{{ i.director }}</p>
     </div>
     <div class="card imp rv">
       <h2 class="eyebrow" style="color:var(--green)">{{ i.contact }}</h2>
-      <p class="val">{{ i.contactMain }}</p>
-      <p class="body" style="font-size:16px">{{ i.contactHow }}</p>
+      <p class="val">{{ i.email }}: <span data-mail="{{ site.company.mail | join("|") }}">{{ site.company.mail | join(" [at] ") }}</span><br>WhatsApp: {{ site.company.whatsapp }}</p>
       <a class="btn" href="{{ site.pages.support[lang] }}#{{ "kontakt" if lang == "de" else "contact" }}">{{ i.contactButton }}</a>
     </div>
     <div class="card imp rv">
-      <h2 class="eyebrow" style="color:var(--indigo)">{{ i.responsible }}</h2>
-      <p class="val">Norbert Homburg</p>
-      <p class="body">{{ i.sameAddress }}</p>
+      <h2 class="eyebrow" style="color:var(--indigo)">{{ i.register }}</h2>
+      <p class="val">{% for x in i.registerItems %}{{ x }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+      <h3 class="imp-sub">{{ i.vat }}</h3>
+      <p class="val">{{ i.vatText }}<br>{{ site.company.vatId }}</p>
+    </div>
+    <div class="card imp rv">
+      <h2 class="eyebrow" style="color:var(--orange)">{{ i.dispute }}</h2>
+      <p class="val">{{ i.disputeText }}</p>
     </div>
   </div>
 </section>
