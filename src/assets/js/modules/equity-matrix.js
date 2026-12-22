@@ -14,7 +14,7 @@ export function initMatrix() {
   const equity = JSON.parse(grid.dataset.eq);
   const order = Object.keys(equity).sort((a, b) => equity[b] - equity[a]);
   const { spade, heart, decimal = ',', percent = ' %' } = grid.dataset;
-  // Vorlesbarer Name der Hand („Ass König suited“), Wörter aus i18n common.cards
+  // Vorlesbarer Name der Hand („Ass-König suited“), Wörter aus i18n common.cards
   const names = JSON.parse(grid.dataset.cards || 'null');
   const spokenHand = (hand) => {
     if (!names) return hand;

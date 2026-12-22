@@ -30,6 +30,7 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 - Alle Abstände im 4er-Raster der App, automatisch geprüft. Die Matrix hat wie in der App 2 px zwischen den Zellen.
 - Startbereich mit iPhone: Text links, Rechner im iPhone rechts mit leichtem blauem Schein, immer ganz sichtbar. Auf iPhone und iPad steht das Foto unter dem Text. Die Matrix folgt direkt darunter.
 - Kostenlos und Pro als zwei Boards statt zwei Kacheln: Links leuchten Turn und River, rechts auch der Flop. Neue Überschrift „Mit Pro wird der Flop kein Flop.“
+- Kleine Texte geschärft: Solver braucht Netz und Server, EV ausgeschrieben, Farbskala der Matrix beschriftet.
 - Hilfe: Überschrift mit einem Satz je Zeile. Die Formular-Kachel ist sofort voll sichtbar.
 - Unterseiten auf dem iPhone: mehr Luft zwischen Kopftext und erster Kachel. Startseite: Abstand unter den Werkzeugen angeglichen.
 - Startbereich: unter dem ersten Block so viel Luft wie darüber.

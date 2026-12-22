@@ -11,7 +11,7 @@
 {#- Deutsch „30 %“ mit Abstand, Englisch „30%“ ohne, wie in der App -#}
 {%- set pct = " %" if lang == "de" else "%" -%}
 {%- set cn = t.common.cards -%}
-{#- Vorlesbare Namen: „Herz-Ass“, „Ass König suited“, „Paar Asse“ -#}
+{#- Vorlesbare Namen: „Herz-Ass“, „Ass-König suited“, „Paar Asse“ -#}
 {%- macro cardName(r, s) -%}{{ cn.card | replace("{rank}", cn.ranks[r]) | replace("{suit}", cn.suits[s]) }}{%- endmacro -%}
 {%- macro handName(n) -%}
 {%- if n | length == 2 -%}{{ cn.pair | replace("{plural}", cn.plural[n[0]]) }}
@@ -45,7 +45,7 @@
         <button type="button" class="cell" data-h="{{ c.name }}" aria-pressed="false" aria-label="{{ c.name }}, {{ handName(c.name) }}, {{ c.value | string | replace('.', dec) }} {{ h.matrix.percentWord }}" style="background:{{ c.background }};color:{{ c.color }};animation-delay:{{ c.delay }}ms">{{ c.name }}</button>
         {%- endfor -%}
       </div>
-      <div class="eq-scale num" aria-hidden="true"><span>30{{ pct }}</span><i></i><span>86{{ pct }}</span></div>
+      <div class="eq-scale num" aria-hidden="true"><span>30{{ pct }} {{ h.matrix.scale }}</span><i></i><span>86{{ pct }}</span></div>
     </div>
     <div class="eq-read">
       <p class="eyebrow" style="color:var(--indigo)">{{ h.matrix.hand }}</p>

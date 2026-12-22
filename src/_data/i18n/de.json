@@ -38,8 +38,8 @@
       "suits": { "s": "Pik", "h": "Herz", "d": "Karo", "c": "Kreuz" },
       "card": "{suit}-{rank}",
       "pair": "Paar {plural}",
-      "suited": "{r1} {r2} suited",
-      "offsuit": "{r1} {r2} offsuit"
+      "suited": "{r1}-{r2} suited",
+      "offsuit": "{r1}-{r2} offsuit"
     },
     "menu": "Menü",
     "mainNav": "Hauptnavigation",
@@ -75,6 +75,7 @@
     "matrix": {
       "label": "Alle 169 Starthände, eingefärbt nach Gewinnchance",
       "percentWord": "Prozent",
+      "scale": "Gewinnchance",
       "hand": "Starthand",
       "caption": "Gewinnchance gegen eine zufällige Hand",
       "rank": "Rang von 169",
@@ -104,7 +105,7 @@
         {
           "label": "02 · Analyse",
           "title": "Gegen GTO prüfen. Auf den Big Blind genau.",
-          "text": "Bei unterstützten Spots legt der Solver deine Aktion neben die beste. Die Differenz steht in Big Blinds.",
+          "text": "Bei unterstützten Spots misst der Solver deine Aktion an der besten. Den Unterschied zahlst du in Big Blinds.",
           "image": "solver",
           "alt": "Solver zeigt am River Check mit 92,9 % als GTO-Strategie"
         },
@@ -151,14 +152,14 @@
         {
           "label": "Fortschritt",
           "title": "Sieh genau, wo\ndu verlierst.",
-          "text": "Dein Ego sagt, du spielst gut. Dein Lernstand zeigt, wo nicht.",
+          "text": "Finde deine Leaks, bevor es deine Gegner tun.",
           "image": "lernstand",
           "alt": "Fortschritt je Position mit 81 % richtig aus 130 Händen"
         },
         {
           "label": "Solver",
           "title": "Die Wahrheit\nin Big Blinds.",
-          "text": "Check oder Bet. Mit EV und offen gezeigter Genauigkeit.",
+          "text": "Check oder Bet. Mit Erwartungswert (EV) und offen gezeigter Genauigkeit.",
           "image": "solver",
           "alt": "GTO-Solver mit Strategie für Check und Bet"
         }
@@ -193,7 +194,7 @@
       "dark": {
         "eyebrow": "Dunkelmodus",
         "title": "Hell oder dunkel. Immer lesbar.",
-        "text": "Jede Farbe mit gemessenem Kontrast. Auch bei „Kontrast erhöhen“.",
+        "text": "Jeder Kontrast ist nachgemessen. Die Augen kneifst du nur noch beim Gegner zusammen.",
         "alt": "Rechner mit Ass-König in Herz im dunklen und im hellen Modus"
       },
       "suits": {
@@ -209,12 +210,12 @@
         {
           "big": "0 Netz",
           "title": "Funktioniert offline.",
-          "text": "Kein Empfang im Casino? Egal. Rechner, Trainer und Sessions laufen ohne Netz."
+          "text": "Kein Empfang im Casino? Egal. Rechner, Trainer und Sessions laufen ohne Netz. Nur der Solver will online sein."
         },
         {
           "big": "0 Konto",
           "title": "Keine Werbung. Kein Tracking.",
-          "text": "Deine Leaks gehören dir. Deine Hände bleiben auf deinem iPhone."
+          "text": "Deine Leaks gehören dir. Deine Hände bleiben auf deinem iPhone. Nur was du lösen lässt, geht an unseren Server."
         }
       ]
     },

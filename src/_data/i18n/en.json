@@ -75,6 +75,7 @@
     "matrix": {
       "label": "All 169 starting hands, colored by winning chance",
       "percentWord": "percent",
+      "scale": "winning chance",
       "hand": "Starting hand",
       "caption": "Winning chance against a random hand",
       "rank": "Rank of 169",
@@ -104,7 +105,7 @@
         {
           "label": "02 · Review",
           "title": "Check it against GTO. Down to the big blind.",
-          "text": "In supported spots, the solver puts your action next to the best one. The difference is shown in big blinds.",
+          "text": "In supported spots, the solver measures your action against the best one. You pay the difference in big blinds.",
           "image": "solver",
           "alt": "Solver showing check at 92.9% as the GTO strategy on the river"
         },
@@ -151,14 +152,14 @@
         {
           "label": "Progress",
           "title": "See exactly where\nyou lose.",
-          "text": "Your ego says you play well. Your stats prove it wrong.",
+          "text": "Find your leaks before your opponents do.",
           "image": "lernstand",
           "alt": "Progress by position with 81% correct over 130 hands"
         },
         {
           "label": "Solver",
           "title": "The truth\nin big blinds.",
-          "text": "Check or bet. With EV and openly shown accuracy.",
+          "text": "Check or bet. With expected value (EV) and openly shown accuracy.",
           "image": "solver",
           "alt": "GTO solver with a strategy for check and bet"
         }
@@ -193,7 +194,7 @@
       "dark": {
         "eyebrow": "Dark mode",
         "title": "Light or dark. Always readable.",
-        "text": "Every color with measured contrast. Even with “Increase Contrast”.",
+        "text": "Every contrast is measured. Save the squinting for your opponents.",
         "alt": "Calculator with ace-king of hearts in dark mode and light mode"
       },
       "suits": {
@@ -209,12 +210,12 @@
         {
           "big": "Offline",
           "title": "Works without a connection.",
-          "text": "No signal in the casino? Doesn't matter. Calculator, trainer and sessions run offline."
+          "text": "No signal in the casino? Doesn't matter. Calculator, trainer and sessions run offline. Only the solver needs a connection."
         },
         {
           "big": "No login",
           "title": "No ads. No tracking.",
-          "text": "Your leaks are yours. Your hands stay on your iPhone."
+          "text": "Your leaks are yours. Your hands stay on your iPhone. Only the spots you solve go to our server."
         }
       ]
     },
