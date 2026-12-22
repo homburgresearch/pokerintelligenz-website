@@ -14,6 +14,7 @@ const modules = [
   ['equity-matrix', 'initMatrix'],
   ['story', 'initStory'],
   ['gallery', 'initGallery'],
+  ['contact', 'initContact'],
 ];
 // Messanzeige nur mit ?debug in der Adresse
 if (/[?&]debug\b/.test(window.location.search)) modules.unshift(['debug', 'initDebug']);

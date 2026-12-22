@@ -15,7 +15,7 @@
       <h2 class="eyebrow" style="color:var(--green)">{{ i.contact }}</h2>
       <p class="val">{{ i.contactMain }}</p>
       <p class="body" style="font-size:16px">{{ i.contactHow }}</p>
-      <a class="btn" href="{{ site.appStoreUrl }}">{{ i.contactButton }}</a>
+      <a class="btn" href="{{ site.pages.support[lang] }}#{{ "kontakt" if lang == "de" else "contact" }}">{{ i.contactButton }}</a>
     </div>
     <div class="card imp rv">
       <h2 class="eyebrow" style="color:var(--indigo)">{{ i.responsible }}</h2>

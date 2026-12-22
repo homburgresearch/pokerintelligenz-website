@@ -60,6 +60,9 @@ for (const page of pages) {
 const store = await status(site.appStoreUrl);
 if (store !== 200) notes.push(`App-Store-Link antwortet mit ${store}: ${site.appStoreUrl}`);
 
+const contact = await status(`${site.contactUrl}/aufgabe`);
+if (contact !== 200) errors.push(`Kontaktformular antwortet mit ${contact}`);
+
 const gh = process.env.GITHUB_ACTIONS === 'true';
 for (const n of notes) console.log(gh ? `::warning::${n}` : `Hinweis: ${n}`);
 if (errors.length) {

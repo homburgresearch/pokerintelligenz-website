@@ -217,6 +217,71 @@
   flex-wrap: wrap;
   margin-top: 8px;
 }
+.contact-form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-width: 640px;
+}
+.contact-form label {
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  min-height: 50px;
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  font: inherit;
+  /* Unter 16 px zoomt das iPhone beim Antippen in die Seite */
+  font-size: 17px;
+  color: var(--text);
+  background: var(--page);
+  border: 1px solid var(--gray);
+  border-radius: var(--radius-small);
+}
+.contact-form textarea {
+  resize: vertical;
+}
+.contact-form [aria-invalid='true'] {
+  border-color: var(--red);
+}
+.contact-form .btn {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+.contact-form .btn:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+/* Falle für Bots: für Menschen weder sichtbar noch erreichbar */
+.contact-trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.contact-form a {
+  display: inline-block;
+  margin-block: -12px;
+  padding-block: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.contact-status {
+  margin-bottom: 12px;
+  color: var(--green);
+}
+.contact-status.is-error {
+  color: var(--red);
+}
+.contact-status:empty {
+  display: none;
+}
 .tip {
   flex: 1 1 320px;
   min-width: 0;

@@ -20,7 +20,10 @@ pair src/_data/i18n/de.json src/_data/i18n/en.json
 pair src/_includes/legal/privacy-de.html src/_includes/legal/privacy-en.html
 
 # Regel 4: Datenschutz geändert, dann Stand-Datum aktualisieren
-if any '^src/_includes/legal/privacy-' && ! git diff --cached -U0 -- src/_data/i18n/de.json | grep -q '"updated"'; then
+# (nicht nötig, wenn dort schon das heutige Datum steht)
+today=$(node -p "new Date().toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' })")
+if any '^src/_includes/legal/privacy-' && ! git diff --cached -U0 -- src/_data/i18n/de.json | grep -q '"updated"' \
+  && ! git show :src/_data/i18n/de.json | grep '"updated"' | grep -qF "Stand: $today"; then
   echo "✗ Datenschutz geändert, aber das Datum „Stand“ (privacy.updated) nicht."; fail=1
 fi
 

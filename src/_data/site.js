@@ -12,7 +12,9 @@ export default {
   // Unverändert in src/images/brand/app-store-badge-de.svg und -en.svg.
   officialStoreBadge: true,
 
-  // Bewusst keine E-Mail-Adresse auf der Seite. Kontakt läuft über den App-Support im App Store.
+  // Bewusst keine E-Mail-Adresse auf der Seite. Das Kontaktformular auf der Hilfe-Seite schickt
+  // an diesen Dienst (App-Repo, deploy/kontakt/), nur er kennt das Postfach.
+  contactUrl: 'https://5-222-63-23.sslip.io/kontakt',
   year: new Date().getFullYear(),
 
   languages: ['de', 'en'],
