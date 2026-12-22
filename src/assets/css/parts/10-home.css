@@ -810,7 +810,7 @@ thead .row {
   animation: swap 9s ease-in-out infinite;
 }
 .b-suits {
-  height: 480px;
+  min-height: 480px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -861,6 +861,7 @@ thead .row {
   .b-suits,
   .b-small {
     height: auto;
+    min-height: 0;
     gap: 48px;
   }
 }
@@ -961,7 +962,7 @@ thead .row {
 }
 .final h2 {
   position: relative;
-  font-size: clamp(48px, 9vw, 180px);
+  font-size: clamp(48px, 9vw, 172px);
   line-height: 0.95;
   letter-spacing: -0.055em;
   font-weight: 800;

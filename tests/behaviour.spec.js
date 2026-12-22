@@ -251,3 +251,41 @@ test.describe('Links zu anderen Seiten, wenn der Zeiger beim Klicken wackelt', (
     await expect(page).toHaveURL(/\/en\/support\.html$/);
   });
 });
+
+test('Große Bildschirme: Inhalt höchstens 1600 px breit und bündig mit dem Logo', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'laptop', 'einmal genügt');
+  for (const [width, height] of [
+    [1920, 1080],
+    [2560, 1440],
+    [3440, 1440],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('');
+    const m = await page.evaluate(() => {
+      const box = (s) => document.querySelector(s).getBoundingClientRect();
+      const [logo, title, matrix, grid] = ['.brand', 'h1', '.eq', '.eq-grid'].map(box);
+      return {
+        logo: logo.left,
+        title: title.left,
+        left: matrix.left,
+        width: matrix.width,
+        grid: grid.height,
+      };
+    });
+    expect(m.width).toBeLessThanOrEqual(1600);
+    expect(Math.abs(m.title - m.logo)).toBeLessThanOrEqual(1);
+    expect(Math.abs(m.left - m.logo)).toBeLessThanOrEqual(1);
+    // Die Matrix passt samt Navigation auf den Bildschirm
+    expect(m.grid).toBeLessThan(height - 72);
+    // Schlusszeile bleibt einzeilig, Kacheln einer Reihe sind gleich hoch
+    const rest = await page.evaluate(() => ({
+      lines: document.querySelector('#final-title .sh').getClientRects().length,
+      dark: document.querySelector('.b-dark').offsetHeight,
+      suits: document.querySelector('.b-suits').offsetHeight,
+    }));
+    expect(rest.lines).toBe(1);
+    expect(rest.suits).toBe(rest.dark);
+  }
+});
