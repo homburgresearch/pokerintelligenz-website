@@ -90,6 +90,7 @@ test('Impressum zeigt alle Pflichtangaben', async ({ page }) => {
       await expect(main).toContainText(text);
     }
     await expect(main).toContainText('DE286090716');
-    await expect(main.locator('a[href^="mailto:"]')).toHaveText(/^\S+@\S+\.com$/);
+    await expect(main).toContainText('WhatsApp: @homburg');
+    await expect(main).not.toContainText('gmail');
   }
 });

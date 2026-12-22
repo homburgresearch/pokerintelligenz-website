@@ -406,8 +406,12 @@
   }
 }
 
+.imp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: clamp(16px, 1.6vw, 24px);
+}
 .imp {
-  flex: 1 1 320px;
   min-width: 0;
   padding: clamp(28px, 3.4vw, 56px);
   display: flex;
@@ -425,13 +429,6 @@
   margin-bottom: -12px;
   font-size: 15px;
   font-weight: 600;
-}
-.imp .val a {
-  display: inline-block;
-  margin-block: -8px;
-  padding-block: 8px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 .imp .btn {
   margin-top: auto;

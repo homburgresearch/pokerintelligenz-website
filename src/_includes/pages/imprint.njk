@@ -6,7 +6,7 @@
 </header>
 
 <section class="sec w" aria-label="{{ i.h1 }}">
-  <div class="tiles">
+  <div class="imp-grid">
     <div class="card imp rv">
       <h2 class="eyebrow" style="color:var(--blue)">{{ i.provider }}</h2>
       {% include "legal/address.njk" %}
@@ -15,7 +15,7 @@
     </div>
     <div class="card imp rv">
       <h2 class="eyebrow" style="color:var(--green)">{{ i.contact }}</h2>
-      <p class="val">{{ i.email }}: <span data-mail="{{ site.company.mail | join("|") }}">{{ site.company.mail | join(" [at] ") }}</span><br>WhatsApp: {{ site.company.whatsapp }}</p>
+      <p class="val">WhatsApp: {{ site.company.whatsapp }}</p>
       <a class="btn" href="{{ site.pages.support[lang] }}#{{ "kontakt" if lang == "de" else "contact" }}">{{ i.contactButton }}</a>
     </div>
     <div class="card imp rv">
