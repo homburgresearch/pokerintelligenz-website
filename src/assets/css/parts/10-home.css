@@ -516,7 +516,8 @@
 }
 
 .tools {
-  padding-block: var(--section-s) var(--section-m);
+  /* unten 24 px weniger: So viel Platz hat die Kachelreihe schon selbst */
+  padding-block: var(--section-s) calc(var(--section-m) - 24px);
 }
 .tools-head {
   display: flex;

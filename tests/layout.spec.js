@@ -138,7 +138,12 @@ test('Startseite: gleicher Abstand zwischen den Abschnitten', async ({ page: tab
       const pad = (name, side) =>
         parseFloat(getComputedStyle(document.querySelector(name))[`padding${side}`]);
       const order = ['.tools', '.solver', '.bento', '.pro', '.faq'];
-      return order.slice(1).map((name, i) => pad(order[i], 'Bottom') + pad(name, 'Top'));
+      return order
+        .slice(1)
+        .map(
+          (name, i) =>
+            pad(order[i], 'Bottom') + (i === 0 ? pad('.gal', 'Bottom') : 0) + pad(name, 'Top'),
+        );
     });
     expect(new Set(gaps.map(Math.round)).size, `${gaps} bei ${width} px`).toBe(1);
     // Startbereich: über und unter dem ersten Block gleich viel Luft

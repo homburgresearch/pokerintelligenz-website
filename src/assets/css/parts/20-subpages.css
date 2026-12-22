@@ -1,6 +1,6 @@
 /* ---------- Unterseiten ---------- */
 .page-head {
-  padding-block: var(--section-l) var(--section-s);
+  padding-block: var(--section-l) max(40px, var(--section-s));
 }
 .page-head h1 {
   margin-top: 20px;
