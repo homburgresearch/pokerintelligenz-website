@@ -29,6 +29,7 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 - Navigation ohne App-Store-Knopf. Die Sprachwahl DE/EN ist 40 px hoch, schwarz, mit feinem grauem Rand und Rundung „small“.
 - Alle Abstände im 4er-Raster der App, automatisch geprüft. Die Matrix hat wie in der App 2 px zwischen den Zellen.
 - Startbereich mit iPhone: Text links, Rechner im iPhone rechts mit leichtem blauem Schein, immer ganz sichtbar. Auf iPhone und iPad steht das Foto unter dem Text. Die Matrix folgt direkt darunter.
+- Abstände: „Pro“ und „Fragen“ so weit abgesetzt wie die übrigen Abschnitte, gleiche Abstände unter den Überschriften, Zahl auf dem iPhone näher am Handy, Footer beim Datenschutz angeglichen.
 - Ablauf: gleicher Abstand über und unter dem Handy am Mac.
 - Ablauf: App-Bilder auf dem iPhone deutlich größer. Auf dem iPhone brechen Solver-Tabelle und Starthand-Werte nicht mehr mitten im Wort um.
 - Kacheln einer Reihe: Überschriften und Texte stehen auf einer Höhe (Startseite und Datenschutz).

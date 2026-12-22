@@ -128,3 +128,18 @@ test('Solver-Tabelle und Starthand-Werte brechen nicht mitten im Wort um', async
     }
   }
 });
+
+test('Startseite: gleicher Abstand zwischen den Abschnitten', async ({ page: tab }, info) => {
+  test.skip(info.project.name !== 'desktop', 'einmal genügt');
+  for (const width of [390, 1280, 1792]) {
+    await tab.setViewportSize({ width, height: 1000 });
+    await tab.goto('');
+    const gaps = await tab.evaluate(() => {
+      const pad = (name, side) =>
+        parseFloat(getComputedStyle(document.querySelector(name))[`padding${side}`]);
+      const order = ['.tools', '.solver', '.bento', '.pro', '.faq'];
+      return order.slice(1).map((name, i) => pad(order[i], 'Bottom') + pad(name, 'Top'));
+    });
+    expect(new Set(gaps.map(Math.round)).size, `${gaps} bei ${width} px`).toBe(1);
+  }
+});

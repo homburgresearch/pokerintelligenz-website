@@ -470,6 +470,9 @@
     opacity: 1;
     padding-bottom: 72px;
   }
+  .step:last-child {
+    padding-bottom: 0;
+  }
   .step-img {
     display: block;
     margin-top: 32px;
@@ -487,6 +490,11 @@
 }
 /* Neben dem mitlaufenden Handy: Der Abstand Handy → Zahl sieht so groß aus wie oben
    der Abstand Überschrift → Handy (gemessen an den sichtbaren Kanten). */
+@media (max-width: 900px) {
+  .bignum {
+    padding-top: var(--section-s);
+  }
+}
 @media (min-width: 901px) {
   .flow {
     padding-bottom: 0;
@@ -768,7 +776,7 @@ thead .row {
   padding-block: var(--section-m);
 }
 .bento-grid {
-  margin-top: 72px;
+  margin-top: 52px;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   grid-template-rows: auto auto auto 1fr;
@@ -920,7 +928,7 @@ thead .row {
 }
 
 .pro {
-  padding-block: var(--section-s) var(--section-m);
+  padding-block: var(--section-m);
 }
 .pro-head {
   text-align: center;
@@ -938,7 +946,7 @@ thead .row {
   margin-top: 24px;
 }
 .plans {
-  margin: 72px 0 0;
+  margin: clamp(56px, 4vw, 72px) 0 0;
   display: flex;
   flex-wrap: wrap;
   gap: clamp(16px, 1.6vw, 24px);
@@ -979,7 +987,7 @@ thead .row {
 }
 
 .faq {
-  padding-block: var(--section-s) var(--section-m);
+  padding-block: var(--section-m);
 }
 .faq-grid {
   display: flex;

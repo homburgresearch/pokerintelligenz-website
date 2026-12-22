@@ -136,6 +136,9 @@
   border-top: 0;
   padding-top: 0;
 }
+.legal-body section:last-child {
+  padding-bottom: 0;
+}
 .legal-body p,
 .legal-body li {
   font-size: 17px;
