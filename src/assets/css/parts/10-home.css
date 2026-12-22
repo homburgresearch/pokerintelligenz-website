@@ -485,6 +485,16 @@
   padding-block: var(--section-m) var(--section-l);
   text-align: center;
 }
+/* Neben dem mitlaufenden Handy: Der Abstand Handy → Zahl sieht so groß aus wie oben
+   der Abstand Überschrift → Handy (gemessen an den sichtbaren Kanten). */
+@media (min-width: 901px) {
+  .flow {
+    padding-bottom: 0;
+  }
+  .bignum {
+    padding-top: 68px;
+  }
+}
 .bignum p:first-child {
   font-size: clamp(52px, 15vw, 300px);
   line-height: 0.95;
