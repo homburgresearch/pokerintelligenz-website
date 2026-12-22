@@ -145,7 +145,8 @@
 }
 
 .eq {
-  margin: clamp(56px, 7vw, 88px) 0 0;
+  /* unter dem Startbereich so viel Luft wie darüber */
+  margin: var(--section-l) 0 0;
   background: var(--background);
   border: 1px solid var(--separator);
   border-radius: var(--radius-container);

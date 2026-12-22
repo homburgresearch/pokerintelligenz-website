@@ -141,5 +141,12 @@ test('Startseite: gleicher Abstand zwischen den Abschnitten', async ({ page: tab
       return order.slice(1).map((name, i) => pad(order[i], 'Bottom') + pad(name, 'Top'));
     });
     expect(new Set(gaps.map(Math.round)).size, `${gaps} bei ${width} px`).toBe(1);
+    // Startbereich: über und unter dem ersten Block gleich viel Luft
+    const hero = await tab.evaluate(() => {
+      const box = (name) => document.querySelector(name).getBoundingClientRect();
+      const top = box('.hero-top');
+      return [top.top - box('.hero').top, box('.eq').top - top.bottom];
+    });
+    expect(Math.abs(hero[0] - hero[1]), `Startbereich bei ${width} px`).toBeLessThanOrEqual(1);
   }
 });
