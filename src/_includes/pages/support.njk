@@ -7,11 +7,12 @@
 </header>
 
 <section id="{{ "kontakt" if lang == "de" else "contact" }}" class="sec w" aria-label="{{ s.contactLabel }}">
-  <div class="tiles">
-    <div class="card contact rv">
+  <div class="card contact rv">
+    <div class="contact-info">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#4DA3FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
       <h2>{{ s.contactTitle }}</h2>
       <p class="body" style="max-width:46ch">{{ s.contactText }}</p>
+    </div>
       {#- Versand: modules/contact.js. Ohne JavaScript bleibt der Knopf aus. -#}
       {%- set f = s.form %}
       <form class="contact-form" data-url="{{ site.contactUrl }}" data-texts='{{ { ok: f.ok, send: f.send, sending: f.sending, errors: f.errors } | dump }}' novalidate>
@@ -24,8 +25,7 @@
         <div class="row-btn"><button class="btn" type="submit" disabled>{{ f.send }}</button><p class="small">{{ f.privacy }} <a href="{{ site.pages.privacy[lang] }}#{{ "kontaktformular" if lang == "de" else "contact-form" }}">{{ f.privacyLink }}</a></p></div>
         <noscript><p class="small">{{ f.noscript }}</p></noscript>
       </form>
-    </div>
-    <div class="card tip rv">
+    <div class="tip">
       <p class="eyebrow" style="color:var(--orange)">{{ s.tipLabel }}</p>
       <p>{{ s.tipTitle }}</p>
       <ul>{% for x in s.tipItems %}<li>{{ icons.check("#FF9F0A") }}{{ x }}</li>{% endfor %}</ul>

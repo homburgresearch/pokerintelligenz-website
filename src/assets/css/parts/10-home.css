@@ -149,7 +149,7 @@
   background: var(--background);
   border: 1px solid var(--separator);
   border-radius: var(--radius-container);
-  padding: clamp(16px, 3vw, 56px);
+  padding: clamp(16px, 3.4vw, 56px);
   display: flex;
   flex-wrap: wrap;
   gap: clamp(28px, 4vw, 72px);
@@ -551,7 +551,7 @@
 .tool {
   flex: 0 0 clamp(280px, 27vw, 480px);
   scroll-snap-align: start;
-  padding: clamp(28px, 2.8vw, 40px);
+  padding: var(--card-pad);
   display: flex;
   flex-direction: column;
 }
@@ -628,7 +628,7 @@
   flex: 1 1 480px;
   min-width: 0;
   max-width: 720px;
-  padding: clamp(20px, 3vw, 48px);
+  padding: clamp(20px, 3.4vw, 56px);
 }
 .gto-head {
   display: flex;
@@ -778,7 +778,7 @@ thead .row {
   }
 }
 .bento .card {
-  padding: clamp(28px, 3vw, 44px);
+  padding: var(--card-pad);
   min-width: 0;
 }
 .b-dark {
@@ -893,7 +893,7 @@ thead .row {
 .plan {
   flex: 1 1 380px;
   min-width: 0;
-  padding: clamp(28px, 3.4vw, 56px);
+  padding: var(--card-pad-l);
 }
 .plan-pro {
   background: linear-gradient(160deg, var(--indigo-tint), transparent 60%), var(--background);

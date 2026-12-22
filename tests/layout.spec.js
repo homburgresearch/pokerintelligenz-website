@@ -57,3 +57,21 @@ for (const page of pages) {
     });
   });
 }
+
+test('Kacheln: zwei Innenabstände, Texte großer Kacheln bündig', async ({ page: tab }, info) => {
+  test.skip(info.project.name !== 'desktop', 'einmal genügt');
+  const pads = new Set();
+  for (const { path } of pages) {
+    await tab.goto(path);
+    const found = await tab
+      .locator('.card, .eq')
+      .evaluateAll((cards) => cards.map((c) => getComputedStyle(c).padding));
+    found.forEach((pad) => pads.add(pad));
+  }
+  expect([...pads].sort()).toEqual(['40px', '56px']);
+  // Hilfe: Formular und Solver-Kachel haben dieselben Spalten
+  await tab.goto('support.html');
+  const left = (selector) => tab.locator(selector).evaluate((e) => e.getBoundingClientRect().left);
+  expect(await left('.contact h2')).toBe(await left('.acc h2'));
+  expect(Math.abs((await left('.contact-form')) - (await left('.acc-bars')))).toBeLessThan(1);
+});

@@ -7,6 +7,9 @@
      nur noch der Rand, Navigation, Text und Galerie bleiben bündig. */
   --content-max: 1600px;
   --gutter: max(clamp(20px, 6vw, 160px), calc((100vw - var(--content-max)) / 2));
+  /* Innenabstand der Kacheln: zwei Stufen, damit Texte verschiedener Kacheln bündig stehen */
+  --card-pad: clamp(28px, 3vw, 40px);
+  --card-pad-l: clamp(28px, 3.4vw, 56px);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --font:
     -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue',
