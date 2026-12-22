@@ -29,6 +29,7 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 - Navigation ohne App-Store-Knopf. Die Sprachwahl DE/EN ist 40 px hoch, schwarz, mit feinem grauem Rand und Rundung „small“.
 - Alle Abstände im 4er-Raster der App, automatisch geprüft. Die Matrix hat wie in der App 2 px zwischen den Zellen.
 - Startbereich mit iPhone: Text links, Rechner im iPhone rechts mit leichtem blauem Schein, immer ganz sichtbar. Auf iPhone und iPad steht das Foto unter dem Text. Die Matrix folgt direkt darunter.
+- Impressum: USt-ID direkt hinter dem Doppelpunkt, Kacheln auf jedem breiten Bildschirm als 2×2.
 - Impressum der Homburg GmbH mit Vertretung, Register, USt-ID und Hinweis zur Streitbeilegung (DE und EN); Verantwortliche im Datenschutz ist ebenfalls die GmbH. Kontakt per E-Mail (Pflicht nach § 5 DDG, im Quelltext nur in Teilen), WhatsApp und Formular; WhatsApp ist im Datenschutz erklärt.
 - Kontaktformular auf der Hilfe-Seite (DE und EN) statt des Hinweises auf den App Store, mit Spamschutz ohne Captcha und ohne sichtbare E-Mail-Adresse. Impressum und Datenschutz angepasst.
 - Hilfe (DE und EN): Die Antwort zur Nutzung am Tisch ist dieselbe wie auf der Startseite.

@@ -95,3 +95,15 @@ test('Impressum zeigt alle Pflichtangaben', async ({ page }) => {
     await expect(main.locator('a[href^="mailto:"]')).toHaveText(/^\S+@\S+\.com$/);
   }
 });
+
+test('Impressum: vier Kacheln als 2×2, auf jedem breiten Bildschirm', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'einmal genügt');
+  for (const width of [1100, 1440, 1792, 2560]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto('impressum.html');
+    const rows = await page.locator('.imp').evaluateAll((cards) => cards.map((c) => c.offsetTop));
+    expect(rows[0]).toBe(rows[1]);
+    expect(rows[2]).toBe(rows[3]);
+    expect(rows[2]).toBeGreaterThan(rows[0]);
+  }
+});

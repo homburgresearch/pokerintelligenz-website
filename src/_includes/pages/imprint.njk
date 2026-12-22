@@ -22,7 +22,7 @@
       <h2 class="eyebrow" style="color:var(--indigo)">{{ i.register }}</h2>
       <p class="val">{% for x in i.registerItems %}{{ x }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
       <h3 class="imp-sub">{{ i.vat }}</h3>
-      <p class="val">{{ i.vatText }}<br>{{ site.company.vatId }}</p>
+      <p class="val">{{ i.vatText }}&nbsp;{{ site.company.vatId }}</p>
     </div>
     <div class="card imp rv">
       <h2 class="eyebrow" style="color:var(--orange)">{{ i.dispute }}</h2>
