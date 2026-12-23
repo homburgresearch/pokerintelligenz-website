@@ -234,3 +234,17 @@ test('Solver: Die drei Kennzahlen stehen am Mac nebeneinander', async ({ page: t
       expect(new Set(tops).size, `${path || 'start'} bei ${width} px`).toBe(1);
     }
 });
+
+test('Pro: Überschrift, Satz und erstes Board beginnen an derselben Kante', async ({
+  page: tab,
+}) => {
+  for (const path of ['', 'en/']) {
+    await tab.goto(path);
+    const [title, lead, ...plans] = await tab
+      .locator('#pro-title, .pro-head .lead, .plan')
+      .evaluateAll((list) => list.map((item) => item.getBoundingClientRect().left));
+    const board = Math.min(...plans);
+    expect(Math.abs(title - board)).toBeLessThanOrEqual(1);
+    expect(Math.abs(lead - board)).toBeLessThanOrEqual(1);
+  }
+});
