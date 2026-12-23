@@ -15,7 +15,7 @@
 }
 @keyframes lit {
   from {
-    color: var(--surface);
+    color: var(--raised);
   }
 }
 @keyframes swap {

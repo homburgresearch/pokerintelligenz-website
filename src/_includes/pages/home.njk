@@ -5,8 +5,8 @@
 {%- set stepGlow = ["var(--blue-tint)", "var(--indigo-tint)", "var(--orange-tint)"] -%}
 {%- set stepColor = ["var(--blue)", "var(--indigo)", "var(--orange)"] -%}
 {%- set toolColor = ["var(--blue)", "var(--green)", "var(--orange)", "var(--red)", "var(--indigo)"] -%}
-{%- set actionColor = ["#4DA3FF", "#8E8CFF", "#FF9F0A"] -%}
-{%- set smallColor = ["#FFFFFF", "#FF9F0A", "#32D74B"] -%}
+{%- set actionColor = ["var(--blue)", "var(--indigo)", "var(--orange)"] -%}
+{%- set smallColor = ["var(--text)", "var(--orange)", "var(--green)"] -%}
 {%- set dec = "," if lang == "de" else "." -%}
 {#- Deutsch „30 %“ mit Abstand, Englisch „30%“ ohne, wie in der App -#}
 {%- set pct = " %" if lang == "de" else "%" -%}
@@ -134,7 +134,7 @@
     <div class="gto card rv">
       <div class="gto-head"><p>{{ h.solver.cardTitle }}</p><span class="tag">{{ h.solver.solved }}</span></div>
       <div class="board">{{ icons.card("A", "h", "#E0201A", "", cardName("A", "h")) }}{{ icons.card("7", "c", "#000000", "", cardName("7", "c")) }}{{ icons.card("2", "d", "#E0201A", "", cardName("2", "d")) }}<span class="small">{{ h.solver.boardNote }}</span></div>
-      <div class="mix gr" aria-hidden="true"><i style="flex:13.2;background:#4DA3FF"></i><i style="flex:34.6;background:#8E8CFF"></i><i style="flex:52.2;background:#FF9F0A"></i></div>
+      <div class="mix gr" aria-hidden="true"><i style="flex:13.2;background:{{ actionColor[0] }}"></i><i style="flex:34.6;background:{{ actionColor[1] }}"></i><i style="flex:52.2;background:{{ actionColor[2] }}"></i></div>
       <table class="rows num">
         <caption class="sr">{{ h.solver.tableLabel }}</caption>
         <thead><tr class="row"><th scope="col">{{ h.solver.colAction }}</th><th scope="col">{{ h.solver.colEv }}</th><th scope="col">{{ h.solver.colFreq }}</th></tr></thead>

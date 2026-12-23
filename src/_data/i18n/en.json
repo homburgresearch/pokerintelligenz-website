@@ -69,7 +69,7 @@
     "badge": "Progress by area",
     "h1a": "Poker.",
     "h1b": "Calculated.",
-    "leadA": "Your gut bluffs. The numbers in your pocket don't.",
+    "leadA": "Your gut bluffs. The numbers in your pocket don’t.",
     "leadB": "Log every hand and check it against GTO.",
     "heroAlt": "Calculator with ace-king of hearts and 76.3% equity",
     "how": "How it works",
@@ -82,7 +82,7 @@
       "rank": "Rank of 169",
       "combos": "of 1,326 combinations",
       "prob": "Chance of being dealt it",
-      "hint": "Hover over a hand or tap it. Numbers don't guess.",
+      "hint": "Hover over a hand or tap it. Numbers don’t guess.",
       "note": "Every value from 40,000 simulated boards."
     },
     "statementLabel": "The idea",
@@ -131,14 +131,14 @@
       "items": [
         {
           "label": "Sessions",
-          "title": "Your hands\ndon't lie.",
+          "title": "Your hands\ndon’t lie.",
           "text": "Cards, board or just a note. The rest comes later.",
           "image": "sessions",
           "alt": "A session with three logged hands and one missing board"
         },
         {
           "label": "Calculator",
-          "title": "Calculate,\ndon't guess.",
+          "title": "Calculate,\ndon’t guess.",
           "text": "Against one opponent or the whole table. Ranges instead of wishful thinking.",
           "image": "rechner",
           "alt": "Calculator with ace-king of hearts and 76.3% equity"
@@ -211,7 +211,7 @@
         {
           "big": "Offline",
           "title": "Works without a connection.",
-          "text": "No signal in the casino? Doesn't matter. Calculator, trainer and sessions keep running. Only the solver has to be online."
+          "text": "No signal in the casino? Doesn’t matter. Calculator, trainer and sessions keep running. Only the solver has to be online."
         },
         {
           "big": "No login",

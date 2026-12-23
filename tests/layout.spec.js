@@ -221,3 +221,16 @@ test('Kostenlos und Pro: Boards und Texte bündig, Karten im Maß der App', asyn
         plans[0].texts.forEach((text, i) => expect(text.y, where).toBe(plans[1].texts[i].y));
     }
 });
+
+test('Solver: Die drei Kennzahlen stehen am Mac nebeneinander', async ({ page: tab }, info) => {
+  test.skip(info.project.name !== 'desktop', 'einmal genügt');
+  for (const path of ['', 'en/'])
+    for (const width of [768, 1024, 1280, 1440, 1792]) {
+      await tab.setViewportSize({ width, height: 900 });
+      await tab.goto(path);
+      const tops = await tab
+        .locator('.kpis > div')
+        .evaluateAll((list) => list.map((item) => item.offsetTop));
+      expect(new Set(tops).size, `${path || 'start'} bei ${width} px`).toBe(1);
+    }
+});

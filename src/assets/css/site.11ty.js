@@ -13,5 +13,9 @@ export function render() {
     .filter((f) => f.endsWith('.css'))
     .sort()
     .map((f) => `/* ${f} */\n${readFileSync(new URL(f, dir), 'utf8')}`);
-  return [rootCss(), ...parts].join('\n');
+  // Kommentare sind für uns, nicht für den Browser
+  return [rootCss(), ...parts]
+    .join('\n')
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\n\s*\n/g, '\n');
 }

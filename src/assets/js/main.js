@@ -17,8 +17,6 @@ const modules = [
   ['contact', 'initContact'],
   ['mail', 'initMail'],
 ];
-// Messanzeige nur mit ?debug in der Adresse
-if (/[?&]debug\b/.test(window.location.search)) modules.unshift(['debug', 'initDebug']);
 
 async function load(name, attempt = 1) {
   try {

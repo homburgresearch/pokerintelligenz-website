@@ -215,6 +215,10 @@
   flex-direction: column;
   gap: 24px;
 }
+.eq-top {
+  display: grid;
+  gap: 16px;
+}
 .eq-hand {
   display: flex;
   align-items: center;
@@ -633,9 +637,16 @@
 }
 .kpis {
   margin-top: 44px;
-  display: flex;
-  gap: 24px 56px;
-  flex-wrap: wrap;
+  display: grid;
+  /* Immer alle drei nebeneinander, auf schmalen Bildschirmen untereinander */
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 24px clamp(24px, 3vw, 56px);
+}
+@media (max-width: 600px) {
+  .kpis {
+    grid-template-columns: auto;
+  }
 }
 .kpis b {
   display: block;
@@ -645,6 +656,7 @@
   line-height: 1.1;
 }
 .kpis span {
+  text-wrap: balance;
   display: block;
   margin-top: 4px;
   font-size: 15px;
@@ -897,6 +909,7 @@ thead .row {
   font-size: 16px;
 }
 .b-small h3 {
+  text-wrap: balance;
   font-size: 26px;
   letter-spacing: -0.025em;
   font-weight: 700;

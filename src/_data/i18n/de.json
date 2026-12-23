@@ -72,7 +72,7 @@
     "leadA": "Dein Bauchgefühl blufft. Die Zahlen in deiner Hosentasche nicht.",
     "leadB": "Notier jede Hand und prüf sie gegen GTO.",
     "heroAlt": "Rechner mit Ass-König in Herz und 76,3 % Gewinnchance",
-    "how": "So funktioniert's",
+    "how": "So funktioniert’s",
     "matrix": {
       "label": "Alle 169 Starthände, eingefärbt nach Gewinnchance",
       "percentWord": "Prozent",
@@ -270,8 +270,8 @@
       ]
     },
     "final": {
-      "h2a": "Hör auf zu raten.",
-      "h2b": "Fang an zu rechnen.",
+      "h2a": "Hör auf zu raten.",
+      "h2b": "Fang an zu rechnen.",
       "meta": "iPhone · iOS 17 oder neuer · Deutsch und Englisch"
     }
   },

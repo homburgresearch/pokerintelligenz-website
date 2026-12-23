@@ -8,9 +8,6 @@ import { reducedMotion } from './motion.js';
 const GAP = 16;
 let running = 0;
 
-// Für die Messanzeige (?debug in der Adresse, modules/debug.js). Ohne sie passiert nichts.
-const log = (text) => window.dispatchEvent(new CustomEvent('pi-debug', { detail: text }));
-
 function navHeight() {
   return document.querySelector('.nav')?.getBoundingClientRect().height ?? 0;
 }
@@ -29,27 +26,17 @@ function animateTo(getTop) {
   const distance = Math.abs(getTop() - start);
   const duration = Math.min(1100, 450 + distance / 8);
   const begin = performance.now();
-  log(
-    `Sprung startet ${Math.round(start)} → ${Math.round(getTop())} in ${Math.round(duration)} ms`,
-  );
   const step = (now) => {
-    if (id !== running) {
-      log(`Sprung abgebrochen bei ${Math.round(window.scrollY)}`);
-      return; // ein neuer Sprung hat übernommen oder jemand scrollt selbst
-    }
+    if (id !== running) return; // ein neuer Sprung hat übernommen oder jemand scrollt selbst
     const t = Math.min(1, (now - begin) / duration);
     window.scrollTo({ top: start + (getTop() - start) * ease(t), behavior: 'instant' });
     if (t < 1) requestAnimationFrame(step);
-    else log(`Sprung fertig: ${Math.round(window.scrollY)} (Ziel ${Math.round(getTop())})`);
   };
   requestAnimationFrame(step);
 }
 
 function scrollToId(id, smooth) {
   const target = id && document.getElementById(id);
-  log(
-    `Ziel #${id}: ${target ? 'gefunden' : 'fehlt'}${smooth && reducedMotion.matches ? ', Bewegung reduziert' : ''}`,
-  );
   if (!target) return false;
   if (smooth && !reducedMotion.matches) animateTo(() => targetTop(target));
   else window.scrollTo({ top: targetTop(target), behavior: 'instant' });
@@ -74,14 +61,11 @@ window.addEventListener(
   'touchstart',
   () => {
     running++;
-    log('touchstart: laufender Sprung gestoppt');
   },
   { passive: true },
 );
 window.addEventListener('keydown', (event) => {
-  if (!SCROLL_KEYS.has(event.key)) return;
-  running++;
-  log(`Taste ${event.key}: laufender Sprung gestoppt`);
+  if (SCROLL_KEYS.has(event.key)) running++;
 });
 
 // Link zu einem Abschnitt derselben Seite, sonst null
@@ -97,13 +81,12 @@ function sectionLink(node) {
 export function initAnchors() {
   let lastFollowed = { link: null, time: 0 };
 
-  const follow = (link, how) => {
+  const follow = (link) => {
     // Drücken-Loslassen und der Klick danach melden denselben Sprung: nur einmal ausführen
     const now = performance.now();
     if (lastFollowed.link === link && now - lastFollowed.time < 600) return true;
     const hash = new URL(link.href, window.location.href).hash;
     const id = decodeURIComponent(hash.slice(1));
-    log(`Sprung über ${how}`);
     if (!scrollToId(id, true)) return false;
     lastFollowed = { link, time: now };
     if (window.location.hash !== hash) history.pushState(null, '', hash);
@@ -124,7 +107,7 @@ export function initAnchors() {
     (event) => {
       if (!plain(event)) return;
       const link = sectionLink(event.target);
-      if (link && follow(link, 'click')) event.preventDefault();
+      if (link && follow(link)) event.preventDefault();
     },
     true,
   );
@@ -147,14 +130,11 @@ export function initAnchors() {
     pressed = null;
     if (!link || linkAt(event.target) !== link) return;
     if (sectionLink(link)) {
-      follow(link, event.type);
+      follow(link);
       return;
     }
     clearTimeout(missingClick);
-    missingClick = setTimeout(() => {
-      log('Kein click von Chrome, Link wird selbst geöffnet');
-      link.click();
-    }, 80);
+    missingClick = setTimeout(() => link.click(), 80);
   };
   window.addEventListener('pointerdown', press, true);
   window.addEventListener('mousedown', press, true);
@@ -165,9 +145,7 @@ export function initAnchors() {
   window.addEventListener(
     'dragstart',
     (event) => {
-      if (!linkAt(event.target)) return;
-      event.preventDefault();
-      log('Ziehen eines Links verhindert');
+      if (linkAt(event.target)) event.preventDefault();
     },
     true,
   );
