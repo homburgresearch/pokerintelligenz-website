@@ -154,18 +154,6 @@
   flex-direction: column;
   gap: 12px;
 }
-.legal-body li {
-  display: flex;
-  gap: 16px;
-}
-.legal-body li::before {
-  content: '';
-  flex: 0 0 6px;
-  height: 6px;
-  margin-top: 12px;
-  border-radius: var(--radius-capsule);
-  background: var(--green);
-}
 .legal-body strong {
   color: var(--text);
   font-weight: 600;
