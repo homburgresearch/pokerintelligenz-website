@@ -935,23 +935,15 @@ thead .row {
 .pro-head {
   text-align: center;
 }
-.outline-tag {
-  display: inline-block;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--indigo);
-  border: 1px solid var(--indigo-light);
-  padding: 8px 16px;
-  border-radius: var(--radius-capsule);
-}
-.pro-head h2 {
+.pro-head .lead {
   margin-top: 24px;
+  text-wrap: balance;
 }
 .plans {
   margin: clamp(56px, 4vw, 72px) 0 0;
   display: grid;
-  /* Beide Boards stehen mittig unter der Überschrift, höchstens 1,25-fach so groß wie in der App */
-  grid-template-columns: repeat(2, minmax(0, 450px));
+  /* Beide Boards stehen mittig unter der Überschrift, höchstens so groß wie in der App */
+  grid-template-columns: repeat(2, minmax(0, 360px));
   justify-content: center;
   gap: clamp(48px, 9vw, 160px);
 }
@@ -1017,9 +1009,10 @@ thead .row {
   background: var(--indigo);
 }
 .plan h3 {
-  margin-top: clamp(36px, 3vw, 48px);
+  margin-top: 36px;
   font-size: 20px;
   font-weight: 600;
+  color: var(--green);
 }
 .plan-pro h3 {
   color: var(--indigo-hc);
@@ -1028,7 +1021,7 @@ thead .row {
   margin-top: 12px;
   /* Die Ziffern bringen links etwas Luft mit: ausgleichen, damit sie bündig stehen */
   text-indent: -0.03em;
-  font-size: clamp(52px, 5vw, 88px);
+  font-size: clamp(52px, 3.2vw, 56px);
   font-weight: 700;
   letter-spacing: -0.045em;
   line-height: 1;
@@ -1041,9 +1034,9 @@ thead .row {
   letter-spacing: 0;
 }
 .plan-text {
-  margin-top: 20px;
+  margin-top: 16px;
   max-width: 38ch;
-  font-size: clamp(17px, 1.1vw, 19px);
+  font-size: 17px;
   line-height: 1.5;
   color: var(--text-secondary);
 }
@@ -1054,7 +1047,7 @@ thead .row {
 }
 @media (max-width: 800px) {
   .plans {
-    grid-template-columns: minmax(0, 450px);
+    grid-template-columns: minmax(0, 360px);
     gap: 72px;
   }
 }

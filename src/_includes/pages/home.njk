@@ -172,8 +172,8 @@
 <section class="pro w" aria-labelledby="pro-title">
   <span id="pro" class="anchor" aria-hidden="true"></span>
   <div class="pro-head rv">
-    <span class="outline-tag">{{ h.pro.tag }}</span>
-    <h2 id="pro-title" class="h2">{{ h.pro.h2a }}<br><span class="sh">{{ h.pro.h2b }}</span></h2>
+    <h2 id="pro-title" class="h2"><span class="sh">{{ h.pro.h2 }}</span></h2>
+    <p class="lead">{{ h.pro.lead }}</p>
   </div>
   <div class="plans">
     {%- for plan in [h.pro.free, h.pro.plus] %}

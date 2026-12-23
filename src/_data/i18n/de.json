@@ -221,9 +221,8 @@
       ]
     },
     "pro": {
-      "tag": "Ab Version 1.1",
-      "h2a": "Besser werden kostet nichts.",
-      "h2b": "Mit Pro wird der Flop kein Flop.",
+      "h2": "Schluss mit Flops.",
+      "lead": "Besser werden kostet nichts. Mit Pro wird der Flop kein Flop.",
       "free": {
         "name": "Kostenlos",
         "price": "0,00 €",
