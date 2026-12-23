@@ -208,6 +208,11 @@ test('Kostenlos und Pro: Boards und Texte bündig, Karten im Maß der App', asyn
           expect(Math.abs(card.w / card.h - 64 / 72), where).toBeLessThan(0.02);
         }
       }
+      // Zusammen stehen die Boards genau in der Mitte der Seite
+      const [first, last] = [plans[0].box, plans.at(-1).box];
+      const middle = (first.x + last.x + last.w) / 2;
+      const page = await tab.evaluate(() => document.documentElement.clientWidth / 2);
+      expect(Math.abs(middle - page), where).toBeLessThanOrEqual(1);
       if (width > 800)
         plans[0].texts.forEach((text, i) => expect(text.y, where).toBe(plans[1].texts[i].y));
     }
