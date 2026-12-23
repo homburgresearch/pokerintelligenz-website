@@ -1045,6 +1045,12 @@ thead .row {
   color: var(--text);
   font-weight: 600;
 }
+/* Nebeneinander steht Pro links und Kostenlos rechts, untereinander kommt Kostenlos zuerst */
+@media (min-width: 801px) {
+  .plan-pro {
+    order: -1;
+  }
+}
 @media (max-width: 800px) {
   .plans {
     grid-template-columns: minmax(0, 360px);
