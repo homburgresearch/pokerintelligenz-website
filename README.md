@@ -46,6 +46,7 @@ pokerintelligenz-website/
 │   ├── workflows/
 │   │   ├── ci.yml              Prüfung bei jedem Push und Pull Request
 │   │   ├── deploy.yml          Veröffentlichung auf GitHub Pages (main)
+│   │   ├── codeql.yml          Suche nach Sicherheitslücken, bei jeder Änderung und wöchentlich
 │   │   ├── lighthouse.yml      Wöchentliche Messung
 │   │   └── live.yml            Wöchentliche Prüfung der Seite im Netz
 │   ├── ISSUE_TEMPLATE/         Vorlagen für Fehler und Änderungen
