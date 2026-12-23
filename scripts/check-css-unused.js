@@ -35,7 +35,7 @@ for (const file of cssFiles) {
   );
   for (const name of classes) {
     count++;
-    const used = new RegExp(`(^|[^\\w-])${name.replace(/-/g, '\\-')}($|[^\\w-])`).test(sources);
+    const used = new RegExp(`(^|[^\\w-])${name}($|[^\\w-])`).test(sources);
     if (!used) unused.push(`${file}: .${name}`);
   }
 }

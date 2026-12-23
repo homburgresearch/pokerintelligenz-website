@@ -54,11 +54,11 @@ export default function (eleventyConfig) {
     },
   );
 
-  // Inhaltsverzeichnis aus <h3 id="…">Titel</h3> eines Rechtstextes
+  // Inhaltsverzeichnis aus <h3 id="…">Titel</h3> eines Rechtstextes (Titel ohne weitere Tags)
   eleventyConfig.addFilter('toc', (html) =>
     [...String(html).matchAll(/<h3 id="([^"]+)"[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => ({
       id: m[1],
-      title: m[2].replace(/<[^>]+>/g, '').trim(),
+      title: m[2].trim(),
     })),
   );
 
