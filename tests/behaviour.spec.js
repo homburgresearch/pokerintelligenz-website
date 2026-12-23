@@ -2,18 +2,52 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Adressen', () => {
-  // Diese Adressen sind in der App und in App Store Connect hinterlegt.
-  for (const path of ['', 'support.html', 'datenschutz.html', 'impressum.html']) {
+  // Saubere Adressen und die früheren mit .html, auf die App und App Store Connect zeigen können
+  for (const path of [
+    '',
+    'hilfe',
+    'datenschutz',
+    'impressum',
+    'support.html',
+    'datenschutz.html',
+    'impressum.html',
+    'en/support.html',
+    'en/privacy.html',
+    'en/legal-notice.html',
+  ]) {
     test(`/${path} antwortet`, async ({ request }) => {
       expect((await request.get(path)).status()).toBe(200);
     });
   }
 
+  test('Kein Link auf der Seite endet auf .html', async ({ page }, info) => {
+    test.skip(info.project.name !== 'laptop', 'einmal genügt');
+    for (const path of [
+      '',
+      'hilfe',
+      'datenschutz',
+      'impressum',
+      'en/',
+      'en/support',
+      'en/privacy',
+    ]) {
+      await page.goto(path);
+      await expect(page.locator('a[href*=".html"]')).toHaveCount(0);
+    }
+  });
+
+  test('/support führt mit Anker auf /hilfe', async ({ page }) => {
+    await page.goto('support.html#kontakt');
+    await expect(page).toHaveURL(/\/hilfe#kontakt$/);
+    await page.goto('support');
+    await expect(page).toHaveURL(/\/hilfe$/);
+  });
+
   test('#english führt auf die englische Seite', async ({ page }) => {
     await page.goto('support.html#english');
-    await expect(page).toHaveURL(/\/en\/support\.html$/);
+    await expect(page).toHaveURL(/\/en\/support$/);
     await page.goto('datenschutz.html#english');
-    await expect(page).toHaveURL(/\/en\/privacy\.html$/);
+    await expect(page).toHaveURL(/\/en\/privacy$/);
   });
 
   test('unbekannte Seite zeigt 404', async ({ request }) => {
@@ -23,9 +57,9 @@ test.describe('Adressen', () => {
 
 test('Sprachwechsel verlinkt die passende Seite', async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop', 'einmal genügt');
-  await page.goto('datenschutz.html');
+  await page.goto('datenschutz');
   await page.locator('.seg a[hreflang="en"]').click();
-  await expect(page).toHaveURL(/\/en\/privacy\.html$/);
+  await expect(page).toHaveURL(/\/en\/privacy$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
@@ -216,11 +250,11 @@ test.describe('Sprünge zu Abschnitten', () => {
 
 test.describe('Links zu anderen Seiten, wenn der Zeiger beim Klicken wackelt', () => {
   const cases = [
-    ['Support', 'en/', '.nav-links a[href$="support.html"]', /\/en\/support\.html$/],
-    ['Sprache DE', 'en/', '.seg a[hreflang="de"]', /pokerintelligenz-website\/$/],
-    ['Tools von der Hilfe aus', 'en/support.html', '.nav-links a[href$="#tools"]', /\/en\/#tools$/],
-    ['Logo', 'en/support.html', '.brand', /\/en\/$/],
-    ['Datenschutz im Footer', 'en/', '.foot a[href$="privacy.html"]', /\/en\/privacy\.html$/],
+    ['Support', 'en/', '.nav-links a[href$="/support"]', /\/en\/support$/],
+    ['Sprache DE', 'en/', '.seg a[hreflang="de"]', /localhost:\d+\/$/],
+    ['Tools von der Hilfe aus', 'en/support', '.nav-links a[href$="#tools"]', /\/en\/#tools$/],
+    ['Logo', 'en/support', '.brand', /\/en\/$/],
+    ['Datenschutz im Footer', 'en/', '.foot a[href$="/privacy"]', /\/en\/privacy$/],
   ];
   for (const [name, from, selector, target] of cases) {
     test(name, async ({ page }, info) => {
@@ -242,7 +276,7 @@ test.describe('Links zu anderen Seiten, wenn der Zeiger beim Klicken wackelt', (
   test('fehlt der click ganz, öffnet das Loslassen den Link', async ({ page }, info) => {
     test.skip(info.project.name !== 'laptop', 'einmal genügt');
     await page.goto('en/');
-    const support = page.locator('.nav-links a[href$="support.html"]');
+    const support = page.locator('.nav-links a[href$="/support"]');
     // Die Module laden nach der Seite: warten, bis anchors.js die Links übernommen hat
     await expect(support).toHaveAttribute('draggable', 'false');
     // Nur Drücken und Loslassen melden, wie in der Messung am Mac, ohne click
@@ -251,7 +285,7 @@ test.describe('Links zu anderen Seiten, wenn der Zeiger beim Klicken wackelt', (
       link.dispatchEvent(new PointerEvent('pointerdown', options));
       link.dispatchEvent(new PointerEvent('pointerup', options));
     });
-    await expect(page).toHaveURL(/\/en\/support\.html$/);
+    await expect(page).toHaveURL(/\/en\/support$/);
   });
 });
 

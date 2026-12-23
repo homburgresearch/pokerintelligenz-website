@@ -1,0 +1,23 @@
+---
+pagination:
+  data: site.redirects
+  size: 1
+  alias: entry
+permalink: "{{ entry.from }}"
+eleventyExcludeFromCollections: true
+---
+{#- GitHub Pages kennt keine Weiterleitungen auf dem Server. Der Anker (#…) bleibt erhalten. -#}
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Poker Intelligenz</title>
+    <link rel="canonical" href="{{ site.url }}{{ entry.to }}">
+    <script>location.replace("{{ entry.to | url }}" + location.hash);</script>
+    <meta http-equiv="refresh" content="0; url={{ entry.to | url }}">
+  </head>
+  <body>
+    <p><a href="{{ entry.to }}">{{ site.url }}{{ entry.to }}</a></p>
+  </body>
+</html>

@@ -70,7 +70,7 @@ test('Kacheln: zwei Innenabstände, Texte großer Kacheln bündig', async ({ pag
   }
   expect([...pads].sort()).toEqual(['40px', '56px']);
   // Hilfe: Formular und Solver-Kachel haben dieselben Spalten
-  await tab.goto('support.html');
+  await tab.goto('hilfe');
   const left = (selector) => tab.locator(selector).evaluate((e) => e.getBoundingClientRect().left);
   expect(await left('.contact h2')).toBe(await left('.acc h2'));
   expect(Math.abs((await left('.contact-form')) - (await left('.acc-bars')))).toBeLessThan(1);
@@ -83,8 +83,8 @@ test('Kacheln einer Reihe: Überschriften und Texte auf einer Höhe', async ({ p
     for (const [path, card, parts] of [
       ['', '.b-suits, .b-small', ['h3', '.body']],
       ['en/', '.b-suits, .b-small', ['h3', '.body']],
-      ['datenschutz.html', '.tile', ['p:last-child']],
-      ['en/privacy.html', '.tile', ['p:last-child']],
+      ['datenschutz', '.tile', ['p:last-child']],
+      ['en/privacy', '.tile', ['p:last-child']],
     ]) {
       await tab.goto(path);
       const uneven = await tab.locator(card).evaluateAll((cards, names) => {
@@ -158,7 +158,7 @@ test('Startseite: gleicher Abstand zwischen den Abschnitten', async ({ page: tab
 
 test('Hilfe: Überschrift mit einem Satz je Zeile', async ({ page: tab }, info) => {
   test.skip(info.project.name !== 'desktop', 'einmal genügt');
-  for (const path of ['support.html', 'en/support.html'])
+  for (const path of ['hilfe', 'en/support'])
     for (const width of [320, 375, 390, 820, 1280, 1792, 2560]) {
       await tab.setViewportSize({ width, height: 900 });
       await tab.goto(path);

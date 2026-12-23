@@ -4,10 +4,10 @@
       "startServerCommand": "node scripts/serve.js",
       "startServerReadyPattern": "localhost",
       "url": [
-        "http://localhost:8080/pokerintelligenz-website/",
-        "http://localhost:8080/pokerintelligenz-website/en/",
-        "http://localhost:8080/pokerintelligenz-website/support.html",
-        "http://localhost:8080/pokerintelligenz-website/datenschutz.html"
+        "http://localhost:8080/",
+        "http://localhost:8080/en/",
+        "http://localhost:8080/hilfe",
+        "http://localhost:8080/datenschutz"
       ],
       "numberOfRuns": 1,
       "settings": { "chromeFlags": "--no-sandbox --headless" }

@@ -4,8 +4,8 @@ import Image from '@11ty/eleventy-img';
 import { HtmlBasePlugin } from '@11ty/eleventy';
 import { web } from './scripts/lib/tokens.js';
 
-// Unterordner auf GitHub Pages. Bei eigener Domain: PATH_PREFIX=/ setzen.
-const PATH_PREFIX = process.env.PATH_PREFIX ?? '/pokerintelligenz-website/';
+// Die Seite liegt direkt unter der Domain. Für einen Unterordner: PATH_PREFIX=/ordner/ setzen.
+const PATH_PREFIX = process.env.PATH_PREFIX ?? '/';
 
 const SCREENSHOT_DIR = 'src/images/screenshots';
 

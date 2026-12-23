@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 8080;
-const PREFIX = process.env.PATH_PREFIX ?? '/pokerintelligenz-website/';
+const PREFIX = process.env.PATH_PREFIX ?? '/';
 
 // Geräte, auf denen jede Seite geprüft wird
 const viewports = [

@@ -1,8 +1,7 @@
 // Zentrale Einstellungen der Webseite. Änderungen hier wirken auf allen Seiten.
 export default {
-  // Öffentliche Adresse ohne Schrägstrich am Ende. Bei eigener Domain hier ändern
-  // und in eleventy.config.js PATH_PREFIX auf "/" setzen.
-  url: process.env.SITE_URL || 'https://homburgresearch.github.io/pokerintelligenz-website',
+  // Öffentliche Adresse ohne Schrägstrich am Ende
+  url: process.env.SITE_URL || 'https://pokerintelligenz.com',
 
   // Link zur App im App Store. Ohne Ländercode leitet Apple in den Store des Besuchers.
   // Die ID steht auch in der App (ReviewPrompt.swift).
@@ -26,12 +25,15 @@ export default {
   defaultLanguage: 'de',
 
   // Jede Seite in jeder Sprache. Der Schlüssel steht in den Seiten als "page_key".
-  // Die deutschen Adressen sind in der App und in App Store Connect hinterlegt
-  // und dürfen sich nicht ändern.
+  // Adressen ohne .html: GitHub Pages liefert hilfe.html auch unter /hilfe aus, die Fassung
+  // mit .html geht also weiter. Wird eine Adresse umbenannt, kommt die alte unter redirects.
   pages: {
     home: { de: '/', en: '/en/' },
-    support: { de: '/support.html', en: '/en/support.html' },
-    privacy: { de: '/datenschutz.html', en: '/en/privacy.html' },
-    imprint: { de: '/impressum.html', en: '/en/legal-notice.html' },
+    support: { de: '/hilfe', en: '/en/support' },
+    privacy: { de: '/datenschutz', en: '/en/privacy' },
+    imprint: { de: '/impressum', en: '/en/legal-notice' },
   },
+
+  // Frühere Adressen, die weiter funktionieren müssen (src/redirects.njk)
+  redirects: [{ from: '/support.html', to: '/hilfe' }],
 };

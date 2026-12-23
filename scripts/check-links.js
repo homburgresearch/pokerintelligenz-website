@@ -4,7 +4,7 @@ import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 
 const ROOT = path.resolve('_site');
-const PREFIX = (process.env.PATH_PREFIX || '/pokerintelligenz-website/').replace(/\/?$/, '/');
+const PREFIX = (process.env.PATH_PREFIX || '/').replace(/\/?$/, '/');
 
 async function htmlFiles(dir) {
   const out = [];
@@ -68,6 +68,8 @@ for (const file of files) {
       let rel = rawPath.slice(PREFIX.length);
       if (rel === '' || rel.endsWith('/')) rel += 'index.html';
       target = path.join(ROOT, rel);
+      // Adressen ohne Endung wie /hilfe liefert GitHub Pages aus hilfe.html
+      if (!path.extname(rel)) target += '.html';
       if (!(await exists(target))) {
         errors.push(`${pageUrl}: ${ref} (Datei fehlt)`);
         continue;

@@ -3,6 +3,7 @@
   "rules": {
     "no-inline-style": "off",
     "long-title": "off",
+    "void-style": "off",
     "attribute-boolean-style": "off",
     "no-trailing-whitespace": "off",
     "prefer-native-element": [

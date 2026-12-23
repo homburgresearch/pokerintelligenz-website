@@ -18,7 +18,7 @@ npm ci
 npm start
 ```
 
-Die Seite läuft dann unter `http://localhost:8080/pokerintelligenz-website/` und lädt bei jeder Änderung neu.
+Die Seite läuft dann unter `http://localhost:8080/` und lädt bei jeder Änderung neu.
 
 ## Befehle
 
@@ -84,7 +84,7 @@ pokerintelligenz-website/
 │   │   └── social/             Vorschaubilder für geteilte Links
 │   ├── de/                     Deutsche Seiten (Adressen ohne Sprachkürzel)
 │   ├── en/                     Englische Seiten unter /en/
-│   ├── 404.njk  robots.njk  sitemap.njk
+│   ├── 404.njk  redirects.njk  robots.njk  sitemap.njk
 ├── tests/                      Playwright-Tests
 ├── eleventy.config.js
 └── package.json
@@ -124,16 +124,13 @@ Jeder Push auf `main` baut, prüft und veröffentlicht die Seite. Schlägt eine 
 
 Einmalig in GitHub einstellen: **Settings → Pages → Source: GitHub Actions**.
 
-### Eigene Domain
+### Domain
 
-1. In `eleventy.config.js` ist der Pfad-Präfix über `PATH_PREFIX` steuerbar. Für eine eigene Domain gilt `/`.
-2. In `site.js` die `url` anpassen, oder `SITE_URL` setzen.
-3. Datei `src/CNAME` mit der Domain anlegen und als Passthrough kopieren.
-4. Domain unter Settings → Pages eintragen.
+Die Seite liegt unter `https://pokerintelligenz.com`. Eingetragen ist die Domain in GitHub unter **Settings → Pages → Custom domain**, die DNS-Einträge (vier A-Einträge, `www` als CNAME) liegen bei Hetzner. Die Adresse im Code steht einmal in `site.js` unter `url`.
 
-### Adressen der App
+### Adressen
 
-App und App Store Connect verweisen auf `/support.html` und `/datenschutz.html`. Diese Namen bleiben deshalb fest und werden in `tests/behaviour.spec.js` geprüft.
+Die Adressen haben keine Endung: `/hilfe`, `/datenschutz`, `/impressum`. Mit `.html` funktionieren sie weiter. Wird eine Seite umbenannt, kommt die alte Adresse in `site.js` unter `redirects`. Geprüft in `tests/behaviour.spec.js`.
 
 ## Offene Punkte vor dem Start
 

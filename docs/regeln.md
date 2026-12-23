@@ -83,7 +83,7 @@ Keine Google Fonts, keine CDN-Skripte, keine Tracker, keine eingebetteten Videos
 
 ## 6. Feste Adressen bleiben fest
 
-App und App Store Connect verweisen auf `/support.html` und `/datenschutz.html`. Auch `/impressum.html` bleibt. Diese Adressen werden nie umbenannt. Die Tests prüfen sie.
+Adressen haben keine Endung (`/hilfe`, `/datenschutz`, `/impressum`). Die früheren Adressen `/support.html`, `/datenschutz.html` und `/impressum.html` funktionieren weiter, weil App und App Store Connect darauf zeigen können. Wird eine Adresse umbenannt, leitet die alte weiter (`redirects` in `site.js`). Die Tests prüfen das.
 
 ## 7. Lesbar und bedienbar auf jedem Gerät
 

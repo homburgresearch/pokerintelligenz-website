@@ -3,7 +3,7 @@
 import { readdirSync } from 'node:fs';
 import path from 'node:path';
 import { test, expect } from '@playwright/test';
-import { allPages, hiddenPages } from './pages.js';
+import { allPages, hiddenPages, redirects } from './pages.js';
 
 const onlyLaptopAndPhone = (info) =>
   test.skip(
@@ -16,7 +16,7 @@ function builtPages(dir = '_site', base = '') {
     const rel = base + entry.name;
     if (entry.isDirectory()) return builtPages(path.join(dir, entry.name), `${rel}/`);
     if (!entry.name.endsWith('.html')) return [];
-    return [rel.replace(/(^|\/)index\.html$/, '$1')];
+    return [rel.replace(/(^|\/)index\.html$/, '$1').replace(/^(?!404|design)(.+)\.html$/, '$1')];
   });
 }
 
@@ -24,7 +24,7 @@ function builtPages(dir = '_site', base = '') {
 // eslint-disable-next-line no-empty-pattern
 test('Jede gebaute Seite ist in tests/pages.js eingetragen', async ({}, info) => {
   test.skip(info.project.name !== 'laptop', 'einmal genügt');
-  const known = new Set(allPages.map((p) => p.path));
+  const known = new Set([...allPages.map((p) => p.path), ...redirects]);
   expect(builtPages().filter((p) => !known.has(p))).toEqual([]);
 });
 

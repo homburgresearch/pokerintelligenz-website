@@ -28,8 +28,8 @@ const fill = async (page, email = 'gast@example.com', text = 'Der Solver rechnet
 };
 
 for (const [path, thanks, lang] of [
-  ['support.html', 'Danke', 'de'],
-  ['en/support.html', 'Thanks', 'en'],
+  ['hilfe', 'Danke', 'de'],
+  ['en/support', 'Thanks', 'en'],
 ]) {
   test(`${path}: Nachricht wird gesendet`, async ({ page }) => {
     const sent = await fakeService(page);
@@ -47,7 +47,7 @@ for (const [path, thanks, lang] of [
 
 test('Falsche Eingaben werden gemeldet und nicht gesendet', async ({ page }) => {
   const sent = await fakeService(page);
-  await page.goto('support.html');
+  await page.goto('hilfe');
   await fill(page, 'gast');
   await expect(page.locator('.contact-status')).toContainText('E-Mail-Adresse stimmt nicht');
   await expect(page.locator('#contact-email')).toBeFocused();
@@ -66,7 +66,7 @@ test('Bei einem Fehler bleibt der Text stehen, eine abgelaufene Aufgabe wird ern
     [502, 'versand'],
     [429, 'zu_viele'],
   ]);
-  await page.goto('support.html');
+  await page.goto('hilfe');
   await fill(page);
   const status = page.locator('.contact-status');
   await expect(status).toContainText('nicht geklappt', { timeout: 15000 });
@@ -77,13 +77,13 @@ test('Bei einem Fehler bleibt der Text stehen, eine abgelaufene Aufgabe wird ern
 });
 
 test('Im Quelltext steht keine E-Mail-Adresse', async ({ request }) => {
-  for (const path of ['support.html', 'impressum.html', 'datenschutz.html', 'en/support.html']) {
+  for (const path of ['hilfe', 'impressum', 'datenschutz', 'en/support']) {
     expect(await (await request.get(path)).text()).not.toMatch(/mailto:|[\w.]+@[\w-]+\.\w{2,}/);
   }
 });
 
 test('Impressum zeigt alle Pflichtangaben', async ({ page }) => {
-  for (const path of ['impressum.html', 'en/legal-notice.html']) {
+  for (const path of ['impressum', 'en/legal-notice']) {
     await page.goto(path);
     const main = page.locator('main');
     for (const text of ['Homburg GmbH', 'Dodeshausweg 19', 'Norbert Homburg', 'HRB 144042 B']) {
@@ -100,7 +100,7 @@ test('Impressum: vier Kacheln als 2×2, auf jedem breiten Bildschirm', async ({ 
   test.skip(info.project.name !== 'laptop', 'einmal genügt');
   for (const width of [1100, 1440, 1792, 2560]) {
     await page.setViewportSize({ width, height: 1000 });
-    await page.goto('impressum.html');
+    await page.goto('impressum');
     const rows = await page.locator('.imp').evaluateAll((cards) => cards.map((c) => c.offsetTop));
     expect(rows[0]).toBe(rows[1]);
     expect(rows[2]).toBe(rows[3]);

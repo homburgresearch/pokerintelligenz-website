@@ -1,10 +1,10 @@
-// Kleiner Server für Tests: liefert _site unter demselben Unterordner aus wie GitHub Pages.
+// Kleiner Server für Tests: liefert _site so aus wie GitHub Pages, auch /hilfe aus hilfe.html.
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 
 const ROOT = path.resolve('_site');
-const PREFIX = process.env.PATH_PREFIX ?? '/pokerintelligenz-website/';
+const PREFIX = process.env.PATH_PREFIX ?? '/';
 const PORT = Number(process.env.PORT ?? 8080);
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -19,11 +19,19 @@ const TYPES = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
+const isFile = (file) =>
+  stat(file).then(
+    (s) => s.isFile(),
+    () => false,
+  );
+
 async function resolveFile(urlPath) {
   if (!urlPath.startsWith(PREFIX)) return null;
   let file = path.join(ROOT, decodeURIComponent(urlPath.slice(PREFIX.length)));
   if (file !== ROOT && !file.startsWith(ROOT + path.sep)) return null;
   try {
+    const page = `${file}.html`;
+    if (!path.extname(file) && (await isFile(page))) return page;
     if ((await stat(file)).isDirectory()) file = path.join(file, 'index.html');
     await stat(file);
     return file;

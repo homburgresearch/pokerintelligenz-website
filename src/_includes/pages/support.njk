@@ -15,7 +15,7 @@
     </div>
       {#- Versand: modules/contact.js. Ohne JavaScript bleibt der Knopf aus. -#}
       {%- set f = s.form %}
-      <form class="contact-form" data-url="{{ site.contactUrl }}" data-texts='{{ { ok: f.ok, send: f.send, sending: f.sending, errors: f.errors } | dump }}' novalidate>
+      <form class="contact-form" data-url="{{ site.contactUrl }}" data-texts="{{ { ok: f.ok, send: f.send, sending: f.sending, errors: f.errors } | dump }}" novalidate>
         <label for="contact-email">{{ f.email }}</label>
         <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="contact-status">
         <label for="contact-message">{{ f.message }}</label>

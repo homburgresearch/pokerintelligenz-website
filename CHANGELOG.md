@@ -6,6 +6,7 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 
 ### Neu
 
+- Eigene Domain pokerintelligenz.com. Adressen ohne `.html`, die Hilfe liegt unter `/hilfe`. Alte Adressen leiten weiter.
 - Sicherheitsprüfung mit CodeQL bei jeder Änderung und einmal pro Woche.
 - Regelwerk in `docs/regeln.md`, automatisch geprüft vor jedem Commit und auf GitHub.
 - Bild-Import: Aufnahmen und App-Icon werden geprüft, aufs Einheitsmaß gebracht, ohne Metadaten gespeichert und mit Datum erfasst.

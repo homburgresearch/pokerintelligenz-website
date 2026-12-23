@@ -40,7 +40,7 @@
 
   <div class="eq rv">
     <div class="eq-grid-wrap">
-      <div class="eq-grid" role="group" aria-label="{{ h.matrix.label }}" data-eq='{{ matrix.equity | json }}' data-spade="{{ spade }}" data-heart="{{ heart }}" data-decimal="{{ dec }}" data-percent="{{ pct }}" data-cards='{{ cn | dump }}'>
+      <div class="eq-grid" role="group" aria-label="{{ h.matrix.label }}" data-eq="{{ matrix.equity | json }}" data-spade="{{ spade }}" data-heart="{{ heart }}" data-decimal="{{ dec }}" data-percent="{{ pct }}" data-cards="{{ cn | dump }}">
         {%- for c in matrix.cells -%}
         <button type="button" class="cell" data-h="{{ c.name }}" aria-pressed="false" aria-label="{{ c.name }}, {{ handName(c.name) }}, {{ c.value | string | replace('.', dec) }} {{ h.matrix.percentWord }}" style="background:{{ c.background }};color:{{ c.color }};animation-delay:{{ c.delay }}ms">{{ c.name }}</button>
         {%- endfor -%}
