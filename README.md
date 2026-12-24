@@ -132,11 +132,10 @@ Die Seite liegt unter `https://pokerintelligenz.com`. Eingetragen ist die Domain
 
 Die Adressen haben keine Endung: `/hilfe`, `/datenschutz`, `/impressum`. Mit `.html` funktionieren sie weiter. Wird eine Seite umbenannt, kommt die alte Adresse in `site.js` unter `redirects`. Geprüft in `tests/behaviour.spec.js`.
 
-## Offene Punkte vor dem Start
+## Wenn die App im App Store ist
 
-- `appStoreUrl` in `site.js` auf den echten App-Link setzen.
-- Offizielle App-Store-Abzeichen von Apple nach `src/images/brand/` legen und `officialStoreBadge: true` setzen.
-- Screenshots gegen die endgültigen App-Bilder tauschen.
+- Den App-Store-Knopf prüfen: Bis dahin antwortet Apple unter `appStoreUrl` (`site.js`) mit 404.
+- Texte zu Pro und Version 1.1 an die veröffentlichte App anpassen, in beiden Sprachen.
 
 ## Rechte
 
