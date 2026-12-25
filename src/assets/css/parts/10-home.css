@@ -315,7 +315,7 @@
   hyphens: auto;
   overflow-wrap: break-word;
 }
-@media (max-width: 700px) and (min-height: 501px), (max-width: 600px) {
+@media (max-width: 600px) {
   .eq {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -361,6 +361,58 @@
   }
   .eq-grid {
     gap: 2px;
+  }
+}
+/* iPad im Hochformat und iPhone im Querformat: Ergebnis neben dem Raster, alles kompakter */
+@media (min-width: 601px) and (max-width: 1009px) {
+  .eq {
+    flex-wrap: nowrap;
+    padding: 20px;
+    gap: 24px;
+  }
+  .eq-grid-wrap,
+  .eq-read {
+    flex: 1 1 0;
+  }
+  .eq-read {
+    gap: 12px;
+  }
+  .eq-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .eq-top .pc {
+    --scale: 0.75;
+  }
+  .eq-name {
+    font-size: 28px;
+  }
+  .eq-val {
+    font-size: 40px;
+  }
+  .eq .bar {
+    margin-top: 8px;
+  }
+  .eq-hint {
+    display: none;
+  }
+  .stats {
+    padding-top: 12px;
+  }
+  .stats b {
+    font-size: 22px;
+  }
+  .stats > div {
+    flex: 1 1 0;
+    min-width: min-content;
+  }
+  .stats span {
+    -webkit-hyphens: manual;
+    hyphens: manual;
+    overflow-wrap: normal;
   }
 }
 
@@ -464,9 +516,15 @@
   opacity: 1;
   transform: none;
 }
-@media (max-width: 900px) and (min-height: 501px), (max-width: 600px) {
+/* Schmale Spalte: Das Handy nutzt mehr davon */
+@media (max-width: 900px) and (min-height: 501px) {
+  .phone {
+    width: min(340px, 88%);
+  }
+}
+@media (max-width: 600px) {
   .flow-grid {
-    margin-top: 64px;
+    margin-top: 48px;
     display: block;
   }
   .phone-stage {
@@ -491,19 +549,13 @@
   }
 }
 
-@media (max-width: 600px) {
-  .flow-grid {
-    margin-top: 48px;
-  }
-}
-
 .bignum {
   padding-block: var(--section-m) var(--section-l);
   text-align: center;
 }
 /* Neben dem mitlaufenden Handy: Der Abstand Handy → Zahl sieht so groß aus wie oben
    der Abstand Überschrift → Handy (gemessen an den sichtbaren Kanten). */
-@media (min-width: 901px), (min-width: 601px) and (max-height: 500px) {
+@media (min-width: 601px) {
   .flow {
     padding-bottom: 0;
   }
@@ -1124,12 +1176,12 @@ thead .row {
   font-weight: 600;
 }
 /* Nebeneinander steht Pro links und Kostenlos rechts, untereinander kommt Kostenlos zuerst */
-@media (min-width: 801px) {
+@media (min-width: 641px) {
   .plan-pro {
     order: -1;
   }
 }
-@media (max-width: 800px) {
+@media (max-width: 640px) {
   .pro-head {
     max-width: var(--plan-width);
   }
@@ -1222,56 +1274,18 @@ thead .row {
     height: calc(100svh - 104px);
   }
   .eq {
-    flex-wrap: nowrap;
     align-items: flex-start;
-    padding: 20px;
-    gap: 24px;
-  }
-  .eq-grid-wrap,
-  .eq-read {
-    flex: 1 1 0;
   }
   .eq-read {
     position: sticky;
     top: 72px;
-    gap: 12px;
-  }
-  .eq-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .eq-top .pc {
-    --scale: 0.75;
-  }
-  .eq-name {
-    font-size: 28px;
-  }
-  .eq-val {
-    font-size: 40px;
-  }
-  .eq .bar {
-    margin-top: 8px;
-  }
-  .eq-hint {
-    display: none;
-  }
-  .stats {
-    padding-top: 12px;
-  }
-  .stats b {
-    font-size: 22px;
-  }
-  .stats > div {
-    flex-basis: 72px;
   }
   .flow-grid {
     margin-top: 48px;
   }
   .step {
     min-height: calc(100svh - 56px);
+    padding-block: 24px;
   }
   .phone {
     max-height: calc(100% - 24px);

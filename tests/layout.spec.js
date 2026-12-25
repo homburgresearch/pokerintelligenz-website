@@ -210,14 +210,14 @@ test('Kostenlos und Pro: Boards und Texte bündig, Karten im Maß der App', asyn
       }
       // Zusammen stehen die Boards genau in der Mitte der Seite
       const [free, pro] = plans.map((plan) => plan.box);
-      const [first, last] = width > 800 ? [pro, free] : [free, pro];
+      const [first, last] = width > 640 ? [pro, free] : [free, pro];
       // Nebeneinander steht Kostenlos rechts, untereinander oben
-      if (width > 800) expect(free.x, where).toBeGreaterThan(pro.x);
+      if (width > 640) expect(free.x, where).toBeGreaterThan(pro.x);
       else expect(free.y, where).toBeLessThan(pro.y);
       const middle = (first.x + last.x + last.w) / 2;
       const page = await tab.evaluate(() => document.documentElement.clientWidth / 2);
       expect(Math.abs(middle - page), where).toBeLessThanOrEqual(1);
-      if (width > 800)
+      if (width > 640)
         plans[0].texts.forEach((text, i) => expect(text.y, where).toBe(plans[1].texts[i].y));
     }
 });
@@ -294,8 +294,8 @@ test('Startseite: gleicher Abstand zwischen Überschrift und Inhalt', async ({ p
   const expected = m.width <= 600 ? 48 : 64;
   expect(m.tools).toBe(expected);
   expect(m.bento).toBe(expected);
-  // Am Computer steht daneben das mitlaufende Handy, dort ist der Abstand bewusst größer
-  expect(m.flow).toBe(m.width > 900 ? 80 : expected);
+  // Ab dem iPad steht daneben das mitlaufende Handy, dort ist der Abstand bewusst größer
+  expect(m.flow).toBe(m.width > 600 ? 80 : expected);
 });
 
 test('iPad im Querformat: Ergebnis steht neben dem Raster', async ({ page }) => {
@@ -341,4 +341,24 @@ test('iPhone im Querformat: Handy und Ergebnis passen ins Bild', async ({ page }
   await page.locator('.menu-btn').click();
   const menu = await page.locator('.nav-links').boundingBox();
   expect(menu.y + menu.height).toBeLessThanOrEqual(m.screen);
+});
+
+test('iPad im Hochformat: Raster, Ablauf und Pro stehen nebeneinander', async ({ page }) => {
+  for (const width of [744, 820]) {
+    await page.setViewportSize({ width, height: 1026 });
+    await page.goto('');
+    const m = await page.evaluate(() => {
+      const box = (sel) => document.querySelector(sel).getBoundingClientRect();
+      return {
+        gridRight: box('.eq-grid').right,
+        resultLeft: box('.eq-read').left,
+        stepsRight: box('.steps').right,
+        phoneLeft: box('.phone-stage .phone').left,
+        plans: [...document.querySelectorAll('.plan')].map((p) => p.getBoundingClientRect().top),
+      };
+    });
+    expect(m.resultLeft).toBeGreaterThan(m.gridRight);
+    expect(m.phoneLeft).toBeGreaterThan(m.stepsRight);
+    expect(Math.abs(m.plans[0] - m.plans[1])).toBeLessThan(1);
+  }
 });
