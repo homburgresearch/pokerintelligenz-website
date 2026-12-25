@@ -35,6 +35,7 @@
     "namen": [
       "rechner",
       "solver",
+      "solver-details",
       "trainer",
       "lernstand",
       "sessions",
