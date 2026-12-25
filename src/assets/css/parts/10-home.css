@@ -561,9 +561,11 @@
   height: 20px;
 }
 .gal {
+  --tool-width: clamp(280px, 27vw, 480px);
+  --tool-gap: clamp(16px, 1.6vw, 24px);
   margin-top: 56px;
   display: flex;
-  gap: clamp(16px, 1.6vw, 24px);
+  gap: var(--tool-gap);
   overflow-x: auto;
   padding-block: 8px 24px;
   scroll-snap-type: x mandatory;
@@ -579,7 +581,7 @@
   flex: 0 0 1px;
 }
 .tool {
-  flex: 0 0 clamp(280px, 27vw, 480px);
+  flex: 0 0 var(--tool-width);
   scroll-snap-align: start;
   padding: var(--card-pad);
   display: flex;
@@ -601,9 +603,12 @@
   padding-top: 40px;
   box-sizing: content-box;
 }
-/* Breitere Kachel für das Querformat und für drei Aufnahmen nebeneinander */
+/* Genau zwei Kacheln breit: für das Querformat und für drei Aufnahmen nebeneinander */
 .tool-wide {
-  flex-basis: clamp(560px, 52vw, 920px);
+  flex-basis: calc(2 * var(--tool-width) + var(--tool-gap));
+}
+.tool-wide p.body {
+  text-wrap: balance;
 }
 .tool-landscape img {
   width: 100%;
@@ -613,11 +618,11 @@
   margin-top: auto;
   padding-top: 40px;
   display: flex;
+  justify-content: space-between;
 }
+/* Handys genau so groß wie in den schmalen Kacheln: 72 % der Breite ohne Rand und Linie */
 .tool-trio img {
-  flex: 1 1 0;
-  width: 0;
-  min-width: 0;
+  width: calc((var(--tool-width) - 2 * var(--card-pad) - 2px) * 0.72);
   padding-top: 0;
   margin: 0;
 }
@@ -625,13 +630,18 @@
   .tool {
     flex-basis: 82vw;
   }
+  /* Querformat: Das Gerät reicht bis an den Textrand, der freie Rand des Bildes steht über */
+  .tool-landscape img {
+    width: 115%;
+    max-width: none;
+    margin-inline: -7.5%;
+  }
   /* Drei Aufnahmen gestaffelt wie im Kopf der Seite, die mittlere groß davor */
   .tool-trio {
     align-items: center;
     justify-content: center;
   }
   .tool-trio img {
-    flex: none;
     width: 56%;
     opacity: 0.5;
   }

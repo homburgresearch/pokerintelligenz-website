@@ -248,3 +248,33 @@ test('Pro: Überschrift, Satz und erstes Board beginnen an derselben Kante', asy
     expect(Math.abs(lead - board)).toBeLessThanOrEqual(1);
   }
 });
+
+test('Werkzeuge: breite Kacheln passen zu den schmalen', async ({ page }) => {
+  await page.goto('');
+  const m = await page.evaluate(() => {
+    const box = (el) => el.getBoundingClientRect();
+    const tools = [...document.querySelectorAll('.tool')];
+    const gaps = tools.slice(1).map((el, i) => box(el).left - box(tools[i]).right);
+    const narrow = document.querySelector('.tool:not(.tool-wide)');
+    const landscape = document.querySelector('.tool-landscape');
+    const image = box(landscape.querySelector('img'));
+    return {
+      phone: window.innerWidth <= 600,
+      gaps,
+      narrow: box(narrow).width,
+      wide: [...document.querySelectorAll('.tool-wide')].map((el) => box(el).width),
+      single: box(narrow.querySelector('img')).width,
+      trio: [...document.querySelectorAll('.tool-trio img')].map((el) => box(el).width),
+      offCenter: image.left + image.width / 2 - (box(landscape).left + box(landscape).width / 2),
+    };
+  });
+  for (const gap of m.gaps) expect(gap).toBeCloseTo(m.gaps[0], 0);
+  for (const wide of m.wide) {
+    expect(Math.abs(wide - (m.phone ? m.narrow : 2 * m.narrow + m.gaps[0]))).toBeLessThan(1);
+  }
+  // Auf dem Handy zählt nur die mittlere Aufnahme, die anderen stehen kleiner dahinter
+  for (const width of m.phone ? [m.trio[1]] : m.trio) {
+    expect(Math.abs(width - m.single)).toBeLessThan(1);
+  }
+  expect(Math.abs(m.offCenter)).toBeLessThan(1);
+});
