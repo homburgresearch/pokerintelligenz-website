@@ -13,6 +13,7 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 - Breite Werkzeug-Kacheln sind genau zwei schmale breit, alle Handys darin gleich groß.
 - Abstände der Startseite angeglichen: Überschrift zu Inhalt überall gleich, große Zahl genau mittig, keine einzelnen Restwörter in Kacheln und Fragen.
 - Unterseiten: ausgeglichene Umbrüche in Überschriften, Kacheln und Rechtstexten.
+- Safari auf dem iPad: Kennzahlen unter dem Raster werden nicht mehr mitten im Wort getrennt.
 - iPhone im Hochformat: Das Raster steht direkt unter dem Prozentwert, die Kennzahlen darunter.
 - Mac: Die Karte mit dem Raster passt auch in niedrigen Fenstern ganz ins Bild.
 - iPad im Hochformat: Raster, Ablauf und die beiden Boards bei Pro stehen nebeneinander.

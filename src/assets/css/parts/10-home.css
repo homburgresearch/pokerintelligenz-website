@@ -298,7 +298,9 @@
   row-gap: 16px;
 }
 .stats > div {
-  flex: 1 1 100px;
+  /* Spalten mindestens so breit wie das längste Wort: Safari trennt sonst mitten im Wort */
+  flex: 1 1 0;
+  min-width: min-content;
 }
 .stats b {
   display: block;
@@ -312,9 +314,6 @@
   font-size: 13px;
   color: var(--text-secondary);
   padding-right: 8px;
-  -webkit-hyphens: auto;
-  hyphens: auto;
-  overflow-wrap: break-word;
 }
 @media (max-width: 600px) {
   /* Ergebnis oben, Raster direkt darunter, Kennzahlen am Ende: So bleibt der Prozentwert
@@ -357,15 +356,6 @@
   }
   .stats b {
     font-size: 22px;
-  }
-  .stats > div {
-    flex: 1 1 0;
-    min-width: min-content;
-  }
-  .stats span {
-    -webkit-hyphens: manual;
-    hyphens: manual;
-    overflow-wrap: normal;
   }
   .eq-hint {
     display: none;
@@ -425,15 +415,6 @@
   }
   .stats b {
     font-size: 22px;
-  }
-  .stats > div {
-    flex: 1 1 0;
-    min-width: min-content;
-  }
-  .stats span {
-    -webkit-hyphens: manual;
-    hyphens: manual;
-    overflow-wrap: normal;
   }
 }
 
