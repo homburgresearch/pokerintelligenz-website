@@ -14,6 +14,7 @@
   max-width: 40ch;
 }
 .page-head .small {
+  text-wrap: balance;
   margin-top: 28px;
   font-size: 15px;
 }
@@ -44,6 +45,7 @@
   }
 }
 .tile > p:last-child {
+  text-wrap: balance;
   font-size: 17px;
   line-height: 1.5;
   color: var(--text-secondary);
@@ -94,6 +96,7 @@
   letter-spacing: -0.01em;
 }
 .station .body {
+  text-wrap: balance;
   margin-top: 16px;
   max-width: 32ch;
 }
@@ -139,11 +142,16 @@
 }
 .legal-body p,
 .legal-body li {
+  text-wrap: pretty;
   font-size: 17px;
   line-height: 1.65;
   color: var(--text-secondary);
 }
+.legal-body h3 {
+  text-wrap: balance;
+}
 .legal-body p {
+  text-wrap: pretty;
   margin-top: 16px;
 }
 .legal-body ul {
@@ -200,6 +208,7 @@
   height: 44px;
 }
 .contact h2 {
+  text-wrap: balance;
   font-size: clamp(30px, 2.8vw, 48px);
   line-height: 1.05;
   letter-spacing: -0.035em;
@@ -291,6 +300,7 @@
   }
 }
 .tip > p:nth-child(2) {
+  text-wrap: balance;
   font-size: clamp(22px, 1.8vw, 30px);
   line-height: 1.25;
   letter-spacing: -0.02em;
@@ -323,6 +333,7 @@
   }
 }
 .acc h2 {
+  text-wrap: balance;
   margin-top: 16px;
   font-size: clamp(34px, 3.6vw, 64px);
   line-height: 1.02;
@@ -337,6 +348,9 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
+}
+.acc-bars .small {
+  text-wrap: balance;
 }
 .acc-top {
   display: flex;
@@ -416,6 +430,7 @@
 }
 .imp address,
 .imp .val {
+  text-wrap: pretty;
   font-style: normal;
   font-size: 18px;
   line-height: 1.6;
