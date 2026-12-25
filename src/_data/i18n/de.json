@@ -67,7 +67,7 @@
     "operatingSystem": "iOS 17 oder neuer",
     "socialText": "Texas Hold'em lernen mit echter Mathematik. Kein Konto, keine Werbung.",
     "badgeNew": "Neu",
-    "badge": "Lernstand je Bereich",
+    "badge": "Fortschritt je Bereich",
     "h1a": "Poker.",
     "h1b": "Berechnet.",
     "leadA": "Dein Bauchgefühl blufft. Die Zahlen in deiner Hosentasche nicht.",
@@ -102,21 +102,21 @@
           "title": "Notier die Hand, bevor du sie dir schönredest.",
           "text": "Volle Hand oder nur „K‑K am Flop all-in“. Den Rest ergänzt du später. Buy-in und Auszahlung inklusive.",
           "image": "sessions",
-          "alt": "Session mit drei notierten Händen"
+          "alt": "Session mit drei notierten Händen, bei einer fehlt noch das Board"
         },
         {
           "label": "02 · Analyse",
           "title": "Gegen GTO prüfen. Auf den Big Blind genau.",
           "text": "Bei unterstützten Spots misst der Solver deine Aktion an der besten. Den Unterschied zahlst du in Big Blinds.",
           "image": "solver",
-          "alt": "Solver zeigt am River Check mit 92,9 % als GTO-Strategie"
+          "alt": "Solver mit gelöster Hand am River: Check zu 92,9 %"
         },
         {
           "label": "03 · Training",
           "title": "Kein Fehler zweimal.",
           "text": "Schwierige Spots spielst du im Trainer nach. Was du falsch machst, kommt wieder. Bis es sitzt.",
           "image": "trainer",
-          "alt": "Trainer fragt ob du mit Dame-Bube in Herz 120 callst"
+          "alt": "Trainer fragt, ob du mit Dame-Bube in Herz 120 callst, darüber die Tagesrunde"
         }
       ]
     },
@@ -124,7 +124,7 @@
     "bignum": "2.598.960",
     "bignumText": "Fünf-Karten-Hände. Jede einzelne bewertet. Ab dem Flop ist deine Equity exakt. Keine Schätzung.",
     "tools": {
-      "h2a": "Fünf Werkzeuge.",
+      "h2a": "Sechs Werkzeuge.",
       "h2b": "Null Ausreden.",
       "galleryLabel": "Werkzeuge der App",
       "prev": "Zurück",
@@ -135,7 +135,7 @@
           "title": "Deine Hände\nlügen nicht.",
           "text": "Karten, Board oder nur eine Notiz. Der Rest kommt später.",
           "image": "sessions",
-          "alt": "Session mit drei notierten Händen und fehlendem Board"
+          "alt": "Session mit drei notierten Händen, bei einer fehlt noch das Board"
         },
         {
           "label": "Rechner",
@@ -149,7 +149,14 @@
           "title": "Fünf Minuten.\nJeden Tag. Punkt.",
           "text": "20 Hände am Tag. Jede mit Erklärung.",
           "image": "trainer",
-          "alt": "Trainer mit Pot-Odds-Aufgabe und Tagesrunde"
+          "alt": "Trainer fragt, ob du mit Dame-Bube in Herz 120 callst, darüber die Tagesrunde"
+        },
+        {
+          "label": "Lerntisch",
+          "title": "Sechs Plätze.\nKein echtes Geld.",
+          "text": "Spiel ganze Hände gegen fünf Gegner. Danach gehst du jede Entscheidung noch einmal durch.",
+          "image": "lerntisch",
+          "alt": "Lerntisch im Querformat: Du hältst Ass-Sieben in Herz, der Big Blind setzt 8 €, du bist dran"
         },
         {
           "label": "Fortschritt",
@@ -163,7 +170,7 @@
           "title": "Die Wahrheit\nin Big Blinds.",
           "text": "Check oder Bet. Mit Erwartungswert (EV) und offen gezeigter Genauigkeit.",
           "image": "solver",
-          "alt": "GTO-Solver mit Strategie für Check und Bet"
+          "alt": "Solver mit gelöster Hand am River: Check zu 92,9 %"
         }
       ]
     },
@@ -233,6 +240,7 @@
       },
       "plus": {
         "name": "Pro",
+        "soon": "Kommt bald",
         "price": "9,99 €",
         "per": "pro Monat",
         "lead": "Löst auch den Flop.",
@@ -246,7 +254,7 @@
       "items": [
         {
           "q": "Was kostet Poker Intelligenz?",
-          "a": "Die App ist kostenlos. Ab Version 1.1 gibt es Pro für 9,99 € im Monat, mit einer Gratiswoche zum Ausprobieren. Pro umfasst das, was Serverzeit kostet: Lösen am Flop und Lösen von Händen aus Sessions."
+          "a": "Die App ist kostenlos. Pro gibt es noch nicht. Es kommt mit einem späteren Update für 9,99 € im Monat, mit einer Gratiswoche zum Ausprobieren. Pro umfasst das, was Serverzeit kostet: Lösen am Flop und Lösen von Händen aus Sessions."
         },
         {
           "q": "Brauche ich ein Konto?",

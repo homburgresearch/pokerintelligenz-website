@@ -601,6 +601,14 @@
   padding-top: 40px;
   box-sizing: content-box;
 }
+/* Aufnahme im Querformat: breitere Kachel, damit das Bild so groß wirkt wie die anderen */
+.tool-wide {
+  flex-basis: clamp(560px, 52vw, 920px);
+}
+.tool-wide img {
+  width: 100%;
+  margin-block: auto;
+}
 @media (max-width: 600px) {
   .tool {
     flex-basis: 82vw;
@@ -1033,6 +1041,10 @@ thead .row {
 }
 .plan-pro h3 {
   color: var(--indigo-hc);
+}
+.plan h3 span {
+  margin-left: 4px;
+  color: var(--text-secondary);
 }
 .price {
   margin-top: 12px;

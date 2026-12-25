@@ -4,7 +4,7 @@
 {%- set heart = icons.suitPath("h") | trim -%}
 {%- set stepGlow = ["var(--blue-tint)", "var(--indigo-tint)", "var(--orange-tint)"] -%}
 {%- set stepColor = ["var(--blue)", "var(--indigo)", "var(--orange)"] -%}
-{%- set toolColor = ["var(--blue)", "var(--green)", "var(--orange)", "var(--red)", "var(--indigo)"] -%}
+{%- set toolColor = ["var(--blue)", "var(--green)", "var(--orange)", "var(--green)", "var(--red)", "var(--indigo)"] -%}
 {%- set actionColor = ["var(--blue)", "var(--indigo)", "var(--orange)"] -%}
 {%- set smallColor = ["var(--text)", "var(--orange)", "var(--green)"] -%}
 {%- set dec = "," if lang == "de" else "." -%}
@@ -85,10 +85,10 @@
       </li>
       {%- endeach %}
     </ol>
-    <div class="phone-stage" aria-hidden="true">
-      <div class="glow"></div>
+    <div class="phone-stage">
+      <div class="glow" aria-hidden="true"></div>
       <div class="phone">
-        {%- asyncEach s in h.flow.steps %}{% screenshot s.image, "", lang %}{% endeach -%}
+        {%- asyncEach s in h.flow.steps %}{% screenshot s.image, s.alt, lang %}{% endeach -%}
       </div>
     </div>
   </div>
@@ -110,11 +110,11 @@
   </div>
   <div class="gal w" id="gallery" tabindex="0" role="region" aria-label="{{ h.tools.galleryLabel }}">
     {%- asyncEach item in h.tools.items %}
-    <article class="tool card lift">
+    <article class="tool card lift{% if item.image == "lerntisch" %} tool-wide{% endif %}">
       <p class="eyebrow" style="color:{{ toolColor[loop.index0] }}">{{ item.label }}</p>
       <h3 class="h3">{{ item.title }}</h3>
       <p class="body">{{ item.text }}</p>
-      {% screenshot item.image, item.alt, lang %}
+      {% screenshot item.image, item.alt, lang, "", false, "(max-width: 600px) 72vw, 720px" if item.image == "lerntisch" else "" %}
     </article>
     {%- endeach %}
   </div>
@@ -189,7 +189,7 @@
         </div>
         {%- endfor %}
       </div>
-      <h3>{{ plan.name }}</h3>
+      <h3>{{ plan.name }}{% if plan.soon %} <span>{{ plan.soon }}</span>{% endif %}</h3>
       <p class="price">{{ plan.price }}{% if plan.per %} <small>{{ plan.per }}</small>{% endif %}</p>
       <p class="plan-text"><b>{{ plan.lead }}</b> {{ plan.text }}</p>
     </div>

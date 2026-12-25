@@ -160,3 +160,22 @@ test('App-Banner und Angaben zur App nur auf den Startseiten', async ({ page }, 
     await expect(data).toHaveCount(0);
   }
 });
+
+test('Gleiches Bild, gleicher Alternativtext', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'einmal genügt');
+  for (const path of ['', 'en/']) {
+    await page.goto(path);
+    const images = await page
+      .locator('main img[src*="/screenshots/"]')
+      .evaluateAll((all) =>
+        all.map((img) => [img.getAttribute('src').replace(/-\d+\.webp$/, ''), img.alt]),
+      );
+    const texts = {};
+    // Der Rechner im Dunkelmodus steht für beide Fassungen und hat darum einen eigenen Text
+    for (const [src, alt] of images) if (alt) (texts[src] ??= new Set()).add(alt);
+    for (const [src, alts] of Object.entries(texts)) {
+      if (!src.includes('rechner')) expect([...alts], src).toHaveLength(1);
+    }
+    expect(Object.keys(texts).length).toBeGreaterThanOrEqual(6);
+  }
+});

@@ -102,21 +102,21 @@
           "title": "Log the hand before you rewrite history.",
           "text": "The full hand or just “KK all-in on the flop”. Fill in the rest later. Buy-in and cash-out included.",
           "image": "sessions",
-          "alt": "A session with three logged hands"
+          "alt": "Session with three logged hands, one still missing its board"
         },
         {
           "label": "02 · Review",
           "title": "Check it against GTO. Down to the big blind.",
           "text": "In supported spots, the solver measures your action against the best one. You pay the difference in big blinds.",
           "image": "solver",
-          "alt": "Solver showing check at 92.9% as the GTO strategy on the river"
+          "alt": "Solver with a solved hand on the river: check 92.9% of the time"
         },
         {
           "label": "03 · Training",
           "title": "Never the same mistake twice.",
           "text": "Replay tough spots in the trainer. What you get wrong comes back. Until it sticks.",
           "image": "trainer",
-          "alt": "Trainer asking whether you call 120 with queen-jack of hearts"
+          "alt": "Trainer asking whether you call 120 with queen-jack of hearts, with the daily round above"
         }
       ]
     },
@@ -124,7 +124,7 @@
     "bignum": "2,598,960",
     "bignumText": "Five-card hands. Every single one evaluated. From the flop on, your equity is exact. No estimate.",
     "tools": {
-      "h2a": "Five tools.",
+      "h2a": "Six tools.",
       "h2b": "Zero excuses.",
       "galleryLabel": "Tools in the app",
       "prev": "Previous",
@@ -135,7 +135,7 @@
           "title": "Your hands\ndon’t lie.",
           "text": "Cards, board or just a note. The rest comes later.",
           "image": "sessions",
-          "alt": "A session with three logged hands and one missing board"
+          "alt": "Session with three logged hands, one still missing its board"
         },
         {
           "label": "Calculator",
@@ -149,7 +149,14 @@
           "title": "Five minutes.\nEvery day. Period.",
           "text": "20 hands a day. Each one explained.",
           "image": "trainer",
-          "alt": "Trainer with a pot odds exercise and the daily round"
+          "alt": "Trainer asking whether you call 120 with queen-jack of hearts, with the daily round above"
+        },
+        {
+          "label": "Practice table",
+          "title": "Six seats.\nNo real money.",
+          "text": "Play full hands against five opponents. Then go back over every decision.",
+          "image": "lerntisch",
+          "alt": "Practice table in landscape: you hold ace-seven of hearts, the big blind bets €8, your turn"
         },
         {
           "label": "Progress",
@@ -163,7 +170,7 @@
           "title": "The truth\nin big blinds.",
           "text": "Check or bet. With expected value (EV) and openly shown accuracy.",
           "image": "solver",
-          "alt": "GTO solver with a strategy for check and bet"
+          "alt": "Solver with a solved hand on the river: check 92.9% of the time"
         }
       ]
     },
@@ -233,6 +240,7 @@
       },
       "plus": {
         "name": "Pro",
+        "soon": "Coming soon",
         "price": "€9.99",
         "per": "per month",
         "lead": "Solves the flop, too.",
@@ -246,7 +254,7 @@
       "items": [
         {
           "q": "What does Poker Intelligenz cost?",
-          "a": "The app is free. From version 1.1 there is Pro for €9.99 a month, with a free week to try it. Pro covers what costs server time: solving the flop and solving hands from your sessions."
+          "a": "The app is free. Pro isn’t available yet. It’s coming in a later update for €9.99 a month, with a free week to try it. Pro covers what costs server time: solving the flop and solving hands from your sessions."
         },
         {
           "q": "Do I need an account?",

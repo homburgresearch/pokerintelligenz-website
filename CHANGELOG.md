@@ -8,6 +8,9 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 
 - Startseiten: App-Banner für Safari und Angaben zur App für Suchmaschinen (schema.org).
 - Startseite: „Poker Intelligenz“ als Name der Webseite für Google angegeben.
+- Werkzeuge: Lerntisch als sechstes Werkzeug, mit breiter Kachel für das Querformat.
+- Pro: „Kommt bald“ neben dem Namen, Antwort zum Preis sagt, dass es Pro noch nicht gibt.
+- Alternativtexte geprüft: gleiches Bild, gleicher Text, in beiden Sprachen. Das mitlaufende Handy ist für VoiceOver beschrieben.
 - Eigene Domain pokerintelligenz.com. Adressen ohne `.html`, die Hilfe liegt unter `/hilfe`. Alte Adressen leiten weiter.
 - Sicherheitsprüfung mit CodeQL bei jeder Änderung und einmal pro Woche.
 - Regelwerk in `docs/regeln.md`, automatisch geprüft vor jedem Commit und auf GitHub.
