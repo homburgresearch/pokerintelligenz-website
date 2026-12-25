@@ -278,3 +278,22 @@ test('Werkzeuge: breite Kacheln passen zu den schmalen', async ({ page }) => {
   }
   expect(Math.abs(m.offCenter)).toBeLessThan(1);
 });
+
+test('Startseite: gleicher Abstand zwischen Überschrift und Inhalt', async ({ page }) => {
+  await page.goto('');
+  const m = await page.evaluate(() => {
+    const box = (sel) => document.querySelector(sel).getBoundingClientRect();
+    const gap = (above, below) => Math.round(box(below).top - box(above).bottom);
+    return {
+      width: window.innerWidth,
+      flow: gap('.flow h2', '.steps'),
+      tools: gap('.tools-head', '.gal .tool'),
+      bento: gap('.bento h2', '.bento-grid'),
+    };
+  });
+  const expected = m.width <= 600 ? 48 : 64;
+  expect(m.tools).toBe(expected);
+  expect(m.bento).toBe(expected);
+  // Am Computer steht daneben das mitlaufende Handy, dort ist der Abstand bewusst größer
+  expect(m.flow).toBe(m.width > 900 ? 80 : expected);
+});

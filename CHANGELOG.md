@@ -11,6 +11,7 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 - Werkzeuge: Lerntisch und Lernkarten ergänzt, jetzt sieben. Lernkarten zeigen Positionen, Eröffnen und Verteidigen.
 - Alle Aufnahmen neu importiert (Stand 25. Dezember 2026).
 - Breite Werkzeug-Kacheln sind genau zwei schmale breit, alle Handys darin gleich groß.
+- Abstände der Startseite angeglichen: Überschrift zu Inhalt überall gleich, große Zahl genau mittig, keine einzelnen Restwörter in Kacheln und Fragen.
 - Pro: „Kommt bald“ neben dem Namen, Antwort zum Preis sagt, dass es Pro noch nicht gibt.
 - Alternativtexte geprüft: gleiches Bild, gleicher Text, in beiden Sprachen. Das mitlaufende Handy ist für VoiceOver beschrieben.
 - Eigene Domain pokerintelligenz.com. Adressen ohne `.html`, die Hilfe liegt unter `/hilfe`. Alte Adressen leiten weiter.

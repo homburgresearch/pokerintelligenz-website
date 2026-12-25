@@ -263,7 +263,7 @@
         "price": "€9.99",
         "per": "per month",
         "lead": "Solves the flop, too.",
-        "text": "And your own hands from sessions. First week free. Cancel anytime in the App Store."
+        "text": "And your own hands from sessions. First week free. Cancel anytime in the App Store."
       },
       "streets": ["Flop", "Turn", "River"]
     },
@@ -272,7 +272,7 @@
       "h2b": "Answers.",
       "items": [
         {
-          "q": "What does Poker Intelligenz cost?",
+          "q": "What does Poker Intelligenz cost?",
           "a": "The app is free. Pro isn’t available yet. It’s coming in a later update for €9.99 a month, with a free week to try it. Pro covers what costs server time: solving the flop and solving hands from your sessions."
         },
         {

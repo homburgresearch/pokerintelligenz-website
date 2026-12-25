@@ -91,6 +91,7 @@ details {
   border-bottom: 1px solid var(--separator);
 }
 summary {
+  text-wrap: balance;
   list-style: none;
   cursor: pointer;
   display: flex;

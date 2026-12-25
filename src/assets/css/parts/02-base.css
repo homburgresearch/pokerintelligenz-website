@@ -108,6 +108,10 @@ button {
   font-weight: 700;
   text-wrap: balance;
 }
+/* Zweite Zeile als eigener Block, damit auch sie ausgeglichen umbricht */
+.h2 > .muted {
+  display: block;
+}
 .h3 {
   text-wrap: balance;
   font-size: clamp(26px, 2.4vw, 40px);

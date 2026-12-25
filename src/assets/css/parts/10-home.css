@@ -375,6 +375,7 @@
 }
 .statement span {
   display: block;
+  text-wrap: balance;
 }
 
 .flow {
@@ -464,7 +465,7 @@
 }
 @media (max-width: 900px) {
   .flow-grid {
-    margin-top: 48px;
+    margin-top: 64px;
     display: block;
   }
   .phone-stage {
@@ -489,17 +490,18 @@
   }
 }
 
+@media (max-width: 600px) {
+  .flow-grid {
+    margin-top: 48px;
+  }
+}
+
 .bignum {
   padding-block: var(--section-m) var(--section-l);
   text-align: center;
 }
 /* Neben dem mitlaufenden Handy: Der Abstand Handy → Zahl sieht so groß aus wie oben
    der Abstand Überschrift → Handy (gemessen an den sichtbaren Kanten). */
-@media (max-width: 900px) {
-  .bignum {
-    padding-top: var(--section-s);
-  }
-}
 @media (min-width: 901px) {
   .flow {
     padding-bottom: 0;
@@ -509,6 +511,8 @@
   }
 }
 .bignum p:first-child {
+  /* Laufweite hinter der letzten Ziffer ausgleichen, sonst steht die Zahl rechts der Mitte */
+  padding-right: 0.187em;
   font-size: clamp(52px, 15vw, 300px);
   line-height: 0.95;
   letter-spacing: -0.055em;
@@ -592,6 +596,7 @@
   white-space: pre-line;
 }
 .tool p.body {
+  text-wrap: balance;
   margin-top: 16px;
   font-size: 16px;
 }
@@ -606,9 +611,6 @@
 /* Genau zwei Kacheln breit: für das Querformat und für drei Aufnahmen nebeneinander */
 .tool-wide {
   flex-basis: calc(2 * var(--tool-width) + var(--tool-gap));
-}
-.tool-wide p.body {
-  text-wrap: balance;
 }
 .tool-landscape img {
   width: 100%;
@@ -656,7 +658,7 @@
     display: none;
   }
   .gal {
-    margin-top: 36px;
+    margin-top: 40px;
   }
 }
 
@@ -837,7 +839,7 @@ thead .row {
   padding-block: var(--section-m);
 }
 .bento-grid {
-  margin-top: 52px;
+  margin-top: 64px;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   grid-template-rows: auto auto auto 1fr;
