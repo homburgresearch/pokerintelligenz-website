@@ -34,172 +34,256 @@
     "mass": "32×32",
     "sha256": "5bfd5099d1a90108d22b6e8e1c842fc2ef2ba625f6f4ebb906cfd474f1c4b178"
   },
+  "screenshots/de/eroeffnen-dunkel.png": {
+    "datum": "2026-12-25",
+    "original": "7-eroeffnen-dunkel.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "a245dd7be078b3902409f068b6b8d66010753e467387af9c2aff0254b2513048"
+  },
+  "screenshots/de/eroeffnen-hell.png": {
+    "datum": "2026-12-25",
+    "original": "7-eroeffnen-hell.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "003e5acac95eaba89008a8df573f633026923f01ebe92ec6874b9b95374af379"
+  },
   "screenshots/de/lernstand-dunkel.png": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-25",
     "original": "4-lernstand-dunkel.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
-    "sha256": "2ccfe13b73f075e54916d1cfc63fded07167473207026737f8de1a134739d7fb"
+    "sha256": "00d3c34a8b75678eb8dfb21ae5e134413dfa3b957cb2cb08824b6160183c2247"
   },
   "screenshots/de/lernstand-hell.png": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-25",
     "original": "4-lernstand-hell.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
-    "sha256": "d651a84266587b8ed789ffc8c1ec31466dd9c289dbdb347ba1c3213d019dc63c"
+    "sha256": "f82a75ce264f1890aea91ece9232cca7aadbf1c38b0a7d7e7fa40c1ff90cb69a"
   },
   "screenshots/de/lerntisch-dunkel.png": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-25",
     "original": "6-lerntisch-dunkel.png",
     "originalMass": "3420×1872",
     "mass": "1710×936",
-    "sha256": "97342fd35ee309f2102e6c9fc7e18c27cc67a538840e902454d6c3b540af2f80"
+    "sha256": "d16dc03ad0d5e2191b74e7e3b45028634f024e7e077e89bf21b518f406efc439"
   },
   "screenshots/de/lerntisch-hell.png": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-25",
     "original": "6-lerntisch-hell.png",
     "originalMass": "3420×1872",
     "mass": "1710×936",
-    "sha256": "b82e1ef9a731b558023ed068d35772bef2ac57ce1df9df4270cca9d38def0abe"
+    "sha256": "a7dff506720b0a21631f8a0a989f14a18c497b325edbc935e3693fa5be031713"
+  },
+  "screenshots/de/positionen-dunkel.png": {
+    "datum": "2026-12-25",
+    "original": "9-positionen-dunkel.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "b1196c72247f467bf33c36ff5ad59e999a3b9fd34471d884174d36e4b405faee"
+  },
+  "screenshots/de/positionen-hell.png": {
+    "datum": "2026-12-25",
+    "original": "9-positionen-hell.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "39ec14e245e0db1cbc9049eafcd2f9c0da7f6aaf529fb74325c10f2e9b3e1295"
   },
   "screenshots/de/rechner-dunkel.png": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-25",
     "original": "1-rechner-dunkel.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
-    "sha256": "cab580b333578b6000bc4729dff9553a1ce3ecb644151daafb285838190472f5"
+    "sha256": "119ccd2bdfbc48ad0cdba1c026a3c33811d2d57fb941fe630759db2de13f9478"
   },
   "screenshots/de/rechner-hell.png": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-25",
     "original": "1-rechner-hell.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
-    "sha256": "82730282577cdb4e7c98f899f8fb4813515c8c03f70f5e79e41d2aecb5c7a152"
+    "sha256": "3344f6c08b8965ad785fdf7c070c5c81375ee29864bc7d25f7843acafb6899f8"
   },
   "screenshots/de/sessions-dunkel.png": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-25",
     "original": "5-sessions-dunkel.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
-    "sha256": "a5cdf169c96da36d8fc486a768004297dd35c3d423e4633c457f2191f9a1a937"
+    "sha256": "88b6a58534d1397e39a5594a3e4508a913da8f4aa1eaaa96955e8946fb1fadc0"
   },
   "screenshots/de/sessions-hell.png": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-25",
     "original": "5-sessions-hell.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
-    "sha256": "c9b7779f70df976f928754131f0403c74b478a53e39d247a90443e25330df11c"
+    "sha256": "cb9bc9ff53852873e6c47b673b59c953bc6dc3ae75b64123a21b6a62bfffaba7"
   },
   "screenshots/de/solver-dunkel.png": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-25",
     "original": "2-solver-dunkel.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
     "sha256": "c5d56209eef42d529f24e114061a039b9ec2abf0ff1ed3bf334bddc6ec73bf2b"
   },
   "screenshots/de/solver-hell.png": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-25",
     "original": "2-solver-hell.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
     "sha256": "4d9bb42a2a9028060b07eac1177f07f59369f8cf05376dcb8e1eab215d5d7f94"
   },
   "screenshots/de/trainer-dunkel.png": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-25",
     "original": "3-trainer-dunkel.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
     "sha256": "5492a1bc0172446aee0f9aecb0a9b8f1f4ce55b7a75ce3af1346a5d4ba147e63"
   },
   "screenshots/de/trainer-hell.png": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-25",
     "original": "3-trainer-hell.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
     "sha256": "5ce77739bfc2e9f45f64422fc0318bae8939c6125768d262b0ebbae97f9a4943"
   },
+  "screenshots/de/verteidigen-dunkel.png": {
+    "datum": "2026-12-25",
+    "original": "8-verteidigen-dunkel.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "3cdeb2b9843ab0b6515df74a0281d2b4fdf6274a69ff0778e3b4ba8e2f6d6a5c"
+  },
+  "screenshots/de/verteidigen-hell.png": {
+    "datum": "2026-12-25",
+    "original": "8-verteidigen-hell.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "b2e01f5cd033a789f5eb974dd27d840db9af1b0e59ea781df14246518b718c27"
+  },
+  "screenshots/en/eroeffnen-dunkel.png": {
+    "datum": "2026-12-25",
+    "original": "7-eroeffnen-dunkel.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "2dcdd9c8a29cfc1b493bb77131c6786371e2128f57b5a0ffbc0ebdfff08d51d4"
+  },
+  "screenshots/en/eroeffnen-hell.png": {
+    "datum": "2026-12-25",
+    "original": "7-eroeffnen-hell.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "829efc9c871171f4a2812cfdfcb1180255b09e4154dab11a16e270107a676940"
+  },
   "screenshots/en/lernstand-dunkel.png": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-25",
     "original": "4-lernstand-dunkel.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
-    "sha256": "85a03c38cdd656d42a7238a3969d7482f65598c488b6ccb776c3220cda0bef2b"
+    "sha256": "5b78ce684ea59a08be25cc65943c4370d075499020b3ead3e73c3365c3cf7017"
   },
   "screenshots/en/lernstand-hell.png": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-25",
     "original": "4-lernstand-hell.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
-    "sha256": "28f529b31dac2599a18ffd53f3707a6db6cb7333ac8596000f4c188c2465a182"
+    "sha256": "d21964073fc66b5faf99ce9fa1a12ff9de9acd0a45759aec14aa1590f51de3f1"
   },
   "screenshots/en/lerntisch-dunkel.png": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-25",
     "original": "6-lerntisch-dunkel.png",
     "originalMass": "3420×1872",
     "mass": "1710×936",
-    "sha256": "08d731224e47dc8be92bcc6ac4170e8188a58eaff391627836c26106b084e7cf"
+    "sha256": "89a94db1d9670744981c563d95f7125d4803cc0c6c5049f59ea85489cceba88d"
   },
   "screenshots/en/lerntisch-hell.png": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-25",
     "original": "6-lerntisch-hell.png",
     "originalMass": "3420×1872",
     "mass": "1710×936",
-    "sha256": "ce61e5785de21b68eda8a070d63e3f55b1522df18f4ac3fbe96d855d9894217f"
+    "sha256": "994bd18a9aa90adf320ca450d2b76df8a95fd2d8d725b822e8aa9bc61a57f49a"
+  },
+  "screenshots/en/positionen-dunkel.png": {
+    "datum": "2026-12-25",
+    "original": "9-positionen-dunkel.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "367aabaf323ac9218a0c260a130f0d9b64421b3bc9d2382f51e2218df1ff018b"
+  },
+  "screenshots/en/positionen-hell.png": {
+    "datum": "2026-12-25",
+    "original": "9-positionen-hell.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "6bc42fbd8109a28913cc9b9ac3129a95984fbfceba57df3fb434f680215bf673"
   },
   "screenshots/en/rechner-dunkel.png": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-25",
     "original": "1-rechner-dunkel.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
-    "sha256": "1d14699c30c7f04a07801284963ae1e1d615431ace7d6da75637ad6a24ecca46"
+    "sha256": "a7cbe3bf0f52be38a9328d1415b3e09ced1cee920eaec3c5e2bb0150d200021b"
   },
   "screenshots/en/rechner-hell.png": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-25",
     "original": "1-rechner-hell.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
-    "sha256": "f9ecc7d9b2a7d7cd700d6356e3266b8d8c5332f331da6aefd3e85d65c5fa4a13"
+    "sha256": "d25aec849b98e41b6c1f74c70f05174314448bd9d9e4b52b3a289d58d42e258f"
   },
   "screenshots/en/sessions-dunkel.png": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-25",
     "original": "5-sessions-dunkel.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
-    "sha256": "885bcd951b4e0992f77151e8c525b4cc5a880c7562e0d439aa433b363c8d0e33"
+    "sha256": "5cd3e20a7d8d13bc6eafbbe62bdfb52ab8dfd07f9826fb542a1dc35b71bbbe3b"
   },
   "screenshots/en/sessions-hell.png": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-25",
     "original": "5-sessions-hell.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
-    "sha256": "a39a3a1e0f62b935554984b0f34b440c8aba6326b9eec01d0557d034d1e2126f"
+    "sha256": "ea5766d81198b9ccb98dfc091be59173cff2f15ee148dda7d18ec881f39f1c34"
   },
   "screenshots/en/solver-dunkel.png": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-25",
     "original": "2-solver-dunkel.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
     "sha256": "5b9796e0f01b0dd0508159aa43d0090e9a65479c5ab56380022ce904c0d0a8a6"
   },
   "screenshots/en/solver-hell.png": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-25",
     "original": "2-solver-hell.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
     "sha256": "23172674387e70cecfa9de8f586105859e06c24a99924559da5e0455c1e3add0"
   },
   "screenshots/en/trainer-dunkel.png": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-25",
     "original": "3-trainer-dunkel.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
     "sha256": "681bee7ff846d1e0a151082318899904b0fa2006d551f715a0cd975af8cc9324"
   },
   "screenshots/en/trainer-hell.png": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-25",
     "original": "3-trainer-hell.png",
     "originalMass": "1872×3420",
     "mass": "936×1710",
     "sha256": "17d8f9be51287242ff8aaf548df75e8bd5166920cdaa3750b529fe77f0b85ce3"
+  },
+  "screenshots/en/verteidigen-dunkel.png": {
+    "datum": "2026-12-25",
+    "original": "8-verteidigen-dunkel.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "cf9a83b62f934b514ad4a17fc04aaa7423448b17cf2bdc6b431955db9a74d266"
+  },
+  "screenshots/en/verteidigen-hell.png": {
+    "datum": "2026-12-25",
+    "original": "8-verteidigen-hell.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "546808364675aa82ec6a4aa4b46e14e5c5de2706fccfe8d83cefc26db370353a"
   }
 }

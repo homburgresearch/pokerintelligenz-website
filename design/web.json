@@ -32,7 +32,17 @@
     "hochformat": { "breite": 1872, "hoehe": 3420 },
     "ziel": { "breite": 936, "hoehe": 1710 },
     "toleranz": 0.003,
-    "namen": ["rechner", "solver", "trainer", "lernstand", "sessions", "lerntisch"]
+    "namen": [
+      "rechner",
+      "solver",
+      "trainer",
+      "lernstand",
+      "sessions",
+      "lerntisch",
+      "eroeffnen",
+      "verteidigen",
+      "positionen"
+    ]
   },
   "icon": {
     "quelle": "app-icon-1024.png",
