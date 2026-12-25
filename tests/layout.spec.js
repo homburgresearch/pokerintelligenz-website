@@ -315,3 +315,30 @@ test('iPad im Querformat: Ergebnis steht neben dem Raster', async ({ page }) => 
   expect(m.gridHeight).toBeLessThan(700);
   expect(m.solverCard).toBeGreaterThan(m.solverText);
 });
+
+test('iPhone im Querformat: Handy und Ergebnis passen ins Bild', async ({ page }) => {
+  await page.setViewportSize({ width: 852, height: 343 });
+  await page.goto('');
+  const m = await page.evaluate(() => {
+    const box = (sel) => document.querySelector(sel).getBoundingClientRect();
+    return {
+      heroPhoneBottom: box('.hero-phones .hp-front').bottom,
+      gridRight: box('.eq-grid').right,
+      gridHeight: box('.eq-grid').height,
+      resultLeft: box('.eq-read').left,
+      resultHeight: box('.eq-read').height,
+      stagePhone: box('.phone-stage .phone').height,
+      screen: window.innerHeight,
+    };
+  });
+  expect(m.heroPhoneBottom).toBeLessThanOrEqual(m.screen);
+  expect(m.resultLeft).toBeGreaterThan(m.gridRight);
+  expect(m.gridHeight).toBeLessThanOrEqual(m.screen);
+  expect(m.resultHeight).toBeLessThanOrEqual(m.screen - 56);
+  expect(m.stagePhone).toBeGreaterThan(0);
+  expect(m.stagePhone).toBeLessThanOrEqual(m.screen - 56);
+
+  await page.locator('.menu-btn').click();
+  const menu = await page.locator('.nav-links').boundingBox();
+  expect(menu.y + menu.height).toBeLessThanOrEqual(m.screen);
+});

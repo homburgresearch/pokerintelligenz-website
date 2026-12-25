@@ -78,6 +78,12 @@
   border-top: 1px solid var(--separator);
   padding: 40px 40px 0 0;
 }
+/* Alle drei Stationen nebeneinander, sobald sie passen */
+@media (min-width: 701px) {
+  .station {
+    flex-basis: 220px;
+  }
+}
 .station::before {
   content: '';
   position: absolute;

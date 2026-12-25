@@ -57,8 +57,7 @@ button {
   color: inherit;
 }
 .w {
-  padding-inline: max(var(--gutter), env(safe-area-inset-left))
-    max(var(--gutter), env(safe-area-inset-right));
+  padding-inline: var(--gutter);
 }
 .skip {
   position: absolute;

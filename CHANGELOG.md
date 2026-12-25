@@ -13,6 +13,7 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 - Breite Werkzeug-Kacheln sind genau zwei schmale breit, alle Handys darin gleich groß.
 - Abstände der Startseite angeglichen: Überschrift zu Inhalt überall gleich, große Zahl genau mittig, keine einzelnen Restwörter in Kacheln und Fragen.
 - Unterseiten: ausgeglichene Umbrüche in Überschriften, Kacheln und Rechtstexten.
+- iPhone im Querformat: Startbereich, Raster und Ablauf zweispaltig, Menü passt ganz auf den Bildschirm.
 - Linie unter der Kopfleiste entfernt (war je nach Hintergrund mal sichtbar, mal nicht).
 - Neues Bild „Solver-Details“ in der Solver-Kachel (Erwartungswert und Genauigkeit), Lerntisch auf Englisch mit „€8“.
 - iPad im Querformat: Gewinnchance neben dem Raster, Solver zweispaltig, Datenschutz-Kacheln zwei und zwei.
