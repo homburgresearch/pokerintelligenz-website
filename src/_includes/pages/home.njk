@@ -4,7 +4,7 @@
 {%- set heart = icons.suitPath("h") | trim -%}
 {%- set stepGlow = ["var(--blue-tint)", "var(--indigo-tint)", "var(--orange-tint)"] -%}
 {%- set stepColor = ["var(--blue)", "var(--indigo)", "var(--orange)"] -%}
-{%- set toolColor = ["var(--blue)", "var(--green)", "var(--orange)", "var(--green)", "var(--red)", "var(--indigo)"] -%}
+{%- set toolColor = ["var(--blue)", "var(--green)", "var(--orange)", "var(--blue)", "var(--green)", "var(--red)", "var(--indigo)"] -%}
 {%- set actionColor = ["var(--blue)", "var(--indigo)", "var(--orange)"] -%}
 {%- set smallColor = ["var(--text)", "var(--orange)", "var(--green)"] -%}
 {%- set dec = "," if lang == "de" else "." -%}
@@ -110,11 +110,15 @@
   </div>
   <div class="gal w" id="gallery" tabindex="0" role="region" aria-label="{{ h.tools.galleryLabel }}">
     {%- asyncEach item in h.tools.items %}
-    <article class="tool card lift{% if item.image == "lerntisch" %} tool-wide{% endif %}">
+    <article class="tool card lift{% if item.images %} tool-wide{% elif item.image == "lerntisch" %} tool-wide tool-landscape{% endif %}">
       <p class="eyebrow" style="color:{{ toolColor[loop.index0] }}">{{ item.label }}</p>
       <h3 class="h3">{{ item.title }}</h3>
       <p class="body">{{ item.text }}</p>
+      {%- if item.images %}
+      <div class="tool-trio">{% asyncEach shot in item.images %}{% screenshot shot.image, shot.alt, lang %}{% endeach %}</div>
+      {%- else %}
       {% screenshot item.image, item.alt, lang, "", false, "(max-width: 600px) 72vw, 720px" if item.image == "lerntisch" else "" %}
+      {%- endif %}
     </article>
     {%- endeach %}
   </div>

@@ -601,17 +601,46 @@
   padding-top: 40px;
   box-sizing: content-box;
 }
-/* Aufnahme im Querformat: breitere Kachel, damit das Bild so groß wirkt wie die anderen */
+/* Breitere Kachel für das Querformat und für drei Aufnahmen nebeneinander */
 .tool-wide {
   flex-basis: clamp(560px, 52vw, 920px);
 }
-.tool-wide img {
+.tool-landscape img {
   width: 100%;
   margin-block: auto;
+}
+.tool-trio {
+  margin-top: auto;
+  padding-top: 40px;
+  display: flex;
+}
+.tool-trio img {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  padding-top: 0;
+  margin: 0;
 }
 @media (max-width: 600px) {
   .tool {
     flex-basis: 82vw;
+  }
+  /* Drei Aufnahmen gestaffelt wie im Kopf der Seite, die mittlere groß davor */
+  .tool-trio {
+    align-items: center;
+    justify-content: center;
+  }
+  .tool-trio img {
+    flex: none;
+    width: 56%;
+    opacity: 0.5;
+  }
+  .tool-trio img:nth-child(2) {
+    position: relative;
+    z-index: 1;
+    width: 72%;
+    margin-inline: -42%;
+    opacity: 1;
   }
   .arrows {
     display: none;

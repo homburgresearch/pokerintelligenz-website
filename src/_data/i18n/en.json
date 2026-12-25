@@ -124,7 +124,7 @@
     "bignum": "2,598,960",
     "bignumText": "Five-card hands. Every single one evaluated. From the flop on, your equity is exact. No estimate.",
     "tools": {
-      "h2a": "Six tools.",
+      "h2a": "Seven tools.",
       "h2b": "Zero excuses.",
       "galleryLabel": "Tools in the app",
       "prev": "Previous",
@@ -150,6 +150,25 @@
           "text": "20 hands a day. Each one explained.",
           "image": "trainer",
           "alt": "Trainer asking whether you call 120 with queen-jack of hearts, with the daily round above"
+        },
+        {
+          "label": "Study cards",
+          "title": "Seat first.\nHand second.",
+          "text": "Which hands to play from which seat, at a glance. Simplified standard ranges for 6-max, 100 BB.",
+          "images": [
+            {
+              "image": "positionen",
+              "alt": "Study card Positions: table with six seats, each seat explained below"
+            },
+            {
+              "image": "eroeffnen",
+              "alt": "Study card Open: chart for the button with 41% of all hands"
+            },
+            {
+              "image": "verteidigen",
+              "alt": "Study card Defend: button against a cutoff open, 3-bet with 5%, call with 10% of all hands"
+            }
+          ]
         },
         {
           "label": "Practice table",

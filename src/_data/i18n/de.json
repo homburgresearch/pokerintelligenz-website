@@ -124,7 +124,7 @@
     "bignum": "2.598.960",
     "bignumText": "Fünf-Karten-Hände. Jede einzelne bewertet. Ab dem Flop ist deine Equity exakt. Keine Schätzung.",
     "tools": {
-      "h2a": "Sechs Werkzeuge.",
+      "h2a": "Sieben Werkzeuge.",
       "h2b": "Null Ausreden.",
       "galleryLabel": "Werkzeuge der App",
       "prev": "Zurück",
@@ -150,6 +150,25 @@
           "text": "20 Hände am Tag. Jede mit Erklärung.",
           "image": "trainer",
           "alt": "Trainer fragt, ob du mit Dame-Bube in Herz 120 callst, darüber die Tagesrunde"
+        },
+        {
+          "label": "Lernkarten",
+          "title": "Erst der Platz.\nDann die Hand.",
+          "text": "Welche Hände du wo spielst, auf einen Blick. Vereinfachte Standard-Ranges für 6-max, 100 BB.",
+          "images": [
+            {
+              "image": "positionen",
+              "alt": "Lernkarte Positionen: Tisch mit sechs Plätzen, darunter jeder Platz erklärt"
+            },
+            {
+              "image": "eroeffnen",
+              "alt": "Lernkarte Eröffnen: Chart für den Button mit 41 % aller Hände"
+            },
+            {
+              "image": "verteidigen",
+              "alt": "Lernkarte Verteidigen: Button gegen eine Eröffnung vom Cutoff, 3-Bet mit 5 %, Call mit 10 % aller Hände"
+            }
+          ]
         },
         {
           "label": "Lerntisch",
