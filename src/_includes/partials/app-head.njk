@@ -19,3 +19,15 @@
   }
 }
     </script>
+{%- if lang == "de" %}
+    {#- Name der Webseite für Google. Google liest ihn nur auf der obersten Startseite. #}
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "{{ t.appName }}",
+  "alternateName": "pokerintelligenz.com",
+  "url": "{{ site.url }}/"
+}
+    </script>
+{%- endif %}

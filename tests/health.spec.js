@@ -129,7 +129,16 @@ test('App-Banner und Angaben zur App nur auf den Startseiten', async ({ page }, 
   ]) {
     await page.goto(path);
     await expect(banner).toHaveAttribute('content', 'app-id=6846281688');
-    const app = JSON.parse(await data.textContent());
+    const [app, ...others] = (await data.allTextContents()).map((text) => JSON.parse(text));
+    // Den Namen der Webseite liest Google nur auf der obersten Startseite
+    const website = {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'Poker Intelligenz',
+      alternateName: 'pokerintelligenz.com',
+      url: 'https://pokerintelligenz.com/',
+    };
+    expect(others).toEqual(path === '' ? [website] : []);
     expect(app).toEqual({
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
