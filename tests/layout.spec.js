@@ -375,3 +375,22 @@ test('Mac: Die Karte mit dem Raster passt ganz ins Fenster', async ({ page }) =>
     expect(card.height).toBeLessThanOrEqual(height - 56);
   }
 });
+
+test('iPhone im Hochformat: Prozentwert bleibt beim Antippen des Rasters im Bild', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 393, height: 660 });
+  await page.goto('');
+  const m = await page.evaluate(() => {
+    const box = (sel) => document.querySelector(sel).getBoundingClientRect();
+    return {
+      value: box('.eq-val').top,
+      gridTop: box('.eq-grid').top,
+      gridBottom: box('.eq-grid').bottom,
+      stats: box('.stats').top,
+    };
+  });
+  expect(m.gridBottom - m.value).toBeLessThanOrEqual(660 - 56);
+  expect(m.gridTop).toBeGreaterThan(m.value);
+  expect(m.stats).toBeGreaterThan(m.gridBottom);
+});

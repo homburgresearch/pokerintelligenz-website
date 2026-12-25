@@ -468,3 +468,6 @@
   font-size: 16px;
   padding: 0 24px;
 }
+.legal-body .keep {
+  white-space: nowrap;
+}

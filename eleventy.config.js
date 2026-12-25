@@ -62,6 +62,13 @@ export default function (eleventyConfig) {
     })),
   );
 
+  // „E-Mail“ in den Überschriften eines Rechtstextes nie am Bindestrich trennen
+  eleventyConfig.addFilter('keepWords', (html) =>
+    String(html).replace(/<h3[\s\S]*?<\/h3>/g, (heading) =>
+      heading.replaceAll('E-Mail', '<span class="keep">E-Mail</span>'),
+    ),
+  );
+
   // Adresse derselben Seite in einer anderen Sprache
   eleventyConfig.addFilter('pageUrl', (site, key, lang) => site.pages[key][lang]);
 

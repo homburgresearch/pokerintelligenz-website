@@ -31,7 +31,7 @@
       {%- for entry in legal | toc %}<a href="#{{ entry.id }}">{{ entry.title }}</a>{% endfor %}
     </nav>
     <div class="legal-body">
-      {{ legal | safe }}
+      {{ legal | keepWords | safe }}
     </div>
   </div>
 </section>

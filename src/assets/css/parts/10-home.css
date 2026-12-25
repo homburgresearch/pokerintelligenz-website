@@ -317,17 +317,30 @@
   overflow-wrap: break-word;
 }
 @media (max-width: 600px) {
+  /* Ergebnis oben, Raster direkt darunter, Kennzahlen am Ende: So bleibt der Prozentwert
+     im Bild, auch wenn man eine Hand ganz unten antippt */
   .eq {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
   .eq-read {
+    display: contents;
+  }
+  .eq-read > * {
     order: -1;
-    gap: 16px;
-    padding: 8px 8px 0;
+    margin-inline: 8px;
+  }
+  .eq-read > .eyebrow {
+    margin-top: 8px;
+  }
+  .eq-read > .stats,
+  .eq-read > .small {
+    order: 1;
   }
   .eq-grid-wrap {
     flex: none;
+    margin-top: 8px;
   }
   .eq-top {
     display: flex;
@@ -789,6 +802,7 @@
   gap: 12px;
 }
 .gto-head p {
+  white-space: nowrap;
   font-size: 24px;
   font-weight: 700;
 }
