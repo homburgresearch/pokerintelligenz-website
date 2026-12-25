@@ -32,6 +32,12 @@
   gap: 28px;
   min-height: 200px;
 }
+/* Vier Kacheln: zwei und zwei, bis alle vier nebeneinander passen */
+@media (min-width: 601px) and (max-width: 1340px) {
+  .tile {
+    flex-basis: 40%;
+  }
+}
 .tile > p:first-child {
   font-size: 28px;
   line-height: 1.1;
@@ -116,6 +122,7 @@
   font-weight: 600;
 }
 .toc a {
+  text-wrap: pretty;
   display: block;
   padding: 8px 0;
   color: var(--text-secondary);

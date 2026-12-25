@@ -158,7 +158,8 @@
   text-align: left;
 }
 .eq-grid-wrap {
-  flex: 1.2 1 480px;
+  /* Ab iPad im Querformat stehen Raster und Ergebnis nebeneinander */
+  flex: 1.2 1 420px;
   min-width: 0;
 }
 .eq-grid {
@@ -672,7 +673,7 @@
   align-items: center;
 }
 .solver-text {
-  flex: 1 1 440px;
+  flex: 1 1 400px;
   min-width: 0;
 }
 .solver-text h2 {
@@ -712,10 +713,14 @@
   color: var(--text-secondary);
 }
 .gto {
-  flex: 1 1 480px;
+  flex: 1 1 420px;
   min-width: 0;
-  max-width: 720px;
   padding: clamp(20px, 3.4vw, 56px);
+}
+@media (min-width: 1024px) {
+  .gto {
+    max-width: 720px;
+  }
 }
 .gto-head {
   display: flex;
@@ -746,6 +751,13 @@
   margin-left: 8px;
   font-size: 15px;
   color: var(--text-secondary);
+}
+/* Schmale Karte (Handy, iPad im Querformat): Der Satz steht unter den Karten */
+@media (max-width: 480px), (min-width: 1010px) and (max-width: 1180px) {
+  .board span.small {
+    flex-basis: 100%;
+    margin: 8px 0 0;
+  }
 }
 .mix {
   margin-top: 28px;
@@ -819,10 +831,6 @@ thead .row {
     font-size: 16px;
     gap: 12px;
     grid-template-columns: minmax(0, 1fr) auto 72px;
-  }
-  .board .small {
-    flex-basis: 100%;
-    margin: 8px 0 0 !important;
   }
 }
 @media (max-width: 350px) {

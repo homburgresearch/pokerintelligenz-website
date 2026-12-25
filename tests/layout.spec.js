@@ -297,3 +297,21 @@ test('Startseite: gleicher Abstand zwischen Überschrift und Inhalt', async ({ p
   // Am Computer steht daneben das mitlaufende Handy, dort ist der Abstand bewusst größer
   expect(m.flow).toBe(m.width > 900 ? 80 : expected);
 });
+
+test('iPad im Querformat: Ergebnis steht neben dem Raster', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto('');
+  const m = await page.evaluate(() => {
+    const box = (sel) => document.querySelector(sel).getBoundingClientRect();
+    return {
+      gridRight: box('.eq-grid').right,
+      gridHeight: box('.eq-grid').height,
+      resultLeft: box('.eq-read').left,
+      solverText: box('.solver-text').right,
+      solverCard: box('.gto').left,
+    };
+  });
+  expect(m.resultLeft).toBeGreaterThan(m.gridRight);
+  expect(m.gridHeight).toBeLessThan(700);
+  expect(m.solverCard).toBeGreaterThan(m.solverText);
+});
