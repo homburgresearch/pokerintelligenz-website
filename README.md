@@ -134,7 +134,7 @@ Die Adressen haben keine Endung: `/hilfe`, `/datenschutz`, `/impressum`. Mit `.h
 
 ## Wenn die App im App Store ist
 
-- Den App-Store-Knopf prüfen: Bis dahin antwortet Apple unter `appStoreUrl` (`site.js`) mit 404.
+- In `site.js` zuerst `APP_STORE_ID` auf die Nummer der veröffentlichten App setzen, dann `appAvailable: true`. Damit kommen App-Store-Knopf, App-Banner in Safari und der Download-Link für Suchmaschinen zurück.
 - Texte zu Pro und Version 1.1 an die veröffentlichte App anpassen, in beiden Sprachen.
 
 ## Rechte

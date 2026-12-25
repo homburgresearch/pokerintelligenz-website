@@ -5,6 +5,10 @@ export default {
   // Öffentliche Adresse ohne Schrägstrich am Ende
   url: process.env.SITE_URL || 'https://pokerintelligenz.com',
 
+  // Schalter: Ist die App im App Store? Bei false steht statt des Knopfs „Kommt bald im App Store“,
+  // App-Banner in Safari und installUrl für Suchmaschinen fehlen. Vor dem Einschalten die ID prüfen.
+  appAvailable: false,
+
   // Link zur App im App Store. Ohne Ländercode leitet Apple in den Store des Besuchers.
   // Die ID steht auch in der App (ReviewPrompt.swift).
   appStoreId: APP_STORE_ID,

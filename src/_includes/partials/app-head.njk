@@ -1,6 +1,8 @@
 {#- Nur auf den Startseiten: App-Banner in Safari und Angaben zur App für Suchmaschinen.
     Bewertungen kommen hier erst hinein, wenn es echte gibt. -#}
+{%- if site.appAvailable %}
     <meta name="apple-itunes-app" content="app-id={{ site.appStoreId }}">
+{%- endif %}
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -9,7 +11,9 @@
   "operatingSystem": "{{ t.home.operatingSystem }}",
   "applicationCategory": "GameApplication",
   "url": "{{ site.url }}{{ site.pages.home[lang] }}",
+{%- if site.appAvailable %}
   "installUrl": "{{ site.appStoreUrl }}",
+{%- endif %}
   "image": "{{ site.url }}/images/social/og-{{ lang }}.jpg",
   "inLanguage": {{ site.languages | json | safe }},
   "offers": {

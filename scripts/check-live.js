@@ -57,8 +57,10 @@ for (const page of pages) {
     errors.push(`Footer zeigt © ${copyright[1]} statt ${year}: ${page}`);
 }
 
-const store = await status(site.appStoreUrl);
-if (store !== 200) notes.push(`App-Store-Link antwortet mit ${store}: ${site.appStoreUrl}`);
+if (site.appAvailable) {
+  const store = await status(site.appStoreUrl);
+  if (store !== 200) notes.push(`App-Store-Link antwortet mit ${store}: ${site.appStoreUrl}`);
+}
 
 const contact = await status(`${site.contactUrl}/aufgabe`);
 if (contact !== 200) errors.push(`Kontaktformular antwortet mit ${contact}`);

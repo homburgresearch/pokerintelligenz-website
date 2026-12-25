@@ -39,6 +39,13 @@
 .store-official:hover {
   opacity: 0.8;
 }
+/* Bis die App im App Store ist (site.js, appAvailable): ruhiger Hinweis statt Knopf, steht hinter dem Knopf daneben */
+.store-soon {
+  order: 1;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text);
+}
 .store-t {
   display: flex;
   flex-direction: column;

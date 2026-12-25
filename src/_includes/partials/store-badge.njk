@@ -1,4 +1,6 @@
-{%- if site.officialStoreBadge -%}
+{%- if not site.appAvailable -%}
+<p class="store-soon">{{ t.common.storeSoon }}</p>
+{%- elif site.officialStoreBadge -%}
 <a class="store store-official" href="{{ site.appStoreUrl }}"><img src="/images/brand/app-store-badge-{{ lang }}.svg" alt="{{ t.common.storeLabel }}" width="156" height="52"></a>
 {%- else -%}
 <a class="store" href="{{ site.appStoreUrl }}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 7.5v7"/><path d="m8.8 11.6 3.2 3.2 3.2-3.2"/></svg><span class="store-t"><small>{{ t.common.storeSmall }}</small><b>{{ t.common.storeBig }}</b></span></a>

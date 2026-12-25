@@ -3,6 +3,7 @@
 import { readdirSync } from 'node:fs';
 import path from 'node:path';
 import { test, expect } from '@playwright/test';
+import site from '../src/_data/site.js';
 import { allPages, hiddenPages, redirects } from './pages.js';
 
 const onlyLaptopAndPhone = (info) =>
@@ -119,6 +120,18 @@ test('Startseite: genau ein Bild lädt mit Vorrang', async ({ page }, info) => {
   }
 });
 
+test('App-Store-Knopf nur, wenn die App im App Store ist', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'einmal genügt');
+  for (const [path, text] of [
+    ['', 'Kommt bald im App Store'],
+    ['en/', 'Coming soon to the App Store'],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator('a[href*="apps.apple.com"]')).toHaveCount(site.appAvailable ? 2 : 0);
+    await expect(page.locator('.store-soon')).toHaveText(site.appAvailable ? [] : [text, text]);
+  }
+});
+
 test('App-Banner und Angaben zur App nur auf den Startseiten', async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop', 'einmal genügt');
   const banner = page.locator('meta[name="apple-itunes-app"]');
@@ -128,7 +141,9 @@ test('App-Banner und Angaben zur App nur auf den Startseiten', async ({ page }, 
     ['en/', 'https://pokerintelligenz.com/en/', 'iOS 17 or later', 'og-en.jpg'],
   ]) {
     await page.goto(path);
-    await expect(banner).toHaveAttribute('content', 'app-id=6846281688');
+    if (site.appAvailable)
+      await expect(banner).toHaveAttribute('content', `app-id=${site.appStoreId}`);
+    else await expect(banner).toHaveCount(0);
     const [app, ...others] = (await data.allTextContents()).map((text) => JSON.parse(text));
     // Den Namen der Webseite liest Google nur auf der obersten Startseite
     const website = {
@@ -146,7 +161,7 @@ test('App-Banner und Angaben zur App nur auf den Startseiten', async ({ page }, 
       operatingSystem: system,
       applicationCategory: 'GameApplication',
       url,
-      installUrl: 'https://apps.apple.com/app/id6846281688',
+      ...(site.appAvailable && { installUrl: site.appStoreUrl }),
       image: `https://pokerintelligenz.com/images/social/${image}`,
       inLanguage: ['de', 'en'],
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },

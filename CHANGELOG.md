@@ -6,6 +6,7 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 
 ### Neu
 
+- App-Store-Knopf bis zur Veröffentlichung ausgeschaltet (`appAvailable` in `site.js`), dafür „Kommt bald im App Store“.
 - Startseiten: App-Banner für Safari und Angaben zur App für Suchmaschinen (schema.org).
 - Startseite: „Poker Intelligenz“ als Name der Webseite für Google angegeben.
 - Werkzeuge: Lerntisch und Lernkarten ergänzt, jetzt sieben. Lernkarten zeigen Positionen, Eröffnen und Verteidigen.
