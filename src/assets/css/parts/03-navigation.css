@@ -6,7 +6,7 @@
   background: var(--page-glass);
   -webkit-backdrop-filter: saturate(180%) blur(24px);
   backdrop-filter: saturate(180%) blur(24px);
-  border-bottom: 1px solid var(--separator);
+  /* Keine Linie unten: Sie sticht auf Schwarz heraus und verschwindet vor grauen Kacheln */
   padding-top: env(safe-area-inset-top);
 }
 .nav-in {

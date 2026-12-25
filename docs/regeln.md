@@ -22,7 +22,7 @@ Aufnahmen und App-Icon kommen nie direkt nach `src/images/`. Der Weg ist immer:
 1. Die App liefert die Aufnahmen im iPhone-Rahmen, je Bildschirm hell und dunkel, als PNG mit **transparentem Hintergrund** (Ordner „transparent“, nicht „schwarz“).
 2. Aufnahmen nach `rohbilder/de/` oder `rohbilder/en/` legen, so wie sie kommen, z. B. `1-rechner-hell.png`. Das App-Icon (`app-icon-1024.png`) kommt nach `rohbilder/icon/`.
 3. `npm run images:check` prüft jedes Bild:
-   - Name bekannt (`rechner`, `solver`, `trainer`, `lernstand`, `sessions`, `lerntisch`, `eroeffnen`, `verteidigen`, `positionen`) und endet auf `-hell` oder `-dunkel`
+   - Name bekannt (`rechner`, `solver`, `solver-details`, `trainer`, `lernstand`, `sessions`, `lerntisch`, `eroeffnen`, `verteidigen`, `positionen`) und endet auf `-hell` oder `-dunkel`
    - PNG, Hintergrund transparent
    - Seitenverhältnis des iPhone-Rahmens (1872 × 3420, Lerntisch quer)
    - mindestens 1872 px an der kurzen Seite

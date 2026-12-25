@@ -188,8 +188,8 @@
           "label": "Solver",
           "title": "The truth\nin big blinds.",
           "text": "Check or bet. With expected value (EV) and openly shown accuracy.",
-          "image": "solver",
-          "alt": "Solver with a solved hand on the river: check 92.9% of the time"
+          "image": "solver-details",
+          "alt": "Solver details on the river: check and bet 33% at +3.42 BB each, accuracy 0.1% of the pot"
         }
       ]
     },

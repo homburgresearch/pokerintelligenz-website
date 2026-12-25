@@ -188,8 +188,8 @@
           "label": "Solver",
           "title": "Die Wahrheit\nin Big Blinds.",
           "text": "Check oder Bet. Mit Erwartungswert (EV) und offen gezeigter Genauigkeit.",
-          "image": "solver",
-          "alt": "Solver mit gelöster Hand am River: Check zu 92,9 %"
+          "image": "solver-details",
+          "alt": "Solver-Details am River: Check und Bet 33 % je +3,42 BB, Genauigkeit 0,1 % des Pots"
         }
       ]
     },
