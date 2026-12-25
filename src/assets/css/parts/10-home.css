@@ -145,12 +145,13 @@
 }
 
 .eq {
+  --eq-padding: clamp(16px, 3.4vw, 56px);
   /* unter dem Startbereich so viel Luft wie darüber */
   margin: var(--section-l) 0 0;
   background: var(--background);
   border: 1px solid var(--separator);
   border-radius: var(--radius-container);
-  padding: clamp(16px, 3.4vw, 56px);
+  padding: var(--eq-padding);
   display: flex;
   flex-wrap: wrap;
   gap: clamp(28px, 4vw, 72px);
@@ -361,6 +362,13 @@
   }
   .eq-grid {
     gap: 2px;
+  }
+}
+/* Niedriges Fenster am Mac: Das Raster wird nur so groß, dass die ganze Karte unter die
+   Navigation passt (56 Navigation, 32 Luft, 36 Farbskala) */
+@media (min-width: 1010px) {
+  .eq-grid-wrap {
+    max-width: max(420px, calc(100svh - 124px - 2 * var(--eq-padding)));
   }
 }
 /* iPad im Hochformat und iPhone im Querformat: Ergebnis neben dem Raster, alles kompakter */

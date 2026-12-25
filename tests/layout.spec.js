@@ -362,3 +362,16 @@ test('iPad im Hochformat: Raster, Ablauf und Pro stehen nebeneinander', async ({
     expect(Math.abs(m.plans[0] - m.plans[1])).toBeLessThan(1);
   }
 });
+
+test('Mac: Die Karte mit dem Raster passt ganz ins Fenster', async ({ page }) => {
+  for (const [width, height] of [
+    [1280, 680],
+    [1470, 800],
+    [1792, 980],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('');
+    const card = await page.locator('.eq').boundingBox();
+    expect(card.height).toBeLessThanOrEqual(height - 56);
+  }
+});
