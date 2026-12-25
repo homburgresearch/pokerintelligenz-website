@@ -394,3 +394,14 @@ test('iPhone im Hochformat: Prozentwert bleibt beim Antippen des Rasters im Bild
   expect(m.gridTop).toBeGreaterThan(m.value);
   expect(m.stats).toBeGreaterThan(m.gridBottom);
 });
+
+test('iPhone: Links im Inhaltsverzeichnis mindestens 44px hoch', async ({ page }, info) => {
+  test.skip(info.project.name !== 'iphone-15', 'einmal genügt');
+  for (const path of ['datenschutz', 'en/privacy']) {
+    await page.goto(path);
+    const heights = await page
+      .locator('.toc a')
+      .evaluateAll((links) => links.map((link) => link.getBoundingClientRect().height));
+    expect(Math.min(...heights)).toBeGreaterThanOrEqual(44);
+  }
+});
