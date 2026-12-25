@@ -6,6 +6,7 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 
 ### Neu
 
+- Startseiten: App-Banner für Safari und Angaben zur App für Suchmaschinen (schema.org).
 - Eigene Domain pokerintelligenz.com. Adressen ohne `.html`, die Hilfe liegt unter `/hilfe`. Alte Adressen leiten weiter.
 - Sicherheitsprüfung mit CodeQL bei jeder Änderung und einmal pro Woche.
 - Regelwerk in `docs/regeln.md`, automatisch geprüft vor jedem Commit und auf GitHub.

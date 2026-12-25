@@ -1,11 +1,14 @@
 // Zentrale Einstellungen der Webseite. Änderungen hier wirken auf allen Seiten.
+const APP_STORE_ID = '6846281688';
+
 export default {
   // Öffentliche Adresse ohne Schrägstrich am Ende
   url: process.env.SITE_URL || 'https://pokerintelligenz.com',
 
   // Link zur App im App Store. Ohne Ländercode leitet Apple in den Store des Besuchers.
   // Die ID steht auch in der App (ReviewPrompt.swift).
-  appStoreUrl: 'https://apps.apple.com/app/id6846281688',
+  appStoreId: APP_STORE_ID,
+  appStoreUrl: `https://apps.apple.com/app/id${APP_STORE_ID}`,
 
   // Offizielle Abzeichen von Apple (developer.apple.com, App Store Marketing Guidelines).
   // Unverändert in src/images/brand/app-store-badge-de.svg und -en.svg.

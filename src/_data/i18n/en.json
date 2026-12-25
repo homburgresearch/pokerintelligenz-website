@@ -64,6 +64,7 @@
   "home": {
     "title": "Poker Intelligenz – Texas Hold'em with real math",
     "description": "Log your hands, see the real numbers and check every decision against GTO. Calculator, trainer and solver for iPhone. No account, no ads.",
+    "operatingSystem": "iOS 17 or later",
     "socialText": "Learn Texas Hold'em with real math. No account, no ads.",
     "badgeNew": "New",
     "badge": "Progress by area",

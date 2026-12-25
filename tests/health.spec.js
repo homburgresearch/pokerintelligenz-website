@@ -118,3 +118,36 @@ test('Startseite: genau ein Bild lädt mit Vorrang', async ({ page }, info) => {
     await expect(page.locator('img[fetchpriority="high"]')).toHaveAttribute('loading', 'eager');
   }
 });
+
+test('App-Banner und Angaben zur App nur auf den Startseiten', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'einmal genügt');
+  const banner = page.locator('meta[name="apple-itunes-app"]');
+  const data = page.locator('script[type="application/ld+json"]');
+  for (const [path, url, system, image] of [
+    ['', 'https://pokerintelligenz.com/', 'iOS 17 oder neuer', 'og-de.jpg'],
+    ['en/', 'https://pokerintelligenz.com/en/', 'iOS 17 or later', 'og-en.jpg'],
+  ]) {
+    await page.goto(path);
+    await expect(banner).toHaveAttribute('content', 'app-id=6846281688');
+    const app = JSON.parse(await data.textContent());
+    expect(app).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'Poker Intelligenz',
+      operatingSystem: system,
+      applicationCategory: 'GameApplication',
+      url,
+      installUrl: 'https://apps.apple.com/app/id6846281688',
+      image: `https://pokerintelligenz.com/images/social/${image}`,
+      inLanguage: ['de', 'en'],
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    });
+    const social = await page.locator('meta[property="og:image"]').getAttribute('content');
+    expect(app.image).toBe(social);
+  }
+  for (const path of ['hilfe', 'en/privacy']) {
+    await page.goto(path);
+    await expect(banner).toHaveCount(0);
+    await expect(data).toHaveCount(0);
+  }
+});
