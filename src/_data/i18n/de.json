@@ -101,7 +101,7 @@
         {
           "label": "01 · Sessions",
           "title": "Notier die Hand, bevor du sie dir schönredest.",
-          "text": "Volle Hand oder nur „K‑K am Flop all-in“. Den Rest ergänzt du später. Buy-in und Auszahlung inklusive.",
+          "text": "Volle Hand oder nur „K‑K am Flop all‑in“. Den Rest ergänzt du später. Buy-in und Auszahlung inklusive.",
           "image": "sessions",
           "alt": "Session mit drei notierten Händen, bei einer fehlt noch das Board"
         },
@@ -228,7 +228,7 @@
       },
       "suits": {
         "title": "Vier Kartenfarben.",
-        "text": "Karo und Kreuz im Halbdunkel verwechselt? Nie wieder. Auf Wunsch."
+        "text": "Herz und Karo im Halbdunkel verwechselt? Nie wieder. Auf Wunsch."
       },
       "small": [
         {

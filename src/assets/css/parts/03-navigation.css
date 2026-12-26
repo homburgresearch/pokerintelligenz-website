@@ -86,6 +86,17 @@
 .seg a:hover {
   color: var(--text);
 }
+/* iPad und iPhone quer: gleich groß zu sehen, aber mit 46px Höhe leichter zu treffen */
+@media (pointer: coarse) {
+  .seg a {
+    position: relative;
+  }
+  .seg a::after {
+    content: '';
+    position: absolute;
+    inset: -8px 0;
+  }
+}
 .seg a[aria-current='true'] {
   background: var(--text);
   color: var(--page);

@@ -395,13 +395,40 @@ test('iPhone im Hochformat: Prozentwert bleibt beim Antippen des Rasters im Bild
   expect(m.stats).toBeGreaterThan(m.gridBottom);
 });
 
-test('iPhone: Links im Inhaltsverzeichnis mindestens 44px hoch', async ({ page }, info) => {
-  test.skip(info.project.name !== 'iphone-15', 'einmal genügt');
-  for (const path of ['datenschutz', 'en/privacy']) {
-    await page.goto(path);
-    const heights = await page
-      .locator('.toc a')
-      .evaluateAll((links) => links.map((link) => link.getBoundingClientRect().height));
-    expect(Math.min(...heights)).toBeGreaterThanOrEqual(44);
+test('Finger: Inhaltsverzeichnis und Sprachwahl mindestens 44px hoch', async ({
+  browser,
+}, info) => {
+  test.skip(info.project.name !== 'laptop', 'einmal genügt');
+  for (const [width, height] of [
+    [393, 852],
+    [820, 1180],
+    [1180, 820],
+  ]) {
+    const page = await browser.newPage({
+      baseURL: info.project.use.baseURL,
+      viewport: { width, height },
+      hasTouch: true,
+      isMobile: true,
+    });
+    for (const path of ['datenschutz', 'en/privacy']) {
+      await page.goto(path);
+      const heights = await page
+        .locator('.toc a')
+        .evaluateAll((links) => links.map((link) => link.getBoundingClientRect().height));
+      expect(Math.min(...heights)).toBeGreaterThanOrEqual(44);
+      if (width < 601) continue;
+      // Die Trefferfläche reicht über den sichtbaren Knopf hinaus
+      const hits = await page.locator('.seg a').evaluateAll((links) =>
+        links.map((link) => {
+          const box = link.getBoundingClientRect();
+          const middle = box.top + box.height / 2;
+          return [middle - 21, middle + 21].every(
+            (y) => document.elementFromPoint(box.left + box.width / 2, y) === link,
+          );
+        }),
+      );
+      expect(hits).toEqual([true, true]);
+    }
+    await page.close();
   }
 });

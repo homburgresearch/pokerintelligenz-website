@@ -15,7 +15,8 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 - Abstände der Startseite angeglichen: Überschrift zu Inhalt überall gleich, große Zahl genau mittig, keine einzelnen Restwörter in Kacheln und Fragen.
 - Unterseiten: ausgeglichene Umbrüche in Überschriften, Kacheln und Rechtstexten.
 - Safari auf dem iPad: Kennzahlen unter dem Raster werden nicht mehr mitten im Wort getrennt.
-- iPhone: Links im Inhaltsverzeichnis der Datenschutzseite höher und leichter anzutippen.
+- Startseite: Bei „Vier Kartenfarben“ werden jetzt Herz und Karo verwechselt, nicht Karo und Kreuz.
+- iPhone und iPad: Links im Inhaltsverzeichnis der Datenschutzseite und die Sprachwahl leichter anzutippen.
 - iPhone im Hochformat: Das Raster steht direkt unter dem Prozentwert, die Kennzahlen darunter.
 - Mac: Die Karte mit dem Raster passt auch in niedrigen Fenstern ganz ins Bild.
 - iPad im Hochformat: Raster, Ablauf und die beiden Boards bei Pro stehen nebeneinander.

@@ -101,7 +101,7 @@
         {
           "label": "01 · Sessions",
           "title": "Log the hand before you rewrite history.",
-          "text": "The full hand or just “KK all-in on the flop”. Fill in the rest later. Buy-in and cash-out included.",
+          "text": "The full hand or just “KK all‑in on the flop”. Fill in the rest later. Buy-in and cash-out included.",
           "image": "sessions",
           "alt": "Session with three logged hands, one still missing its board"
         },
@@ -228,7 +228,7 @@
       },
       "suits": {
         "title": "Four-color deck.",
-        "text": "Ever misread diamonds for clubs in a dim cardroom? Never again. Just flip the switch."
+        "text": "Ever misread hearts for diamonds in a dim cardroom? Never again. Just flip the switch."
       },
       "small": [
         {
@@ -286,7 +286,7 @@
         },
         {
           "q": "Which spots does the solver handle?",
-          "a": "Heads-up spots in pots raised once and called before the flop. Bet sizes of a third or three quarters of the pot, plus all-in on the flop."
+          "a": "Heads-up spots in pots raised once and called before the flop. Bet sizes of a third or three quarters of the pot, plus all‑in on the flop."
         },
         {
           "q": "Can I use the app at the table?",
