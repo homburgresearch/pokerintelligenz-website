@@ -87,6 +87,7 @@ for (const page of allPages) {
       canonical: document.querySelectorAll('link[rel="canonical"]').length,
       ogUrl: document.querySelector('meta[property="og:url"]')?.content ?? '',
       ogImage: document.querySelector('meta[property="og:image"]')?.content ?? '',
+      ogImageAlt: document.querySelector('meta[property="og:image:alt"]')?.content ?? '',
       ogWidth: document.querySelector('meta[property="og:image:width"]')?.content ?? '',
       alternates: document.querySelectorAll('link[rel="alternate"][hreflang]').length,
       lang: document.documentElement.lang,
@@ -102,6 +103,7 @@ for (const page of allPages) {
       expect(head.canonical).toBe(1);
       expect(head.ogUrl).toMatch(/^https:\/\//);
       expect(head.ogImage).toMatch(/^https:\/\/.+\.jpg$/);
+      expect(head.ogImageAlt).toContain('Poker Intelligenz: Poker.');
       expect(head.ogWidth).toBe('1200');
       expect(head.alternates).toBe(3);
       // Das Vorschaubild fürs Teilen gibt es wirklich
@@ -176,6 +178,22 @@ test('App-Banner und Angaben zur App nur auf den Startseiten', async ({ page }, 
   }
 });
 
+test('Bilddateien heißen in der Sprache der Seite und nennen Poker', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'einmal genügt');
+  for (const [path, name] of [
+    ['', /\/poker-[a-z-]+-(hell|dunkel)-de-/],
+    ['en/', /\/poker-[a-z-]+-(light|dark)-en-/],
+  ]) {
+    await page.goto(path);
+    const names = await page
+      .locator('main img[src*="/screenshots/"]')
+      .evaluateAll((all) => all.map((img) => img.getAttribute('src')));
+    expect(names.length).toBeGreaterThan(10);
+    for (const src of names) expect(src).toMatch(name);
+    if (path) expect(names.join()).not.toMatch(/rechner|lern|eroeffnen|verteidigen|positionen/);
+  }
+});
+
 test('Gleiches Bild, gleicher Alternativtext', async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop', 'einmal genügt');
   for (const path of ['', 'en/']) {
@@ -189,7 +207,7 @@ test('Gleiches Bild, gleicher Alternativtext', async ({ page }, info) => {
     // Der Rechner im Dunkelmodus steht für beide Fassungen und hat darum einen eigenen Text
     for (const [src, alt] of images) if (alt) (texts[src] ??= new Set()).add(alt);
     for (const [src, alts] of Object.entries(texts)) {
-      if (!src.includes('rechner')) expect([...alts], src).toHaveLength(1);
+      if (!/rechner|calculator/.test(src)) expect([...alts], src).toHaveLength(1);
     }
     expect(Object.keys(texts).length).toBeGreaterThanOrEqual(6);
   }

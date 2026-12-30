@@ -6,6 +6,7 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 
 ### Neu
 
+- Bilder für Google: Dateinamen in der Sprache der Seite und mit „Poker“, Alternativtexte genauer, Beschreibung am Vorschaubild für geteilte Links.
 - Fragen und Hilfe: Der Solver löst auch 3-Bet-Pots.
 - Lernkarten: Text und Fotos zeigen 100, 50 und 25 BB, auch gegen eine 3-Bet (Fotos vom 30. Dezember 2026).
 - App-Store-Knopf bis zur Veröffentlichung ausgeschaltet (`appAvailable` in `site.js`), dafür „Kommt bald im App Store“.

@@ -73,7 +73,7 @@
     "h1b": "Calculated.",
     "leadA": "Your gut bluffs. The numbers in your pocket don’t.",
     "leadB": "Log every hand and check it against GTO.",
-    "heroAlt": "Calculator with ace-king of hearts and 76.3% equity",
+    "heroAlt": "Poker calculator with ace-king of hearts and 76.3% equity",
     "how": "How it works",
     "matrix": {
       "label": "All 169 starting hands, colored by winning chance",
@@ -103,21 +103,21 @@
           "title": "Log the hand before you rewrite history.",
           "text": "The full hand or just “KK all‑in on the flop”. Fill in the rest later. Buy-in and cash-out included.",
           "image": "sessions",
-          "alt": "Session with three logged hands, one still missing its board"
+          "alt": "Poker session with three logged hands, one still missing its board"
         },
         {
           "label": "02 · Review",
           "title": "Check it against GTO. Down to the big blind.",
           "text": "In supported spots, the solver measures your action against the best one. You pay the difference in big blinds.",
           "image": "solver",
-          "alt": "Solver with a solved hand on the river: check 92.9% of the time"
+          "alt": "Poker solver with a solved hand on the river: check 92.9% of the time"
         },
         {
           "label": "03 · Training",
           "title": "Never the same mistake twice.",
           "text": "Replay tough spots in the trainer. What you get wrong comes back. Until it sticks.",
           "image": "trainer",
-          "alt": "Trainer asking whether you call 120 with queen-jack of hearts, with the daily round above"
+          "alt": "Poker trainer asking whether you call 120 with queen-jack of hearts, with the daily round above"
         }
       ]
     },
@@ -136,21 +136,21 @@
           "title": "Your hands\ndon’t lie.",
           "text": "Cards, board or just a note. The rest comes later.",
           "image": "sessions",
-          "alt": "Session with three logged hands, one still missing its board"
+          "alt": "Poker session with three logged hands, one still missing its board"
         },
         {
           "label": "Calculator",
           "title": "Calculate,\ndon’t guess.",
           "text": "Against one opponent or the whole table. Ranges instead of wishful thinking.",
           "image": "rechner",
-          "alt": "Calculator with ace-king of hearts and 76.3% equity"
+          "alt": "Poker calculator with ace-king of hearts and 76.3% equity"
         },
         {
           "label": "Trainer",
           "title": "Five minutes.\nEvery day. Period.",
           "text": "20 hands a day. Each one explained.",
           "image": "trainer",
-          "alt": "Trainer asking whether you call 120 with queen-jack of hearts, with the daily round above"
+          "alt": "Poker trainer asking whether you call 120 with queen-jack of hearts, with the daily round above"
         },
         {
           "label": "Study cards",
@@ -159,11 +159,11 @@
           "images": [
             {
               "image": "positionen",
-              "alt": "Study card Positions: table with six seats, each seat explained below"
+              "alt": "Study card Positions: poker table with six seats, each seat explained below"
             },
             {
               "image": "eroeffnen",
-              "alt": "Study card Open: chart for the button with 41% of all hands"
+              "alt": "Study card Open: poker chart for the button with 41% of all hands"
             },
             {
               "image": "verteidigen",
@@ -176,21 +176,21 @@
           "title": "Six seats.\nNo real money.",
           "text": "Play full hands against five opponents. Then go back over every decision.",
           "image": "lerntisch",
-          "alt": "Practice table in landscape: you hold ace-seven of hearts, the big blind bets €8, your turn"
+          "alt": "Poker practice table in landscape: you hold ace-seven of hearts, the big blind bets €8, your turn"
         },
         {
           "label": "Progress",
           "title": "See exactly where\nyou lose.",
           "text": "Find your leaks before your opponents do.",
           "image": "lernstand",
-          "alt": "Progress by position with 81% correct over 130 hands"
+          "alt": "Poker trainer progress by position with 81% correct over 130 hands"
         },
         {
           "label": "Solver",
           "title": "The truth\nin big blinds.",
           "text": "Check or bet. With expected value (EV) and openly shown accuracy.",
           "image": "solver-details",
-          "alt": "Solver details on the river: check and bet 33% at +3.42 BB each, accuracy 0.1% of the pot"
+          "alt": "Poker solver details on the river: check and bet 33% at +3.42 BB each, accuracy 0.1% of the pot"
         }
       ]
     },
@@ -224,7 +224,7 @@
         "eyebrow": "Dark mode",
         "title": "Light or dark. Always readable.",
         "text": "Every contrast is measured. Save the squinting for your opponents.",
-        "alt": "Calculator with ace-king of hearts in dark mode and light mode"
+        "alt": "Poker calculator with ace-king of hearts in dark mode and light mode"
       },
       "suits": {
         "title": "Four-color deck.",

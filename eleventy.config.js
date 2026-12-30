@@ -9,6 +9,38 @@ const PATH_PREFIX = process.env.PATH_PREFIX ?? '/';
 
 const SCREENSHOT_DIR = 'src/images/screenshots';
 
+// Dateinamen der Aufnahmen auf der fertigen Seite, je Sprache. Google liest sie mit.
+const IMAGE_NAMES = {
+  de: {
+    rechner: 'poker-rechner',
+    solver: 'poker-solver',
+    'solver-details': 'poker-solver-details',
+    trainer: 'poker-trainer',
+    lernstand: 'poker-fortschritt',
+    sessions: 'poker-session',
+    lerntisch: 'poker-lerntisch',
+    positionen: 'poker-lernkarte-positionen',
+    eroeffnen: 'poker-lernkarte-eroeffnen',
+    verteidigen: 'poker-lernkarte-verteidigen',
+  },
+  en: {
+    rechner: 'poker-calculator',
+    solver: 'poker-solver',
+    'solver-details': 'poker-solver-details',
+    trainer: 'poker-trainer',
+    lernstand: 'poker-progress',
+    sessions: 'poker-session',
+    lerntisch: 'poker-practice-table',
+    positionen: 'poker-study-card-positions',
+    eroeffnen: 'poker-study-card-open',
+    verteidigen: 'poker-study-card-defend',
+  },
+};
+const VARIANT_NAMES = {
+  de: { hell: 'hell', dunkel: 'dunkel' },
+  en: { hell: 'light', dunkel: 'dark' },
+};
+
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
 
@@ -31,6 +63,9 @@ export default function (eleventyConfig) {
       let file = path.join(SCREENSHOT_DIR, lang, `${name}.png`);
       if (!existsSync(file)) file = path.join(SCREENSHOT_DIR, 'de', `${name}.png`);
       if (!existsSync(file)) throw new Error(`Bild fehlt: ${file}`);
+      const [, base, variant] = name.match(/^(.+)-(hell|dunkel)$/);
+      if (!IMAGE_NAMES[lang][base]) throw new Error(`Dateiname für Google fehlt: ${lang}, ${base}`);
+      const publicName = `${IMAGE_NAMES[lang][base]}-${VARIANT_NAMES[lang][variant]}-${lang}`;
       const meta = await Image(file, {
         widths: [400, 800, 'auto'],
         formats: ['webp'],
@@ -38,7 +73,7 @@ export default function (eleventyConfig) {
         urlPath: '/images/screenshots/',
         // Der Hash im Namen ändert sich mit dem Bild, damit Browser kein altes Bild behalten.
         filenameFormat: (id, src, width, format) =>
-          `${lang}-${name}-${id.slice(0, 8)}-${width}.${format}`,
+          `${publicName}-${id.slice(0, 8)}-${width}.${format}`,
         sharpWebpOptions: { quality: 82 },
       });
       const attributes = {
