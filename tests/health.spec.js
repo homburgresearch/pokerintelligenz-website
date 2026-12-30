@@ -132,6 +132,15 @@ test('App-Store-Knopf nur, wenn die App im App Store ist', async ({ page }, info
   }
 });
 
+test('Lernkarten: neuer Text erst, wenn die App im App Store ist', async ({ page }, info) => {
+  test.skip(info.project.name !== 'laptop', 'einmal genügt');
+  for (const path of ['', 'en/']) {
+    await page.goto(path);
+    const text = await page.locator('.tool', { has: page.locator('.tool-trio') }).innerText();
+    expect(/50 \S+ 25\s?BB/.test(text)).toBe(site.appAvailable);
+  }
+});
+
 test('App-Banner und Angaben zur App nur auf den Startseiten', async ({ page }, info) => {
   test.skip(info.project.name !== 'laptop', 'einmal genügt');
   const banner = page.locator('meta[name="apple-itunes-app"]');

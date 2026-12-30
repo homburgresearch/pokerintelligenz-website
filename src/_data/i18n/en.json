@@ -156,6 +156,7 @@
           "label": "Study cards",
           "title": "Seat first.\nHand second.",
           "text": "Which hands to play from which seat, at a glance. Simplified standard ranges for 6-max, 100 BB.",
+          "textRelease": "Which hands to play from which seat, at a glance. Simplified 6‑max ranges at 100, 50 or 25 BB. Also against a 3‑bet.",
           "images": [
             {
               "image": "positionen",
@@ -286,7 +287,7 @@
         },
         {
           "q": "Which spots does the solver handle?",
-          "a": "Heads-up spots in pots raised once and called before the flop. Bet sizes of a third or three quarters of the pot, plus all‑in on the flop."
+          "a": "Heads-up spots in single-raised pots and 3‑bet pots. Bet sizes of a third or three quarters of the pot, plus all‑in on the flop."
         },
         {
           "q": "Can I use the app at the table?",
@@ -370,7 +371,7 @@
           },
           {
             "q": "Which spots can the solver handle?",
-            "a": "Heads-up spots in pots raised once and called before the flop. 3-bet pots and multiway pots will follow. Every answer lists its assumptions."
+            "a": "Heads-up spots in single-raised pots and 3‑bet pots. Multiway pots will follow. Every answer lists its assumptions."
           }
         ]
       },

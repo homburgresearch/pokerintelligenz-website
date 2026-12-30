@@ -135,6 +135,7 @@ Die Adressen haben keine Endung: `/hilfe`, `/datenschutz`, `/impressum`. Mit `.h
 ## Wenn die App im App Store ist
 
 - In `site.js` zuerst `APP_STORE_ID` auf die Nummer der veröffentlichten App setzen, dann `appAvailable: true`. Damit kommen App-Store-Knopf, App-Banner in Safari und der Download-Link für Suchmaschinen zurück.
+- Lernkarten: Der neue Text (100, 50 oder 25 BB, 3-Bet) liegt als `textRelease` in `de.json` und `en.json` bereit und erscheint mit `appAvailable: true`. Vorher die neuen Fotos `eroeffnen` und `verteidigen` importieren und ihre Alternativtexte prüfen.
 - Texte zu Pro und Version 1.1 an die veröffentlichte App anpassen, in beiden Sprachen.
 
 ## Rechte

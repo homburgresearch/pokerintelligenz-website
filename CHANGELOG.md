@@ -6,6 +6,8 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 
 ### Neu
 
+- Fragen und Hilfe: Der Solver löst auch 3-Bet-Pots.
+- Lernkarten: Text zu 100, 50 und 25 BB vorbereitet, erscheint mit der App-Version im App Store.
 - App-Store-Knopf bis zur Veröffentlichung ausgeschaltet (`appAvailable` in `site.js`), dafür „Kommt bald im App Store“.
 - Startseiten: App-Banner für Safari und Angaben zur App für Suchmaschinen (schema.org).
 - Startseite: „Poker Intelligenz“ als Name der Webseite für Google angegeben.

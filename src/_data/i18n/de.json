@@ -156,6 +156,7 @@
           "label": "Lernkarten",
           "title": "Erst der Platz.\nDann die Hand.",
           "text": "Welche Hände du wo spielst, auf einen Blick. Vereinfachte Standard-Ranges für 6-max, 100 BB.",
+          "textRelease": "Welche Hände du wo spielst, auf einen Blick. Vereinfachte Ranges für 6‑max, mit 100, 50 oder 25 BB. Auch gegen eine 3‑Bet.",
           "images": [
             {
               "image": "positionen",
@@ -286,7 +287,7 @@
         },
         {
           "q": "Welche Situationen löst der Solver?",
-          "a": "Situationen gegen einen Gegner, in denen vor dem Flop einmal erhöht und gecallt wurde. Einsatzgrößen von einem Drittel oder drei Vierteln des Pots, am Flop zusätzlich All-in."
+          "a": "Situationen gegen einen Gegner, in einmal erhöhten Pots und in 3‑Bet‑Pots. Einsatzgrößen von einem Drittel oder drei Vierteln des Pots, am Flop zusätzlich All-in."
         },
         {
           "q": "Darf ich die App am Tisch benutzen?",
@@ -376,7 +377,7 @@
           },
           {
             "q": "Welche Situationen kann der Solver rechnen?",
-            "a": "Einen Gegner (Heads-up) in Pots, in denen vor dem Flop einmal erhöht und gecallt wurde. 3-Bet-Pots und mehrere Gegner folgen später. Alle Annahmen stehen unter jeder Antwort."
+            "a": "Einen Gegner (Heads-up), in einmal erhöhten Pots und in 3‑Bet‑Pots. Mehrere Gegner folgen später. Alle Annahmen stehen unter jeder Antwort."
           }
         ]
       },
