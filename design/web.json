@@ -42,7 +42,9 @@
       "lerntisch",
       "eroeffnen",
       "verteidigen",
-      "positionen"
+      "positionen",
+      "eroeffnen-stacks",
+      "verteidigen-stacks"
     ]
   },
   "icon": {

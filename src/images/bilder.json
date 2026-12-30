@@ -48,6 +48,20 @@
     "mass": "936×1710",
     "sha256": "017fc9eadcbb1113de91c871a272ad42972c5bdd68c386f3b8b0a1f331aee5ab"
   },
+  "screenshots/de/eroeffnen-stacks-dunkel.png": {
+    "datum": "2026-12-30",
+    "original": "7-eroeffnen-stacks-dunkel.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "4eebf45cfc30a13fc47471a3c9cea54bfce2cea2e3733df99bc4c994ca689d72"
+  },
+  "screenshots/de/eroeffnen-stacks-hell.png": {
+    "datum": "2026-12-30",
+    "original": "7-eroeffnen-stacks-hell.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "04df4a571e0dd5c1eaddb4bd931e0dabf555e1b6179457aa5d03d93c434b8ba8"
+  },
   "screenshots/de/lernstand-dunkel.png": {
     "datum": "2026-12-25",
     "original": "4-lernstand-dunkel.png",
@@ -174,6 +188,20 @@
     "mass": "936×1710",
     "sha256": "20745a81d3e482004f36185846d15cbfaebfe46b81995fbc5a7299d03fc60b6d"
   },
+  "screenshots/de/verteidigen-stacks-dunkel.png": {
+    "datum": "2026-12-30",
+    "original": "8-verteidigen-stacks-dunkel.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "19c269bafe0057b7b959342dc1d8da1c93d5c08a98d1473c193cbab3b9ef9535"
+  },
+  "screenshots/de/verteidigen-stacks-hell.png": {
+    "datum": "2026-12-30",
+    "original": "8-verteidigen-stacks-hell.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "44729475295fd5e94e509cd04a66bd3764fad74ef125e0ac73af1abaa0a8be4b"
+  },
   "screenshots/en/eroeffnen-dunkel.png": {
     "datum": "2026-12-25",
     "original": "7-eroeffnen-dunkel.png",
@@ -187,6 +215,20 @@
     "originalMass": "1872×3420",
     "mass": "936×1710",
     "sha256": "6d2115f0107590567ed3e40d123f1e7f6c2c965b95d9412ff7808d13dfe81e0b"
+  },
+  "screenshots/en/eroeffnen-stacks-dunkel.png": {
+    "datum": "2026-12-30",
+    "original": "7-eroeffnen-stacks-dunkel.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "b5410b2ef62719330a2f2f03a8a73698b83a3318d9e7ab56a94492cbe12d9f20"
+  },
+  "screenshots/en/eroeffnen-stacks-hell.png": {
+    "datum": "2026-12-30",
+    "original": "7-eroeffnen-stacks-hell.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "b62ce452b7b7f3f742044b26a8f3047798603e1292d8e27d906c6218009cd30d"
   },
   "screenshots/en/lernstand-dunkel.png": {
     "datum": "2026-12-25",
@@ -313,5 +355,19 @@
     "originalMass": "1872×3420",
     "mass": "936×1710",
     "sha256": "f62b2a98660ee7c7bcaef6ffdff19bb485758aebcfb1d1d49c3c928c4ed8b635"
+  },
+  "screenshots/en/verteidigen-stacks-dunkel.png": {
+    "datum": "2026-12-30",
+    "original": "8-verteidigen-stacks-dunkel.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "be2f24a93627725c12fb8a29338e23a86528ad6486ed24ee91fa6ac9615c8719"
+  },
+  "screenshots/en/verteidigen-stacks-hell.png": {
+    "datum": "2026-12-30",
+    "original": "8-verteidigen-stacks-hell.png",
+    "originalMass": "1872×3420",
+    "mass": "936×1710",
+    "sha256": "af4bc1a04cb5e4f7809b0f9e3e92b75ffec2615b30d4224461d573ccca63b186"
   }
 }
