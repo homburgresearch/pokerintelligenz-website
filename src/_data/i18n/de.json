@@ -155,8 +155,7 @@
         {
           "label": "Lernkarten",
           "title": "Erst der Platz.\nDann die Hand.",
-          "text": "Welche Hände du wo spielst, auf einen Blick. Vereinfachte Standard-Ranges für 6-max, 100 BB.",
-          "textRelease": "Welche Hände du wo spielst, auf einen Blick. Vereinfachte Ranges für 6‑max, mit 100, 50 oder 25 BB. Auch gegen eine 3‑Bet.",
+          "text": "Welche Hände du wo spielst, auf einen Blick. Vereinfachte Ranges für 6‑max, mit 100, 50 oder 25 BB. Auch gegen eine 3‑Bet.",
           "images": [
             {
               "image": "positionen",
@@ -164,12 +163,10 @@
             },
             {
               "image": "eroeffnen",
-              "imageRelease": "eroeffnen-stacks",
               "alt": "Lernkarte Eröffnen: Chart für den Button mit 41 % aller Hände"
             },
             {
               "image": "verteidigen",
-              "imageRelease": "verteidigen-stacks",
               "alt": "Lernkarte Verteidigen: Button gegen eine Eröffnung vom Cutoff, 3-Bet mit 5 %, Call mit 10 % aller Hände"
             }
           ]

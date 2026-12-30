@@ -155,8 +155,7 @@
         {
           "label": "Study cards",
           "title": "Seat first.\nHand second.",
-          "text": "Which hands to play from which seat, at a glance. Simplified standard ranges for 6-max, 100 BB.",
-          "textRelease": "Which hands to play from which seat, at a glance. Simplified 6‑max ranges at 100, 50 or 25 BB. Also against a 3‑bet.",
+          "text": "Which hands to play from which seat, at a glance. Simplified 6‑max ranges at 100, 50 or 25 BB. Also against a 3‑bet.",
           "images": [
             {
               "image": "positionen",
@@ -164,12 +163,10 @@
             },
             {
               "image": "eroeffnen",
-              "imageRelease": "eroeffnen-stacks",
               "alt": "Study card Open: chart for the button with 41% of all hands"
             },
             {
               "image": "verteidigen",
-              "imageRelease": "verteidigen-stacks",
               "alt": "Study card Defend: button against a cutoff open, 3-bet with 5%, call with 10% of all hands"
             }
           ]

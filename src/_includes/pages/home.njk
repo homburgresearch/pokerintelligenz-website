@@ -113,9 +113,9 @@
     <article class="tool card lift{% if item.images %} tool-wide{% elif item.image == "lerntisch" %} tool-wide tool-landscape{% endif %}">
       <p class="eyebrow" style="color:{{ toolColor[loop.index0] }}">{{ item.label }}</p>
       <h3 class="h3">{{ item.title }}</h3>
-      <p class="body">{{ item.textRelease if site.appAvailable and item.textRelease else item.text }}</p>
+      <p class="body">{{ item.text }}</p>
       {%- if item.images %}
-      <div class="tool-trio">{% asyncEach shot in item.images %}{% screenshot shot.imageRelease if site.appAvailable and shot.imageRelease else shot.image, shot.alt, lang %}{% endeach %}</div>
+      <div class="tool-trio">{% asyncEach shot in item.images %}{% screenshot shot.image, shot.alt, lang %}{% endeach %}</div>
       {%- else %}
       {% screenshot item.image, item.alt, lang, "", false, "(max-width: 600px) 72vw, 720px" if item.image == "lerntisch" else "" %}
       {%- endif %}

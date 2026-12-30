@@ -7,7 +7,7 @@ Alle nennenswerten Änderungen an der Webseite. Format nach [Keep a Changelog](h
 ### Neu
 
 - Fragen und Hilfe: Der Solver löst auch 3-Bet-Pots.
-- Lernkarten: Text und Fotos zu 100, 50 und 25 BB vorbereitet, erscheinen mit der App-Version im App Store.
+- Lernkarten: Text und Fotos zeigen 100, 50 und 25 BB, auch gegen eine 3-Bet (Fotos vom 30. Dezember 2026).
 - App-Store-Knopf bis zur Veröffentlichung ausgeschaltet (`appAvailable` in `site.js`), dafür „Kommt bald im App Store“.
 - Startseiten: App-Banner für Safari und Angaben zur App für Suchmaschinen (schema.org).
 - Startseite: „Poker Intelligenz“ als Name der Webseite für Google angegeben.
