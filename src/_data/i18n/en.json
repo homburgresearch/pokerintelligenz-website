@@ -164,10 +164,12 @@
             },
             {
               "image": "eroeffnen",
+              "imageRelease": "eroeffnen-stacks",
               "alt": "Study card Open: chart for the button with 41% of all hands"
             },
             {
               "image": "verteidigen",
+              "imageRelease": "verteidigen-stacks",
               "alt": "Study card Defend: button against a cutoff open, 3-bet with 5%, call with 10% of all hands"
             }
           ]

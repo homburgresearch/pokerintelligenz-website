@@ -164,10 +164,12 @@
             },
             {
               "image": "eroeffnen",
+              "imageRelease": "eroeffnen-stacks",
               "alt": "Lernkarte Eröffnen: Chart für den Button mit 41 % aller Hände"
             },
             {
               "image": "verteidigen",
+              "imageRelease": "verteidigen-stacks",
               "alt": "Lernkarte Verteidigen: Button gegen eine Eröffnung vom Cutoff, 3-Bet mit 5 %, Call mit 10 % aller Hände"
             }
           ]

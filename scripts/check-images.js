@@ -82,7 +82,8 @@ for (const icon of iconFiles) {
 const used = new Set([`rechner-dunkel`]);
 for (const lang of ['de', 'en']) {
   const text = readFileSync(`src/_data/i18n/${lang}.json`, 'utf8');
-  for (const m of text.matchAll(/"image":\s*"([^"]+)"/g)) used.add(`${m[1]}-${shots.variante}`);
+  for (const m of text.matchAll(/"image(?:Release)?":\s*"([^"]+)"/g))
+    used.add(`${m[1]}-${shots.variante}`);
 }
 for (const name of used) {
   const de = manifest[`screenshots/de/${name}.png`];
